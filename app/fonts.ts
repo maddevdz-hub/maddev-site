@@ -3,18 +3,30 @@
 /**
  * Les quatre familles de la charte, exposées en variables CSS.
  * globals.css choisit ensuite la paire display/body selon html[lang].
- * `display: 'swap'` évite le texte invisible pendant le chargement.
+ * `display: 'swap'` partout : le texte s'affiche tout de suite dans la
+ * police de repli ajustée, puis bascule sans décalage.
  *
- * Note mesurée : les variables des quatre familles étant montées sur
- * <html>, Next les considère toutes comme utilisées et précharge les six
- * fichiers — une page arabe récupère donc aussi Space Grotesk et Outfit
- * (~63 ko) qu'elle n'affichera jamais. Désactiver ce préchargement a été
- * testé au banc Lighthouse : aucun gain (89 contre 90 sur l'accueil arabe,
- * soit l'amplitude du bruit de mesure), les polices étant simplement
- * découvertes plus tard. Le réglage par défaut est donc conservé.
+ * ── Préchargement : seulement ce que montre le premier écran ─────────────
+ * Le site déployé préchargeait 12 fichiers. Tajawal en était l'essentiel :
+ * c'est une police statique, un fichier par graisse et par sous-ensemble
+ * (4 × 2 = 8). Les trois autres sont des polices variables : un seul fichier
+ * par sous-ensemble couvre toutes leurs graisses.
  *
- * Le vrai levier serait de ne monter que la paire de la langue courante,
- * ce qui suppose de scinder ce module — non fait, faute de gain démontré.
+ * next/font précharge par famille, jamais par graisse. D'où :
+ *   - titre latin  : Space Grotesk, sous-ensemble latin    → 1 fichier
+ *   - titre arabe  : Cairo, sous-ensemble arabe            → 1 fichier
+ *   - texte        : Outfit, sous-ensemble latin           → 1 fichier
+ *   - Tajawal      : pas de préchargement (il en coûtait 8).
+ * `subsets` ne règle que le préchargement : le CSS déclare toujours tous
+ * les sous-ensembles (unicode-range), les chiffres et le latin de Cairo
+ * restent donc disponibles.
+ *
+ * ── Graisses ─────────────────────────────────────────────────────────────
+ * Relevées au navigateur sur toutes les pages FR et AR (graisse calculée de
+ * chaque texte, novembre 2026) : Cairo n'est jamais demandé en 900, ni
+ * Tajawal en 800 — retirés. Space Grotesk 500 sert (titres sans graisse
+ * explicite), Outfit et Tajawal servent en 400, 500, 600 et 700 (le 600 de
+ * Tajawal se rend en 700, qu'il n'a pas).
  */
 
 export const spaceGrotesk = Space_Grotesk({
@@ -22,6 +34,7 @@ export const spaceGrotesk = Space_Grotesk({
   weight: ['500', '700'],
   variable: '--font-space-grotesk',
   display: 'swap',
+  preload: true,
 });
 
 export const outfit = Outfit({
@@ -29,20 +42,24 @@ export const outfit = Outfit({
   weight: ['400', '500', '600', '700'],
   variable: '--font-outfit',
   display: 'swap',
+  preload: true,
 });
 
 export const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['700', '900'],
+  // Préchargé pour l'arabe seulement ; le latin reste déclaré dans le CSS.
+  subsets: ['arabic'],
+  weight: ['700'],
   variable: '--font-cairo',
   display: 'swap',
+  preload: true,
 });
 
 export const tajawal = Tajawal({
   subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '700', '800'],
+  weight: ['400', '500', '700'],
   variable: '--font-tajawal',
   display: 'swap',
+  preload: false,
 });
 
 /** Toutes les variables sont montées sur <html> : la bascule ne recharge rien. */
