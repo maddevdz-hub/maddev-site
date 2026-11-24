@@ -1,0 +1,46 @@
+# Plan de finition — MADDEV
+
+Tout ce qui reste, dans l'ordre. Une case se coche dans le même commit que le
+travail qu'elle décrit. Relire ce fichier au début de chaque session et après
+chaque compaction. Ne jamais commencer une étape tant que la précédente n'est
+pas cochée, sauf instruction contraire.
+
+Règles inchangées : CONTEXTE.md fait foi, un commit par étape, ouvrir et
+regarder après chaque changement, jamais de build pendant le serveur dev, grep
+avant toute suppression, deux relectures de l'arabe. Rapport court à la fin de
+chaque section numérotée.
+
+## 1. Fin de la phase 2
+- [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
+  - 24 novembre 2026, maddev-site.vercel.app, Lighthouse 13.6.0 lancé depuis
+    le poste (mesures bruitées) — performance /fr 88 · 68 · 73 → **73** ;
+    /ar 72 · 90 · 88 → **88** ; /demo/boutique 97 · 91 · 82 → **91**.
+    Accessibilité et bonnes pratiques 100 partout, SEO 100 (66 sur la démo,
+    voulu : noindex).
+- [ ] Si /fr ou /ar < 95 : ne précharger que les polices du premier écran (une graisse latine et une arabe pour le titre, une pour le texte), retirer les graisses inutilisées (grep avant), remesurer
+  - Fait dans 101bb8c (non poussé : accès GitHub refusé, 403). Reste :
+    pousser, vérifier les préchargements sur Vercel, remesurer.
+
+## 2. Lancement
+- [ ] Page Confidentialité FR/AR (/fr/confidentialite, /ar/confidentialite), lien dans le pied de page. Contenu factuel uniquement, d'après le code : ce que le formulaire collecte, où ça va (email via Resend), durée de conservation à me demander, WhatsApp, absence de cookies publicitaires tant que le pixel n'est pas activé. Me montrer le texte avant d'écrire.
+- [ ] Me donner les étapes pour ajouter maddev.dev et www.maddev.dev au projet Vercel, avec les enregistrements DNS exacts
+- [ ] Me donner les étapes Resend : vérification du domaine maddev.dev (enregistrements DNS), création de la clé
+- [ ] Liste des variables à saisir sur Vercel (NEXT_PUBLIC_SITE_URL, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL), sans valeur inventée
+- [ ] Après mon « déployé » : test réel en production. Un envoi du formulaire en FR et un en AR (je confirme la réception), liens WhatsApp, 301, noindex des démos, https et redirection www
+- [ ] Étapes pour Google Search Console : validation du domaine et envoi du sitemap
+
+## 3. Pages dédiées (plan V2, partie C)
+- [ ] /e-commerce : la calculatrice d'abord (un commit), puis le contenu ; titre, sous-titre et réponses de la FAQ à me faire valider avant d'écrire
+- [ ] /applications
+- [ ] Menu : Services, E-commerce, Applications, Méthode, Qui sommes-nous, Contact ; lisible sur mobile
+- [ ] Accueil : bande « Vous vendez sur TikTok ou Instagram ? » vers /e-commerce, bande « Applications » vers /applications
+- [ ] Métadonnées FR/AR et sitemap avec hreflang pour les deux pages
+
+## 4. Configurateur et pixel (plan V2, partie D)
+- [ ] Table de décision du configurateur (page-produit, inscriptions, logo-identite) à me montrer avant toute modification, puis mise en œuvre
+- [ ] Pixel Meta seulement si NEXT_PUBLIC_META_PIXEL_ID existe, et seulement après la page Confidentialité (qui le mentionne alors)
+
+## 5. Vérification finale (plan V2, partie E)
+- [ ] Deux relectures de l'arabe de tous les nouveaux textes ; verifie:liens ; parcours Nadâ par script ; verifie:boutique
+- [ ] Captures 390/1440 FR et AR : accueil, /services, /e-commerce, /applications, démo, admin
+- [ ] Lighthouse mobile sur la version déployée ; rapport final (commits, scores, doutes)
