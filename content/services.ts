@@ -144,6 +144,12 @@ export type Service = {
   /** Lien vers la démonstration, quand elle existe. */
   demoHref?: string;
   /**
+   * Exemple réel montré sous les trois écrans (et non démonstration fictive) :
+   * une ligne discrète qui dit ce que c'est, et un lien pour l'essayer.
+   * Jamais « client » ni « réalisation » dans la mention.
+   */
+  exemple?: { mention: Bilingual; href: string; cta: Bilingual };
+  /**
    * Planches d'identité montrées comme preuve (logo) : des images, jamais
    * un logo présenté comme travail client.
    */
@@ -179,14 +185,14 @@ export const services: Service[] = [
     },
     points: {
       fr: [
-        'Le QR code, fourni prêt à imprimer',
-        'Photos, prix et disponibilités que vous gérez seul',
-        'Se lit d’une main, même sur un vieux téléphone',
+        'Commande à table, à emporter avec heure de retrait, ou en livraison selon le quartier',
+        'La commande arrive complète dans un seul message WhatsApp',
+        'Prix et plats épuisés modifiés depuis votre téléphone',
       ],
       ar: [
-        'رمز QR جاهز للطباعة',
-        'الصور والأسعار والتوفّر تديرها بنفسك',
-        'تُقرأ بيد واحدة، حتى على هاتف قديم',
+        'الطلب على الطاولة، أو للأخذ مع وقت الاستلام، أو للتوصيل حسب الحي',
+        'الطلب يصلكم كاملًا في رسالة واتساب واحدة',
+        'الأسعار والأطباق النافدة تُعدَّل من هاتفكم',
       ],
     },
     useCases: {
@@ -194,28 +200,42 @@ export const services: Service[] = [
       ar: ['مقهى وصالون شاي', 'مطعم ووجبات سريعة', 'حلويات ومثلّجات'],
     },
     timeline: { fr: '1 semaine', ar: 'أسبوع واحد' },
+    /*
+     * L'exemple du bloc : URBEX (Bordj Bou Arréridj), proposition publiée
+     * avec l'accord du gérant — un exemple réel, jamais présenté comme un
+     * client (CONTEXTE.md §5). Images : npm run exemple:urbex.
+     * La démo Café Zitouna reste en ligne (/demo/menu) mais n'est plus
+     * l'exemple de ce bloc.
+     */
     visual: {
       kind: 'capture',
-      src: '/services/capture-menu.png',
+      src: '/services/capture-urbex.webp',
       frame: 'phone',
-      width: 828,
-      height: 1720,
+      width: 780,
+      height: 1688,
     },
-    demoHref: '/demo/menu',
     steps: [
       {
-        src: '/services/etape-zitouna-1.png',
-        caption: { fr: 'Le client scanne', ar: 'الزبون يمسح الرمز ضوئيًا' },
+        src: '/services/etape-urbex-1.webp',
+        caption: { fr: 'Le client scanne le QR de sa table', ar: 'الزبون يمسح رمز الطاولة' },
       },
       {
-        src: '/services/etape-zitouna-2.png',
-        caption: { fr: 'Il lit la carte', ar: 'يتصفّح القائمة' },
+        src: '/services/etape-urbex-2.webp',
+        caption: { fr: 'Il choisit d’un geste, le prix suit', ar: 'يختار بلمسة، والسعر يتغيّر أمامه' },
       },
       {
-        src: '/services/etape-zitouna-3.png',
-        caption: { fr: 'Il appelle le serveur', ar: 'ينادي النادل' },
+        src: '/services/etape-urbex-3.webp',
+        caption: { fr: 'La commande arrive complète sur WhatsApp', ar: 'الطلب يصلكم كاملًا على واتساب' },
       },
     ],
+    exemple: {
+      mention: {
+        fr: 'Exemple réel : URBEX, Bordj Bou Arréridj — publié avec l’accord du gérant',
+        ar: 'مثال حقيقي: URBEX، برج بوعريريج — يُنشر بموافقة صاحب المطعم',
+      },
+      href: 'https://carte-bba-p7.vercel.app',
+      cta: { fr: 'Essayer l’exemple', ar: 'جرّب المثال' },
+    },
   },
   {
     slug: 'prise-de-rendez-vous',

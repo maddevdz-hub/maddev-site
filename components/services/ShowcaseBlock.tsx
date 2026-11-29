@@ -259,6 +259,20 @@ export function ShowcaseBlock({
         </div>
 
         {item.steps ? <ShowcaseSteps steps={item.steps} locale={locale} /> : null}
+
+        {/*
+          Exemple réel (URBEX pour le menu QR) : sous les trois écrans, une
+          ligne discrète qui dit ce que c'est, et le lien pour l'essayer.
+        */}
+        {item.exemple ? (
+          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+            <p className="max-w-xl text-[14px] leading-relaxed text-txt2">{item.exemple.mention[locale]}</p>
+            <ButtonLink href={item.exemple.href} external variant="secondary" size="lg">
+              {item.exemple.cta[locale]}
+              <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+            </ButtonLink>
+          </div>
+        ) : null}
       </Container>
     </section>
   );

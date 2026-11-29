@@ -273,23 +273,31 @@ agence qui dessine de faux écrans se trahit immédiatement. Tant qu'une
 capture réelle n'existe pas, on affiche un cadre navigateur neutre portant
 l'URL réelle du projet, ou un visuel de marque.
 
-### URBEX : une étude de cas, pas un client (novembre 2026)
+### URBEX : l'exemple du menu QR, pas un client (novembre 2026)
 
-La page `/{fr,ar}/etudes-de-cas/urbex` présente une proposition conçue pour
-URBEX Food & Snacks (Bordj Bou Arréridj), publiée **avec l'accord écrit du
-gérant**. URBEX n'est **pas** encore client. Formule imposée, partout où le
-projet apparaît :
+URBEX Food & Snacks (Bordj Bou Arréridj) a donné son **accord écrit** pour
+publier la proposition que nous lui avons conçue. Décision : **pas de page
+séparée** « étude de cas » (commencée puis annulée par revert) ; URBEX est
+**l'exemple du bloc du service « Menu QR »** de /services, à la place de
+Café Zitouna, avec la même présentation (trois téléphones et légendes
+numérotées) : l'autocollant QR de la table 1, le menu aux prix sauce rouge /
+sauce blanche, le message WhatsApp prêt à partir. Images :
+`npm run exemple:urbex` (captures 390 px de `../urbex-proposition`, WebP).
 
-- FR : « Étude de cas — proposition conçue pour URBEX, publiée avec l'accord
-  du gérant »
-- AR : « دراسة حالة — مقترح صمّمناه لـ URBEX، يُنشر بموافقة صاحب المطعم »
+Sous les téléphones, la seule mention autorisée :
+
+- FR : « Exemple réel : URBEX, Bordj Bou Arréridj — publié avec l'accord du
+  gérant »
+- AR : « مثال حقيقي: URBEX، برج بوعريريج — يُنشر بموافقة صاحب المطعم »
 
 Jamais « client », « réalisation » ni « référence » tant que le gérant n'a
 pas mis le projet en ligne et que ce n'est pas dit explicitement. Aucune
 statistique de résultat (commandes, chiffre d'affaires) : le projet n'est pas
-en ligne chez eux. Seuls les faits publics observés sont cités (abonnés
-Instagram datés, horaires, carte, numéros, zones de livraison). La page porte
-l'identité MADDEV ; seules les captures montrent celle d'URBEX.
+en ligne chez eux. Le bloc porte l'identité MADDEV ; seules les captures
+montrent celle d'URBEX.
+
+La démo **Café Zitouna** (`/demo/menu`) reste en ligne à son adresse ; elle
+n'est simplement plus l'exemple de ce bloc.
 
 ### Le bilinguisme n'est jamais un argument
 
@@ -723,7 +731,8 @@ ses créneaux pris pour le cabinet, la carte pour le café.
 
 Le script **échoue franchement** : si une page répond en erreur (statut ≥ 400)
 ou si un élément attendu manque, il s'arrête avec un code de sortie non nul et
-laisse le fichier existant intact. Les captures sont `capture-menu.png`,
+laisse le fichier existant intact. Les captures sont `capture-menu.png`
+(Café Zitouna, plus affichée : le bloc Menu QR montre URBEX, voir §5),
 `capture-el-yasmine.png` (nom changé avec la démo : `next/image` met en cache
 par URL, un même nom aurait servi l'ancienne image) et `capture-showroom.jpg`.
 
