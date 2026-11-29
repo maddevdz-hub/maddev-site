@@ -273,6 +273,24 @@ agence qui dessine de faux écrans se trahit immédiatement. Tant qu'une
 capture réelle n'existe pas, on affiche un cadre navigateur neutre portant
 l'URL réelle du projet, ou un visuel de marque.
 
+### URBEX : une étude de cas, pas un client (novembre 2026)
+
+La page `/{fr,ar}/etudes-de-cas/urbex` présente une proposition conçue pour
+URBEX Food & Snacks (Bordj Bou Arréridj), publiée **avec l'accord écrit du
+gérant**. URBEX n'est **pas** encore client. Formule imposée, partout où le
+projet apparaît :
+
+- FR : « Étude de cas — proposition conçue pour URBEX, publiée avec l'accord
+  du gérant »
+- AR : « دراسة حالة — مقترح صمّمناه لـ URBEX، يُنشر بموافقة صاحب المطعم »
+
+Jamais « client », « réalisation » ni « référence » tant que le gérant n'a
+pas mis le projet en ligne et que ce n'est pas dit explicitement. Aucune
+statistique de résultat (commandes, chiffre d'affaires) : le projet n'est pas
+en ligne chez eux. Seuls les faits publics observés sont cités (abonnés
+Instagram datés, horaires, carte, numéros, zones de livraison). La page porte
+l'identité MADDEV ; seules les captures montrent celle d'URBEX.
+
 ### Le bilinguisme n'est jamais un argument
 
 C'est le minimum, pas un avantage. En faire un argument nous rabaisse. Le
