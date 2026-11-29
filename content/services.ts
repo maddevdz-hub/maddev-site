@@ -191,8 +191,8 @@ export const services: Service[] = [
       ],
       ar: [
         'الطلب على الطاولة، أو للأخذ مع وقت الاستلام، أو للتوصيل حسب الحي',
-        'الطلب يصلكم كاملًا في رسالة واتساب واحدة',
-        'الأسعار والأطباق النافدة تُعدَّل من هاتفكم',
+        'الطلب يصلك كاملًا في رسالة واتساب واحدة',
+        'الأسعار والأطباق النافدة تُعدَّل من هاتفك',
       ],
     },
     useCases: {
@@ -201,9 +201,10 @@ export const services: Service[] = [
     },
     timeline: { fr: '1 semaine', ar: 'أسبوع واحد' },
     /*
-     * L'exemple du bloc : URBEX (Bordj Bou Arréridj), proposition publiée
-     * avec l'accord du gérant — un exemple réel, jamais présenté comme un
-     * client (CONTEXTE.md §5). Images : npm run exemple:urbex.
+     * L'exemple du bloc : URBEX (Bordj Bou Arréridj), « exemple réel » —
+     * jamais « client » ni « réalisation » (CONTEXTE.md §5). La mention de
+     * son accord écrit n'est plus affichée, à la demande du propriétaire.
+     * Images : npm run exemple:urbex.
      * La démo Café Zitouna reste en ligne (/demo/menu) mais n'est plus
      * l'exemple de ce bloc.
      */
@@ -225,13 +226,13 @@ export const services: Service[] = [
       },
       {
         src: '/services/etape-urbex-3.webp',
-        caption: { fr: 'La commande arrive complète sur WhatsApp', ar: 'الطلب يصلكم كاملًا على واتساب' },
+        caption: { fr: 'La commande arrive complète sur WhatsApp', ar: 'الطلب يصلك كاملًا على واتساب' },
       },
     ],
     exemple: {
       mention: {
-        fr: 'Exemple réel : URBEX, Bordj Bou Arréridj — publié avec l’accord du gérant',
-        ar: 'مثال حقيقي: URBEX، برج بوعريريج — يُنشر بموافقة صاحب المطعم',
+        fr: 'Exemple réel : URBEX, Bordj Bou Arréridj',
+        ar: 'مثال حقيقي: URBEX، برج بوعريريج',
       },
       href: 'https://carte-bba-p7.vercel.app',
       cta: { fr: 'Essayer l’exemple', ar: 'جرّب المثال' },
@@ -432,7 +433,7 @@ export const services: Service[] = [
     solves: { fr: 'Un outil à vous', ar: 'أداة خاصة بك' },
     benefit: {
       fr: 'L’outil de votre métier, installé sur vos téléphones',
-      ar: 'أداة عملك، مثبَّتة على هواتفكم',
+      ar: 'أداة عملك، مثبَّتة على هاتفك',
     },
     lead: {
       fr: 'Quand aucun logiciel du marché ne correspond à votre façon de travailler, on construit celui qui manque : il s’ouvre dans le navigateur et s’installe sur l’écran d’accueil comme une application.',

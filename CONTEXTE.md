@@ -286,9 +286,13 @@ sauce blanche, le message WhatsApp prêt à partir. Images :
 
 Sous les téléphones, la seule mention autorisée :
 
-- FR : « Exemple réel : URBEX, Bordj Bou Arréridj — publié avec l'accord du
-  gérant »
-- AR : « مثال حقيقي: URBEX، برج بوعريريج — يُنشر بموافقة صاحب المطعم »
+- FR : « Exemple réel : URBEX, Bordj Bou Arréridj »
+- AR : « مثال حقيقي: URBEX، برج بوعريريج »
+
+La mention de l'accord du gérant (« avec l'accord du gérant » /
+« بموافقة صاحب المطعم ») **n'est plus affichée nulle part**, à la demande du
+propriétaire (novembre 2026). L'accord écrit existe toujours ; il n'est
+simplement plus cité sur le site.
 
 Jamais « client », « réalisation » ni « référence » tant que le gérant n'a
 pas mis le projet en ligne et que ce n'est pas dit explicitement. Aucune
