@@ -29,7 +29,7 @@ chaque section numérotée.
 - [x] Étape 1 — PhoneFirst : étiquette « Zone du pouce » hors du cadre (ordinateur seulement), halo centré sur le bouton de commande, colonnes fondues sur les quatre bords et entières, filigrane DD dans la section
 - [x] Étape 2 — Rail sur téléphone : cartes à ≈ 82 % de l'écran sous md, la suivante dépasse, padding de fin
 - [x] Étape 3 — Supprimer FeaturedWork.tsx ; description AR de la page Confidentialité (« ملفّ تعريف الارتباط الخاص باللغة »)
-- [ ] Étape 4 — Bande défilante « Nous créons pour » sous les quatre promesses (TrustBar)
+- [x] Étape 4 — Bande défilante « Nous créons pour » sous les quatre promesses (TrustBar)
 - [ ] Étape 5 — Vérification (typecheck, lint, build, verifie:liens, captures, arabe) puis push
 
 ## 1. Fin de la phase 2

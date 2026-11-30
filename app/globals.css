@@ -247,3 +247,67 @@
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Bande des activités (components/home/BandeActivites.tsx)
+   La piste contient la liste deux fois : glisser de la moitié de sa
+   largeur ramène exactement au point de départ. En RTL, la piste est
+   ancrée à droite et glisse vers la droite.
+------------------------------------------------------------------- */
+.bande-fenetre {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.bande-piste {
+  animation: bande-defile 40s linear infinite;
+}
+[dir='rtl'] .bande-piste {
+  animation-name: bande-defile-rtl;
+}
+.bande:hover .bande-piste,
+[data-pause] .bande-piste {
+  animation-play-state: paused;
+}
+@keyframes bande-defile {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bande-defile-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bande {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+  .bande-fenetre {
+    flex: 0 1 auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .bande-piste {
+    animation: none !important;
+    width: auto;
+  }
+  .bande-liste {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+    flex-shrink: 1;
+  }
+  .bande-copie,
+  .bande-liste li:last-child .bande-point {
+    display: none;
+  }
+}

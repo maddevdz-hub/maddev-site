@@ -75,7 +75,7 @@ export default async function HomePage({
       />
       <Hero locale={locale} dict={dict} />
       <QuizEntry locale={locale} dict={dict} />
-      <TrustBar dict={dict} />
+      <TrustBar dict={dict} locale={locale} />
       <ServicesPreview locale={locale} dict={dict} />
       <WorksRail locale={locale} />
       <PhoneFirst locale={locale} />

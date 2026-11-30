@@ -1,9 +1,14 @@
+import { BandeActivites } from '@/components/home/BandeActivites';
 import { Container } from '@/components/ui/Container';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 
-/** Quatre arguments de réassurance, juste sous le hero. */
-export function TrustBar({ dict }: { dict: Dictionary }) {
+/**
+ * Quatre arguments de réassurance, juste sous le hero, puis la bande
+ * défilante des activités (« Nous créons pour … »).
+ */
+export function TrustBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.home.trust;
   const points = [
     { key: 'fast', icon: <BoltIcon />, ...t.fast },
@@ -38,6 +43,7 @@ export function TrustBar({ dict }: { dict: Dictionary }) {
             </RevealItem>
           ))}
         </RevealGroup>
+        <BandeActivites locale={locale} />
       </Container>
     </section>
   );
