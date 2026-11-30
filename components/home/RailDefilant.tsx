@@ -91,8 +91,10 @@ export function RailDefilant({
     </button>
   );
 
+  // Sous md, padding de fin calculé pour que la dernière carte puisse venir
+  // s'aligner au début comme les autres (cartes à 82vw, puis 400 px dès sm).
   const marges =
-    'px-5 scroll-px-5 sm:px-8 sm:scroll-px-8 lg:px-[max(2rem,calc((100%-1180px)/2+2rem))] lg:scroll-px-[max(2rem,calc((100%-1180px)/2+2rem))]';
+    'px-5 scroll-px-5 max-sm:pe-[calc(18vw-1.25rem)] sm:px-8 sm:scroll-px-8 sm:max-md:pe-[calc(100vw-400px-2rem)] lg:px-[max(2rem,calc((100%-1180px)/2+2rem))] lg:scroll-px-[max(2rem,calc((100%-1180px)/2+2rem))]';
 
   return (
     <div className="flex flex-col gap-10">
@@ -107,7 +109,7 @@ export function RailDefilant({
       <div className="relative">
         <ul
           ref={piste}
-          className={`flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${marges}`}
+          className={`flex snap-x snap-mandatory gap-3 overflow-x-auto sm:gap-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${marges}`}
         >
           {children}
         </ul>

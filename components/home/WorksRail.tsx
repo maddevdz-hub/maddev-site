@@ -78,7 +78,7 @@ function Carte({ travail, locale, qr, legendeQr }: { travail: Travail; locale: L
   return (
     <li
       data-carte
-      className="flex w-[85vw] max-w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-ink3 sm:w-[400px]"
+      className="flex w-[82vw] max-w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-ink3 sm:w-[400px]"
     >
       <div className="relative h-[300px] overflow-hidden bg-ink">
         <Visuel travail={travail} locale={locale} />
