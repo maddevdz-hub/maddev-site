@@ -12,6 +12,7 @@ import { projects } from '@/content/projects';
 import { whatsappQuizLink } from '@/content/site';
 import {
   conclusions,
+  questions,
   situations,
   type Answers,
   type Recommendation,
@@ -54,6 +55,13 @@ export function ResultCard({
   } = recommendation;
 
   const serviceName = service.name[locale];
+
+  // L'activité choisie à la première question part dans le message
+  // WhatsApp. « J'ai déjà un site » n'est pas une activité : rien n'est ajouté.
+  const activite =
+    answers.situation && answers.situation !== 'refonte'
+      ? questions[0].options.find((o) => o.value === answers.situation)?.label[locale]
+      : undefined;
 
   // Le budget voyage dans l'URL vers /contact pour arriver dans la demande,
   // sans jamais être réaffiché au visiteur.
@@ -248,7 +256,7 @@ export function ResultCard({
         </ButtonLink>
 
         <ButtonLink
-          href={whatsappQuizLink(locale, serviceName)}
+          href={whatsappQuizLink(locale, serviceName, activite)}
           external
           variant="secondary"
           size="lg"

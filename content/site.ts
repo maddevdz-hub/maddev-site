@@ -34,10 +34,18 @@ export function whatsappLink(locale: 'ar' | 'fr', serviceLabel?: string): string
 export function whatsappQuizLink(
   locale: 'ar' | 'fr',
   serviceLabel: string,
+  /** L'activité choisie à la première question, quand c'en est une. */
+  activite?: string,
 ): string {
-  const text =
+  const base =
     locale === 'ar'
       ? `مرحبًا MADDEV، أوصى بي المُوجِّه بـ«${serviceLabel}»، وأودّ مناقشة الأمر.`
       : `Bonjour MADDEV, le configurateur m’a recommandé « ${serviceLabel} », je souhaite en discuter.`;
+  const ligneActivite = activite
+    ? locale === 'ar'
+      ? `\nنشاطي: ${activite}`
+      : `\nMon activité : ${activite}`
+    : '';
+  const text = base + ligneActivite;
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

@@ -19,7 +19,7 @@ chaque section numérotée.
 - [x] Étape 6 — Section « نصنع للهاتف أوّلًا / Pensé d'abord pour le téléphone »
 - [x] Étape 7 — Bouton WhatsApp flottant contextuel
 - [x] Étape 8 — « فحص مجاني لصفحتك / Un avis gratuit sur votre page » (accueil et /contact)
-- [ ] Étape 9 — Fin du questionnaire : activité dans le message WhatsApp (si disponible)
+- [x] Étape 9 — Fin du questionnaire : activité dans le message WhatsApp (si disponible)
 - [ ] Étape 10 — Deux décisions à montrer : visuel DD du hero sur téléphone ; texte de la page Confidentialité, puis la page
 - [ ] Étape 11 — Vérification finale (typecheck, lint, build, verifie:liens, verifie:boutique, parcours:boutique, grep, captures) puis push
 - [ ] Étape 12 — Liste exacte de ce que le propriétaire fait sur Vercel (variables, Resend, tests en production)
