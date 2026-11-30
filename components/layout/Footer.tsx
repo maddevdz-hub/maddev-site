@@ -2,6 +2,7 @@
 import { Logo } from '@/components/brand/Logo';
 import { DDPattern } from '@/components/brand/DDPattern';
 import { Container } from '@/components/ui/Container';
+import { confidentialite } from '@/content/confidentialite';
 import { primaryServices } from '@/content/services';
 import { site, whatsappLink } from '@/content/site';
 import { href, routes, type Locale } from '@/i18n/config';
@@ -122,7 +123,15 @@ export function Footer({
           <p>
             <span className="numerals">© {year}</span> {site.name} — {t.rights}
           </p>
-          <p>{t.builtWith}</p>
+          <div className="flex flex-wrap items-center gap-x-4">
+            <Link
+              href={href(locale, routes.privacy)}
+              className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-txt hover:underline"
+            >
+              {confidentialite.lienPied[locale]}
+            </Link>
+            <p>{t.builtWith}</p>
+          </div>
         </div>
       </Container>
     </footer>

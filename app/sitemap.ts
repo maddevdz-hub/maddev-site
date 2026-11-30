@@ -23,6 +23,7 @@ const sourceFile: Record<string, string> = {
   [routes.quiz]: 'app/[locale]/quiz/page.tsx',
   [routes.about]: 'app/[locale]/a-propos/page.tsx',
   [routes.compare]: 'app/[locale]/site-ou-facebook/page.tsx',
+  [routes.privacy]: 'content/confidentialite.ts',
 };
 
 /**

@@ -48,6 +48,7 @@ export const routes = {
   quiz: '/quiz',
   about: '/a-propos',
   compare: '/site-ou-facebook',
+  privacy: '/confidentialite',
 } as const;
 
 /** Construit une URL localisée : href('fr', '/services') -> '/fr/services' */
