@@ -21,7 +21,7 @@ chaque section numérotée.
 - [x] Étape 8 — « فحص مجاني لصفحتك / Un avis gratuit sur votre page » (accueil et /contact)
 - [x] Étape 9 — Fin du questionnaire : activité dans le message WhatsApp (si disponible)
 - [x] Étape 10 — Deux décisions à montrer : visuel DD du hero sur téléphone ; texte de la page Confidentialité, puis la page
-- [ ] Étape 11 — Vérification finale (typecheck, lint, build, verifie:liens, verifie:boutique, parcours:boutique, grep, captures) puis push
+- [x] Étape 11 — Vérification finale (typecheck, lint, build, verifie:liens, verifie:boutique, parcours:boutique, grep, captures) puis push
 - [ ] Étape 12 — Liste exacte de ce que le propriétaire fait sur Vercel (variables, Resend, tests en production)
 
 ## 1. Fin de la phase 2
@@ -36,7 +36,8 @@ chaque section numérotée.
     pousser, vérifier les préchargements sur Vercel, remesurer.
 
 ## 2. Lancement
-- [ ] Page Confidentialité FR/AR (/fr/confidentialite, /ar/confidentialite), lien dans le pied de page. Contenu factuel uniquement, d'après le code : ce que le formulaire collecte, où ça va (email via Resend), durée de conservation à me demander, WhatsApp, absence de cookies publicitaires tant que le pixel n'est pas activé. Me montrer le texte avant d'écrire.
+- [x] Page Confidentialité FR/AR (/fr/confidentialite, /ar/confidentialite), lien dans le pied de page. Contenu factuel uniquement, d'après le code : ce que le formulaire collecte, où ça va (email via Resend), durée de conservation à me demander, WhatsApp, absence de cookies publicitaires tant que le pixel n'est pas activé. Me montrer le texte avant d'écrire.
+  - Fait à l'étape 10 de la section 0 (f5093c5) : texte validé, conservation 12 mois après le dernier échange.
 - [ ] Me donner les étapes pour ajouter maddev.dev et www.maddev.dev au projet Vercel, avec les enregistrements DNS exacts
 - [ ] Me donner les étapes Resend : vérification du domaine maddev.dev (enregistrements DNS), création de la clé
 - [ ] Liste des variables à saisir sur Vercel (NEXT_PUBLIC_SITE_URL, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL), sans valeur inventée
