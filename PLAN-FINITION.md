@@ -30,7 +30,7 @@ chaque section numérotée.
 - [x] Étape 2 — Rail sur téléphone : cartes à ≈ 82 % de l'écran sous md, la suivante dépasse, padding de fin
 - [x] Étape 3 — Supprimer FeaturedWork.tsx ; description AR de la page Confidentialité (« ملفّ تعريف الارتباط الخاص باللغة »)
 - [x] Étape 4 — Bande défilante « Nous créons pour » sous les quatre promesses (TrustBar)
-- [ ] Étape 5 — Vérification (typecheck, lint, build, verifie:liens, captures, arabe) puis push
+- [x] Étape 5 — Vérification (typecheck, lint, build, verifie:liens, captures, arabe) puis push
 
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
