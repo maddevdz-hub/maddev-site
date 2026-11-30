@@ -6,6 +6,7 @@ import { AmbientBackground } from '@/components/ui/AmbientBackground';
 import { Container } from '@/components/ui/Container';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactInfo } from '@/components/contact/ContactInfo';
+import { AvisGratuit } from '@/components/home/AvisGratuit';
 import { FaqSection } from '@/components/faq/FaqSection';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -85,6 +86,9 @@ export default async function ContactPage({
 
       {/* Les objections se lèvent au moment où l'on hésite à écrire. */}
       <FaqSection locale={locale} dict={dict} tone="alt" />
+
+      {/* Pour qui n'est pas prêt à écrire : un premier avis gratuit sur sa page. */}
+      <AvisGratuit locale={locale} />
     </section>
   );
 }
