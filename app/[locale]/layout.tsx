@@ -6,6 +6,7 @@ import '@/app/globals.css';
 import { fontVariables } from '@/app/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { getDictionary } from '@/i18n/dictionaries';
 import { isLocale, locales, localeDirection, type Locale } from '@/i18n/config';
@@ -87,6 +88,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} dict={dict} />
+          <WhatsAppFloat locale={locale} />
         </LocaleProvider>
       </body>
     </html>

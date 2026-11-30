@@ -25,7 +25,8 @@ export function CtaSection({
   className?: string;
 }) {
   return (
-    <section className={cn('relative isolate overflow-hidden py-20 lg:py-28', className)}>
+    // data-cta-final : le bouton WhatsApp flottant s'efface quand cette section est à l'écran.
+    <section data-cta-final className={cn('relative isolate overflow-hidden py-20 lg:py-28', className)}>
       <AmbientBackground patternId={patternId} intensity="soft" />
 
       <Container>
