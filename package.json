@@ -20,7 +20,8 @@
     "icones:registre": "node scripts/icones-registre.mjs",
     "verifie:liens": "node scripts/verifie-liens.mjs",
     "parcours:boutique": "node scripts/parcours-boutique.mjs",
-    "exemple:urbex": "node scripts/exemple-urbex.mjs"
+    "exemple:urbex": "node scripts/exemple-urbex.mjs",
+    "telephones:accueil": "node scripts/telephones-accueil.mjs"
   },
   "engines": {
     "node": ">=18.17"

@@ -191,3 +191,50 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Section « Pensé d'abord pour le téléphone » (components/home/PhoneFirst.tsx).
+ * Colonnes de captures qui défilent lentement, en sens alterné (contenu
+ * dupliqué : translateY 0 → −50 % boucle sans à-coup), et zone du pouce qui
+ * pulse. En pause hors écran ([data-pause], PauseHorsEcran.tsx). Avec
+ * prefers-reduced-motion, tout s'arrête — `animation: none`, et non la durée
+ * quasi nulle de la règle globale ci-dessus, qui figerait les colonnes à −50 %.
+ */
+.pf-defile {
+  animation: pf-defile var(--pf-duree, 46s) linear infinite;
+}
+.pf-defile-inverse {
+  animation-direction: reverse;
+}
+.pf-pouce {
+  animation: pf-pouce 3.2s ease-in-out infinite;
+}
+[data-pause] .pf-defile,
+[data-pause] .pf-pouce {
+  animation-play-state: paused;
+}
+@keyframes pf-defile {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes pf-pouce {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-defile,
+  .pf-pouce {
+    animation: none !important;
+  }
+}

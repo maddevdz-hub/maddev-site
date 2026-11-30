@@ -16,7 +16,7 @@ chaque section numérotée.
 - [x] Étape 3 — Accessibilité : sous-navigation des groupes à 44 px, bouton aria-expanded du menu, « Voir côté patient »
 - [x] Étape 4 — Section « أعمالنا / Nos travaux » : le rail (remplace FeaturedWork sur l'accueil)
 - [x] Étape 5 — « Scannez pour essayer » sur ordinateur (QR sur chaque carte du rail)
-- [ ] Étape 6 — Section « نصنع للهاتف أوّلًا / Pensé d'abord pour le téléphone »
+- [x] Étape 6 — Section « نصنع للهاتف أوّلًا / Pensé d'abord pour le téléphone »
 - [ ] Étape 7 — Bouton WhatsApp flottant contextuel
 - [ ] Étape 8 — « فحص مجاني لصفحتك / Un avis gratuit sur votre page » (accueil et /contact)
 - [ ] Étape 9 — Fin du questionnaire : activité dans le message WhatsApp (si disponible)
