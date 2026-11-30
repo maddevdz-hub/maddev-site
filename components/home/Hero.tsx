@@ -129,7 +129,7 @@ export function Hero({
 
           {/* Colonne visuelle : symbole DD, anneaux rotatifs, halo pulsant */}
           <div
-            className="relative mx-auto mt-7 flex aspect-square w-full max-w-[380px] items-center justify-center lg:mt-0 lg:max-w-[460px]"
+            className="relative mx-auto mt-2 flex aspect-square w-full max-w-[200px] items-center sm:mt-7 sm:max-w-[380px] justify-center lg:mt-0 lg:max-w-[460px]"
           >
             <HeroEmblem alt={t.logoAlt} />
           </div>
