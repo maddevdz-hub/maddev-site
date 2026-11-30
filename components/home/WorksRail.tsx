@@ -5,7 +5,9 @@ import { ArrowIcon } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Badge';
 import { RailDefilant } from '@/components/home/RailDefilant';
 import { travaux, travauxEnTete, type Travail } from '@/content/works';
+import { site } from '@/content/site';
 import type { Locale } from '@/i18n/config';
+import { qrSvg } from '@/lib/qr';
 
 /**
  * « أعمالنا / Nos travaux » — le rail de l'accueil (remplace FeaturedWork).
@@ -15,9 +17,22 @@ import type { Locale } from '@/i18n/config';
  * qu'il est (réalisation, exemple réel, démo), titre, phrase, lien.
  * Ancre #nos-travaux : le bouton de la section « Pensé d'abord pour le
  * téléphone » y renvoie.
+ *
+ * Sur ordinateur seulement (lg), chaque carte porte un petit QR vers son
+ * lien : on regarde le site sur grand écran, on l'essaie sur son téléphone.
+ * Généré côté serveur (lib/qr.ts) ; pour les démos internes, l'adresse est
+ * absolue, construite depuis site.url (NEXT_PUBLIC_SITE_URL).
  */
-export function WorksRail({ locale }: { locale: Locale }) {
+export async function WorksRail({ locale }: { locale: Locale }) {
   const t = travauxEnTete;
+  const qrs = Object.fromEntries(
+    await Promise.all(
+      travaux.map(async (travail) => {
+        const url = travail.lien.externe ? travail.lien.href : `${site.url}${travail.lien.href}`;
+        return [travail.id, await qrSvg(url, { dark: '#14161c', light: '#f7f6f4' })] as const;
+      }),
+    ),
+  );
 
   return (
     <section id="nos-travaux" className="relative scroll-mt-24 border-t border-line bg-ink2 py-16 sm:py-20 lg:py-28">
@@ -36,7 +51,7 @@ export function WorksRail({ locale }: { locale: Locale }) {
         }
       >
         {travaux.map((travail) => (
-          <Carte key={travail.id} travail={travail} locale={locale} />
+          <Carte key={travail.id} travail={travail} locale={locale} qr={qrs[travail.id]} legendeQr={t.scanner[locale]} />
         ))}
       </RailDefilant>
     </section>
@@ -49,7 +64,7 @@ const STATUT: Record<Travail['statut'], string> = {
   demo: 'border border-line2 text-txt2',
 };
 
-function Carte({ travail, locale }: { travail: Travail; locale: Locale }) {
+function Carte({ travail, locale, qr, legendeQr }: { travail: Travail; locale: Locale; qr: string; legendeQr: string }) {
   const { lien } = travail;
   const contenuLien = (
     <>
@@ -58,7 +73,7 @@ function Carte({ travail, locale }: { travail: Travail; locale: Locale }) {
     </>
   );
   const classeLien =
-    'group inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-semibold text-coral2 transition-colors hover:text-coral';
+    'group inline-flex min-h-[44px] w-fit shrink-0 items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-coral2 transition-colors hover:text-coral';
 
   return (
     <li
@@ -76,15 +91,27 @@ function Carte({ travail, locale }: { travail: Travail; locale: Locale }) {
         </span>
         <h3 className="text-[20px] font-bold leading-snug text-txt">{travail.titre[locale]}</h3>
         <p className="flex-1 text-[15px] leading-relaxed text-txt2">{travail.phrase[locale]}</p>
-        {lien.externe ? (
-          <a href={lien.href} target="_blank" rel="noopener" className={classeLien}>
-            {contenuLien}
-          </a>
-        ) : (
-          <Link href={lien.href} className={classeLien}>
-            {contenuLien}
-          </Link>
-        )}
+        <div className="flex w-full items-center justify-between gap-4">
+          {lien.externe ? (
+            <a href={lien.href} target="_blank" rel="noopener" className={classeLien}>
+              {contenuLien}
+            </a>
+          ) : (
+            <Link href={lien.href} className={classeLien}>
+              {contenuLien}
+            </Link>
+          )}
+          {/* Ordinateur seulement : le QR vers le même lien, et sa légende. */}
+          <div className="hidden items-center gap-3 lg:flex">
+            <span className="max-w-[9.5rem] text-end text-[12px] leading-snug text-txt2">{legendeQr}</span>
+            <span
+              aria-hidden="true"
+              // Marge claire de 4 px : la zone de silence dont un lecteur a besoin.
+              className="block h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[10px] bg-[#f7f6f4] p-1 [&>svg]:h-full [&>svg]:w-full"
+              dangerouslySetInnerHTML={{ __html: qr }}
+            />
+          </div>
+        </div>
       </div>
     </li>
   );

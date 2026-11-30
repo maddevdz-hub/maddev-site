@@ -15,7 +15,7 @@ chaque section numérotée.
 - [x] Étape 2 — Démo Café Zitouna sans numéro de téléphone
 - [x] Étape 3 — Accessibilité : sous-navigation des groupes à 44 px, bouton aria-expanded du menu, « Voir côté patient »
 - [x] Étape 4 — Section « أعمالنا / Nos travaux » : le rail (remplace FeaturedWork sur l'accueil)
-- [ ] Étape 5 — « Scannez pour essayer » sur ordinateur (QR sur chaque carte du rail)
+- [x] Étape 5 — « Scannez pour essayer » sur ordinateur (QR sur chaque carte du rail)
 - [ ] Étape 6 — Section « نصنع للهاتف أوّلًا / Pensé d'abord pour le téléphone »
 - [ ] Étape 7 — Bouton WhatsApp flottant contextuel
 - [ ] Étape 8 — « فحص مجاني لصفحتك / Un avis gratuit sur votre page » (accueil et /contact)

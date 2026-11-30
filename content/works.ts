@@ -44,6 +44,7 @@ export const travauxEnTete = {
   precedent: { ar: 'السابق', fr: 'Précédent' },
   suivant: { ar: 'التالي', fr: 'Suivant' },
   aller: { ar: 'العمل', fr: 'Travail' },
+  scanner: { ar: 'امسح وجرّبه على هاتفك', fr: 'Scannez pour l’essayer sur votre téléphone' },
 } satisfies Record<string, Bilingual>;
 
 const showroom = projects.find((p) => p.slug === 'showroom-meubles-bba');
