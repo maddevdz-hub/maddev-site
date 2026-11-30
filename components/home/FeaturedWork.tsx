@@ -8,6 +8,11 @@ import { href, routes, type Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 
 /**
+ * PLUS APPELÉ depuis novembre 2026 : remplacé sur l'accueil par le rail
+ * « Nos travaux » (components/home/WorksRail.tsx). Laissé en place, comme le
+ * veut CONTEXTE.md §6 : un composant ressuscité cassé coûte plus qu'un mort
+ * visible.
+ *
  * Réalisation mise en avant sur l'accueil.
  *
  * Le contenu vient de content/projects.ts, pas des fichiers de traduction :

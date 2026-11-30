@@ -14,7 +14,7 @@ chaque section numérotée.
 - [x] Étape 1 — Corrections de texte : mention URBEX sans l'accord du gérant ; arabe au singulier (يصلك، هاتفك)
 - [x] Étape 2 — Démo Café Zitouna sans numéro de téléphone
 - [x] Étape 3 — Accessibilité : sous-navigation des groupes à 44 px, bouton aria-expanded du menu, « Voir côté patient »
-- [ ] Étape 4 — Section « أعمالنا / Nos travaux » : le rail (remplace FeaturedWork sur l'accueil)
+- [x] Étape 4 — Section « أعمالنا / Nos travaux » : le rail (remplace FeaturedWork sur l'accueil)
 - [ ] Étape 5 — « Scannez pour essayer » sur ordinateur (QR sur chaque carte du rail)
 - [ ] Étape 6 — Section « نصنع للهاتف أوّلًا / Pensé d'abord pour le téléphone »
 - [ ] Étape 7 — Bouton WhatsApp flottant contextuel

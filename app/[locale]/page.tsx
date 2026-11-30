@@ -5,7 +5,7 @@ import { Hero } from '@/components/home/Hero';
 import { QuizEntry } from '@/components/home/QuizEntry';
 import { TrustBar } from '@/components/home/TrustBar';
 import { ServicesPreview } from '@/components/home/ServicesPreview';
-import { FeaturedWork } from '@/components/home/FeaturedWork';
+import { WorksRail } from '@/components/home/WorksRail';
 import { WhyMaddev } from '@/components/home/WhyMaddev';
 import { FaqSection } from '@/components/faq/FaqSection';
 import { CtaSection } from '@/components/ui/CtaSection';
@@ -75,7 +75,7 @@ export default async function HomePage({
       <QuizEntry locale={locale} dict={dict} />
       <TrustBar dict={dict} />
       <ServicesPreview locale={locale} dict={dict} />
-      <FeaturedWork locale={locale} dict={dict} />
+      <WorksRail locale={locale} />
       <WhyMaddev dict={dict} />
       <FaqSection locale={locale} dict={dict} />
       <CtaSection
