@@ -88,7 +88,6 @@ export default function MenuDemoPage() {
           {/* L'accroche, descendue de l'en-tête : on la lit une fois choisi. */}
           <p>{cafe.tagline}</p>
           <p>{cafe.address}</p>
-          <p className="numerals">{cafe.phoneDisplay}</p>
 
           <div className="mt-2 flex flex-wrap gap-2">
             <Link

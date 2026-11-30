@@ -23,8 +23,6 @@ export const cafe: DemoBrand & {
   hours: string;
   opensAt: number;
   closesAt: number;
-  /** Le numéro affiché sur l'affiche du QR — fictif, jamais attribué. */
-  phoneDisplay: string;
 } = {
   slug: 'menu',
   name: 'Café Zitouna',
@@ -36,7 +34,7 @@ export const cafe: DemoBrand & {
   /** Bornes réelles, en heures locales : l'indicateur d'ouverture les lit. */
   opensAt: 7,
   closesAt: 23,
-  phoneDisplay: '+213 21 00 00 00',
+  // Aucun numéro de téléphone dans les démos (règle du site) : il a été retiré.
 };
 
 /** Marqueurs affichés sur les plats. */
