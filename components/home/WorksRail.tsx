@@ -10,7 +10,7 @@ import type { Locale } from '@/i18n/config';
 import { qrSvg } from '@/lib/qr';
 
 /**
- * « أعمالنا / Nos travaux » — le rail de l'accueil (remplace FeaturedWork).
+ * « أعمالنا / Nos travaux » — le rail de l’accueil.
  *
  * Une rangée de cartes à défilement natif (scroll-snap), une carte par
  * travail : visuel dans un cadre téléphone ou navigateur, statut dit pour ce

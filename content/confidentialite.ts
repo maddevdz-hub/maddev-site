@@ -22,7 +22,7 @@ export const confidentialite: {
     titre: { fr: 'Confidentialité — MADDEV', ar: 'سياسة الخصوصية — MADDEV' },
     description: {
       fr: 'Ce que le site MADDEV fait de vos informations : formulaire, WhatsApp, cookie de langue, durée de conservation et vos droits.',
-      ar: 'ما يفعله موقع MADDEV بمعلوماتك: الاستمارة، وواتساب، وملف اللغة، ومدّة الاحتفاظ، وحقوقك.',
+      ar: 'ما يفعله موقع MADDEV بمعلوماتك: الاستمارة، وواتساب، وملفّ تعريف الارتباط الخاص باللغة، ومدّة الاحتفاظ، وحقوقك.',
     },
   },
   titre: { fr: 'Confidentialité', ar: 'سياسة الخصوصية' },
