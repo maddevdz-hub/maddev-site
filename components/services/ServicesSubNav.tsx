@@ -77,7 +77,7 @@ export function ServicesSubNav({
                     <a
                       href={`#groupe-${groupe.id}`}
                       tabIndex={visible ? undefined : -1}
-                      className="px-3.5 pt-1 text-[10.5px] font-semibold uppercase tracking-[.14em] text-coral2 hover:text-coral rtl:text-[12px] rtl:tracking-normal"
+                      className="inline-flex min-h-[44px] items-end px-3.5 pb-1 text-[10.5px] font-semibold uppercase tracking-[.14em] text-coral2 hover:text-coral rtl:text-[12px] rtl:tracking-normal"
                     >
                       {groupe.name[locale]}
                     </a>

@@ -157,6 +157,8 @@ export function MenuBoard({ categories }: { categories: MenuCategory[] }) {
                 type="button"
                 onClick={() => setFiltersOpen((v) => !v)}
                 aria-expanded={showFilters}
+                // Le nom commence par le texte visible (WCAG 2.5.3) et dit ce que fait le bouton.
+                aria-label={`${menuUi.filtersLabel} : afficher ou masquer les filtres`}
                 className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-2 text-[13px] font-bold text-[var(--clay-ink)] underline underline-offset-4"
               >
                 {menuUi.filtersLabel}

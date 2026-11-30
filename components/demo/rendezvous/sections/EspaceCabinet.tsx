@@ -64,15 +64,23 @@ function MessageAnnulation({
       </span>
       <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="max-w-[42rem] text-[15px] leading-relaxed text-ink">{typo(texteMessage(liberation))}</p>
-        <button
-          type="button"
-          data-visite={liberation.id === "fantome" ? undefined : "voir-cote-patient"}
-          tabIndex={liberation.id === "fantome" ? -1 : undefined}
-          onClick={voirCotePatient}
-          className="bouton-secondaire min-h-11 shrink-0 px-4 text-sm"
-        >
-          Voir côté patient
-        </button>
+        {liberation.id === "fantome" ? (
+          // Copie invisible (aria-hidden) qui ne sert qu'à réserver la hauteur :
+          // même apparence, mais pas un bouton — aucun élément interactif ne
+          // doit vivre dans une zone cachée aux lecteurs d'écran.
+          <span className="bouton-secondaire inline-flex min-h-11 shrink-0 items-center px-4 text-sm">
+            Voir côté patient
+          </span>
+        ) : (
+          <button
+            type="button"
+            data-visite="voir-cote-patient"
+            onClick={voirCotePatient}
+            className="bouton-secondaire min-h-11 shrink-0 px-4 text-sm"
+          >
+            Voir côté patient
+          </button>
+        )}
       </div>
     </div>
   );
