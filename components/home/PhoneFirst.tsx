@@ -32,9 +32,9 @@ export async function PhoneFirst({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative isolate overflow-hidden border-t border-line py-16 sm:py-20 lg:py-28">
-      {/* Filigrane DD, un seul symbole dans un coin. */}
+      {/* Filigrane DD, un seul symbole dans un coin, entièrement dans la section. */}
       <DDMarkMono
-        className="pointer-events-none absolute -bottom-16 -end-16 -z-10 hidden h-auto w-[360px] opacity-[.06] sm:block"
+        className="pointer-events-none absolute bottom-6 end-6 -z-10 hidden h-auto w-[320px] opacity-[.06] sm:block"
         color="#f4f2ef"
       />
       <Container>
@@ -77,33 +77,38 @@ export async function PhoneFirst({ locale }: { locale: Locale }) {
             <p className="text-[13px] text-txt2">{t.note[locale]}</p>
           </div>
 
-          {/* Scène */}
-          <PauseHorsEcran className="relative h-[460px] overflow-hidden lg:h-[640px]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 flex justify-center gap-4 opacity-[.42] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] lg:gap-5"
-            >
-              {colonnesTelephones.map((colonne, i) => (
-                <div key={i} className={['w-[150px] shrink-0 lg:w-[196px]', i === 2 ? 'hidden lg:block' : ''].join(' ')}>
-                  <div
-                    className={['pf-defile flex flex-col gap-4 lg:gap-5', i % 2 === 1 ? 'pf-defile-inverse' : ''].join(' ')}
-                    style={{ ['--pf-duree' as string]: `${40 + i * 6}s` }}
-                  >
-                    {/* Contenu dupliqué : la boucle reprend sans à-coup. */}
-                    {[...colonne, ...colonne].map((src, j) => (
-                      <Ecran key={j} src={src} />
-                    ))}
+          {/*
+            Scène. Sur ordinateur, elle s'étend jusqu'au bord de la section
+            (côté opposé au texte) pour que les colonnes soient entières ; le
+            téléphone est légèrement décalé vers le texte, ce qui laisse la
+            place à l'étiquette « Zone du pouce » à l'extérieur du cadre.
+          */}
+          <PauseHorsEcran className="relative h-[460px] lg:-me-[calc(2rem+max(0px,(100vw-1180px)/2))] lg:h-[640px]">
+            {/* Colonnes : masque qui fond les quatre bords (globals.css). */}
+            <div aria-hidden="true" className="pf-masque absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 flex justify-center gap-4 opacity-[.42] lg:gap-5">
+                {colonnesTelephones.map((colonne, i) => (
+                  <div key={i} className={['w-[150px] shrink-0 lg:w-[176px]', i === 2 ? 'hidden xl:block' : ''].join(' ')}>
+                    <div
+                      className={['pf-defile flex flex-col gap-4 lg:gap-5', i % 2 === 1 ? 'pf-defile-inverse' : ''].join(' ')}
+                      style={{ ['--pf-duree' as string]: `${40 + i * 6}s` }}
+                    >
+                      {/* Contenu dupliqué : la boucle reprend sans à-coup. */}
+                      {[...colonne, ...colonne].map((src, j) => (
+                        <Ecran key={j} src={src} />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* Halo et téléphone central */}
             <span
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-coral/25 blur-3xl"
+              className="absolute start-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-coral/25 blur-3xl rtl:translate-x-1/2 lg:start-[45%]"
             />
-            <div className="absolute left-1/2 top-1/2 w-[220px] -translate-x-1/2 -translate-y-1/2 lg:w-[280px]">
+            <div className="absolute start-1/2 top-1/2 w-[220px] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 lg:start-[45%] lg:w-[250px] xl:w-[280px]">
               <div className="rounded-[36px] border border-line2 bg-ink3 p-2 shadow-[0_40px_80px_-24px_rgba(0,0,0,.9)]">
                 <div className="relative overflow-hidden rounded-[29px]">
                   <Image
@@ -115,19 +120,31 @@ export async function PhoneFirst({ locale }: { locale: Locale }) {
                     unoptimized
                     className="block h-auto w-full"
                   />
-                  {/* Zone du pouce : là où tombe le pouce, en bas de l'écran. */}
+                  {/*
+                    Zone du pouce : halo centré sur le bouton de commande
+                    (80 % de la hauteur de la capture). Centré par marges et
+                    non par translate : l'animation pf-pouce utilise transform.
+                  */}
                   <span
                     aria-hidden="true"
-                    className="pf-pouce absolute -bottom-10 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,95,.55),rgba(255,90,95,0)_68%)]"
+                    className="pf-pouce absolute left-1/2 top-[80.3%] -ml-[65%] -mt-[60px] h-[120px] w-[130%] bg-[radial-gradient(ellipse_at_center,rgba(255,140,120,.9),rgba(255,90,95,.35)_45%,rgba(255,90,95,0)_70%)] mix-blend-screen"
                   />
-                  {/* Étiquette, reliée à la zone par un trait. */}
-                  <div className="absolute bottom-[9%] left-1/2 flex -translate-x-1/2 flex-col items-center">
-                    <span className="whitespace-nowrap rounded-full border border-coral/50 bg-ink/90 px-3 py-1 text-[12px] font-semibold text-coral2 backdrop-blur-sm">
-                      {t.etiquettePouce[locale]}
-                    </span>
-                    <span aria-hidden="true" className="h-7 w-px bg-coral/80" />
-                  </div>
                 </div>
+              </div>
+              {/*
+                Étiquette, ordinateur seulement : hors du cadre, côté opposé au
+                texte, reliée par un trait et un point corail posé sur le bord
+                du cadre à la hauteur du bouton de commande.
+              */}
+              <div
+                aria-hidden="true"
+                className="absolute start-[calc(100%-4px)] top-[calc(9px+(100%-18px)*.803)] hidden -translate-y-1/2 items-center lg:flex"
+              >
+                <span className="h-2 w-2 shrink-0 rounded-full bg-coral shadow-[0_0_0_3px_rgba(255,90,95,.25)]" />
+                <span className="h-px w-5 bg-coral/70" />
+                <span className="whitespace-nowrap rounded-full border border-coral/50 bg-ink/90 px-3 py-1 text-[12px] font-semibold text-coral2">
+                  {t.etiquettePouce[locale]}
+                </span>
               </div>
             </div>
           </PauseHorsEcran>

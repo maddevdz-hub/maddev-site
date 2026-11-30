@@ -206,6 +206,15 @@
 .pf-defile-inverse {
   animation-direction: reverse;
 }
+.pf-masque {
+  /* Fondu des quatre bords : intersection d'un dégradé vertical et d'un horizontal. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
 .pf-pouce {
   animation: pf-pouce 3.2s ease-in-out infinite;
 }
