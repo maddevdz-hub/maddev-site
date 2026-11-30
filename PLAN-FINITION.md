@@ -22,7 +22,8 @@ chaque section numérotée.
 - [x] Étape 9 — Fin du questionnaire : activité dans le message WhatsApp (si disponible)
 - [x] Étape 10 — Deux décisions à montrer : visuel DD du hero sur téléphone ; texte de la page Confidentialité, puis la page
 - [x] Étape 11 — Vérification finale (typecheck, lint, build, verifie:liens, verifie:boutique, parcours:boutique, grep, captures) puis push
-- [ ] Étape 12 — Liste exacte de ce que le propriétaire fait sur Vercel (variables, Resend, tests en production)
+- [x] Étape 12 — Liste exacte de ce que le propriétaire fait sur Vercel (variables, Resend, tests en production)
+  - Liste remise le 30 novembre 2026. Point clé : NE PAS définir CONTACT_FROM_EMAIL tant que maddev.dev n’est pas vérifié chez Resend (sinon l’envoi échoue) ; le compte Resend doit être celui de maddev.dz@gmail.com.
 
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
