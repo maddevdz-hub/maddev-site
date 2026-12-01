@@ -6,11 +6,20 @@ import { Button } from '@/components/ui/Button';
 import { HoneypotField } from '@/components/ui/Honeypot';
 import { primaryServices, secondaryServices, serviceGroups, showcaseUi } from '@/content/services';
 import { isBudget } from '@/lib/configurator';
+import {
+  attendreDelaiMinimum,
+  contactValide,
+  LIMITES_CONTACT,
+  normaliserChiffres,
+} from '@/lib/contact';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
+type Champ = 'name' | 'contact' | 'message';
+type MessageErreur = 'required' | 'contactInvalid' | 'tooShort';
+const CHAMPS: Champ[] = ['name', 'contact', 'message'];
 
 /**
  * Formulaire de contact.
@@ -40,11 +49,20 @@ export function ContactForm({
   const budget = isBudget(budgetParam) ? budgetParam : undefined;
 
   const [status, setStatus] = useState<Status>('idle');
-  const [errors, setErrors] = useState<Record<string, boolean>>({});
+  /** Champ en erreur → clé du message à afficher sous le champ. */
+  const [errors, setErrors] = useState<Partial<Record<Champ, MessageErreur>>>({});
 
   // Horodatage de l'affichage du formulaire : le serveur refuse les envois
-  // en moins de trois secondes, signature d'un robot.
+  // en moins de trois secondes, signature d'un robot. Le formulaire attend
+  // ce délai avant d'envoyer (autocomplétion du navigateur).
   const formLoadedAt = useRef(Date.now());
+
+  /** Affiche les erreurs et place le focus sur le premier champ fautif. */
+  function signaler(nextErrors: Partial<Record<Champ, MessageErreur>>) {
+    setErrors(nextErrors);
+    const premier = CHAMPS.find((c) => nextErrors[c]);
+    if (premier) document.getElementById(premier)?.focus();
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,7 +71,8 @@ export function ContactForm({
 
     const payload = {
       name: String(data.get('name') ?? '').trim(),
-      contact: String(data.get('contact') ?? '').trim(),
+      // Chiffres arabes-indiens ou persans ramenés à 0-9 (clavier arabe).
+      contact: normaliserChiffres(String(data.get('contact') ?? '').trim()),
       service: String(data.get('service') ?? ''),
       message: String(data.get('message') ?? '').trim(),
       budget,
@@ -62,26 +81,43 @@ export function ContactForm({
       formLoadedAt: formLoadedAt.current,
     };
 
-    // Validation côté client — l'API revalide de son côté.
-    const nextErrors: Record<string, boolean> = {};
-    if (!payload.name) nextErrors.name = true;
-    if (!payload.contact) nextErrors.contact = true;
-    if (!payload.message) nextErrors.message = true;
-    setErrors(nextErrors);
+    // Validation côté client, mêmes règles que l'API (lib/contact.ts).
+    const nextErrors: Partial<Record<Champ, MessageErreur>> = {};
+    if (!payload.name) nextErrors.name = 'required';
+    else if (payload.name.length < LIMITES_CONTACT.name.min) nextErrors.name = 'tooShort';
+    if (!payload.contact) nextErrors.contact = 'required';
+    else if (!contactValide(payload.contact)) nextErrors.contact = 'contactInvalid';
+    if (!payload.message) nextErrors.message = 'required';
+    else if (payload.message.length < LIMITES_CONTACT.message.min) nextErrors.message = 'tooShort';
+    signaler(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
     setStatus('sending');
     try {
+      await attendreDelaiMinimum(formLoadedAt.current);
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      // « Envoyé » seulement si l'email est réellement parti.
-      const data = (await res.json().catch(() => null)) as {
+      const reponse = (await res.json().catch(() => null)) as {
         delivered?: boolean;
+        error?: string;
+        fields?: string[];
       } | null;
-      if (!res.ok || data?.delivered !== true) {
+      // Le serveur désigne un champ : on le marque au lieu d'un échec générique.
+      if (res.status === 400 && reponse?.error === 'invalid_fields' && reponse.fields?.length) {
+        const serveur: Partial<Record<Champ, MessageErreur>> = {};
+        for (const f of reponse.fields) {
+          if (f === 'contact') serveur.contact = 'contactInvalid';
+          else if (f === 'name' || f === 'message') serveur[f] = 'tooShort';
+        }
+        setStatus('idle');
+        signaler(serveur);
+        return;
+      }
+      // « Envoyé » seulement si l'email est réellement parti.
+      if (!res.ok || reponse?.delivered !== true) {
         throw new Error(`Réponse ${res.status}`);
       }
       setStatus('success');
@@ -134,8 +170,8 @@ export function ContactForm({
         label={t.name}
         placeholder={t.namePlaceholder}
         required
-        invalid={errors.name}
-        errorText={t.required}
+        autoComplete="name"
+        errorText={errors.name ? t[errors.name] : undefined}
       />
 
       <Field
@@ -143,8 +179,7 @@ export function ContactForm({
         label={t.contact}
         placeholder={t.contactPlaceholder}
         required
-        invalid={errors.contact}
-        errorText={t.required}
+        errorText={errors.contact ? t[errors.contact] : undefined}
         /* Numéros et adresses email s'écrivent de gauche à droite,
            y compris dans une page arabe. */
         dir="ltr"
@@ -159,7 +194,7 @@ export function ContactForm({
             id="service"
             name="service"
             defaultValue={preselected}
-            className="w-full appearance-none rounded-xl border border-line bg-ink2 px-4 py-3 pe-10 text-[15px] text-txt transition-colors focus:border-coral/50"
+            className="w-full appearance-none rounded-xl border border-line bg-ink2 px-4 py-3 pe-10 text-base text-txt sm:text-[15px] transition-colors focus:border-coral/50"
           >
             <option value="">{t.servicePlaceholder}</option>
             {/* Dans l'ordre de /services : les trois groupes, puis les secondaires. */}
@@ -207,16 +242,16 @@ export function ContactForm({
           name="message"
           rows={5}
           placeholder={t.messagePlaceholder}
-          aria-invalid={errors.message || undefined}
+          aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? 'message-error' : undefined}
           className={cn(
-            'w-full resize-y rounded-xl border bg-ink2 px-4 py-3 text-[15px] text-txt placeholder:text-txt2 transition-colors focus:border-coral/50',
+            'w-full resize-y rounded-xl border bg-ink2 px-4 py-3 text-base text-txt sm:text-[15px] placeholder:text-txt2 transition-colors focus:border-coral/50',
             errors.message ? 'border-coral' : 'border-line',
           )}
         />
         {errors.message ? (
-          <p id="message-error" className="text-xs text-coral">
-            {t.required}
+          <p id="message-error" className="text-[13px] font-medium text-coral">
+            {t[errors.message]}
           </p>
         ) : null}
       </div>
@@ -250,18 +285,20 @@ function Field({
   label,
   placeholder,
   required,
-  invalid,
   errorText,
   dir,
+  autoComplete,
 }: {
   id: string;
   label: string;
   placeholder: string;
   required?: boolean;
-  invalid?: boolean;
-  errorText: string;
+  /** Message d'erreur : présent = champ en erreur. */
+  errorText?: string;
   dir?: 'ltr' | 'rtl';
+  autoComplete?: string;
 }) {
+  const invalid = Boolean(errorText);
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-medium text-txt">
@@ -272,17 +309,19 @@ function Field({
         name={id}
         type="text"
         dir={dir}
+        autoComplete={autoComplete}
         placeholder={placeholder}
         required={required}
         aria-invalid={invalid || undefined}
         aria-describedby={invalid ? `${id}-error` : undefined}
         className={cn(
-          'w-full rounded-xl border bg-ink2 px-4 py-3 text-[15px] text-txt placeholder:text-txt2 transition-colors focus:border-coral/50',
+          // 16 px sur téléphone : en dessous, iOS zoome sur le champ au focus.
+          'w-full rounded-xl border bg-ink2 px-4 py-3 text-base text-txt placeholder:text-txt2 transition-colors focus:border-coral/50 sm:text-[15px]',
           invalid ? 'border-coral' : 'border-line',
         )}
       />
       {invalid ? (
-        <p id={`${id}-error`} className="text-xs text-coral">
+        <p id={`${id}-error`} className="text-[13px] font-medium text-coral">
           {errorText}
         </p>
       ) : null}

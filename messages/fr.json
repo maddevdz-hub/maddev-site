@@ -216,6 +216,8 @@
       "errorTitle": "L'envoi a échoué",
       "errorText": "Réessayez dans un instant, ou contactez-nous directement sur WhatsApp.",
       "required": "Ce champ est obligatoire",
+      "contactInvalid": "Indiquez un numéro de téléphone ou une adresse e-mail valide.",
+      "tooShort": "Un peu court : écrivez quelques mots de plus.",
       "sendAnother": "Envoyer un autre message",
       "ownershipNote": "Vous restez propriétaire de vos photos, textes et marque."
     },

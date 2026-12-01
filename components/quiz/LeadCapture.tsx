@@ -6,6 +6,7 @@ import { HoneypotField } from '@/components/ui/Honeypot';
 import type { Budget } from '@/lib/configurator';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
+import { attendreDelaiMinimum, contactValide, normaliserChiffres } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -34,7 +35,9 @@ export function LeadCapture({
 }) {
   const t = dict.quiz.lead;
   const [status, setStatus] = useState<Status>('idle');
-  const [invalid, setInvalid] = useState(false);
+  /** Message d'erreur affiché sous les champs (null = aucun). */
+  const [erreur, setErreur] = useState<string | null>(null);
+  const invalid = erreur !== null;
   const formLoadedAt = useRef(Date.now());
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -43,17 +46,27 @@ export function LeadCapture({
     const data = new FormData(form);
 
     const name = String(data.get('lead-name') ?? '').trim();
-    const contact = String(data.get('lead-contact') ?? '').trim();
+    // Chiffres arabes-indiens ou persans ramenés à 0-9 (clavier arabe).
+    const contact = normaliserChiffres(String(data.get('lead-contact') ?? '').trim());
     const company = String(data.get('company') ?? '');
 
+    // Mêmes règles que l'API (lib/contact.ts).
     if (!name || !contact) {
-      setInvalid(true);
+      setErreur(t.required);
+      document.getElementById(name ? 'lead-contact' : 'lead-name')?.focus();
       return;
     }
-    setInvalid(false);
+    if (!contactValide(contact)) {
+      setErreur(dict.contact.form.contactInvalid);
+      document.getElementById('lead-contact')?.focus();
+      return;
+    }
+    setErreur(null);
     setStatus('sending');
 
     try {
+      // Le serveur refuse un envoi trop rapide (autocomplétion) : on attend.
+      await attendreDelaiMinimum(formLoadedAt.current);
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -72,7 +85,15 @@ export function LeadCapture({
       // « C'est noté » seulement si l'email est réellement parti.
       const data = (await res.json().catch(() => null)) as {
         delivered?: boolean;
+        error?: string;
+        fields?: string[];
       } | null;
+      // Le serveur désigne un champ : on le dit au lieu d'un échec générique.
+      if (res.status === 400 && data?.error === 'invalid_fields') {
+        setStatus('idle');
+        setErreur(data.fields?.includes('contact') ? dict.contact.form.contactInvalid : t.required);
+        return;
+      }
       if (!res.ok || data?.delivered !== true) {
         throw new Error(`Réponse ${res.status}`);
       }
@@ -122,7 +143,7 @@ export function LeadCapture({
             placeholder={t.namePlaceholder}
             aria-invalid={invalid || undefined}
             className={cn(
-              'w-full rounded-xl border bg-ink px-4 py-3 text-[15px] text-txt placeholder:text-txt2 transition-colors focus:border-coral/50',
+              'w-full rounded-xl border bg-ink px-4 py-3 text-base text-txt placeholder:text-txt2 transition-colors focus:border-coral/50 sm:text-[15px]',
               invalid ? 'border-coral' : 'border-line',
             )}
           />
@@ -141,7 +162,7 @@ export function LeadCapture({
             aria-invalid={invalid || undefined}
             aria-describedby={invalid ? 'lead-error' : undefined}
             className={cn(
-              'w-full rounded-xl border bg-ink px-4 py-3 text-[15px] text-txt placeholder:text-txt2 transition-colors focus:border-coral/50',
+              'w-full rounded-xl border bg-ink px-4 py-3 text-base text-txt placeholder:text-txt2 transition-colors focus:border-coral/50 sm:text-[15px]',
               invalid ? 'border-coral' : 'border-line',
             )}
           />
@@ -149,8 +170,8 @@ export function LeadCapture({
       </div>
 
       {invalid ? (
-        <p id="lead-error" className="text-xs text-coral">
-          {t.required}
+        <p id="lead-error" className="text-[13px] font-medium text-coral">
+          {erreur}
         </p>
       ) : null}
 

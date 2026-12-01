@@ -2,6 +2,7 @@
 import { services } from '@/content/services';
 import { site } from '@/content/site';
 import { budgetLabels, isBudget } from '@/lib/configurator';
+import { contactValide, DELAI_MINIMUM_MS, estEmail, LIMITES_CONTACT, normaliserChiffres } from '@/lib/contact';
 
 export const runtime = 'nodejs';
 /** Jamais mis en cache : chaque envoi doit atteindre le serveur. */
@@ -74,15 +75,7 @@ function rateLimit(ip: string): number {
 // Validation
 // ---------------------------------------------------------------------------
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-/** Numéro algérien ou international : chiffres, espaces, tirets, points, +. */
-const PHONE = /^\+?[\d\s().-]{8,20}$/;
-
-const LIMITS = {
-  name: { min: 2, max: 120 },
-  contact: { min: 5, max: 160 },
-  message: { min: 5, max: 4000 },
-} as const;
+const LIMITS = LIMITES_CONTACT;
 
 function clean(value: unknown, max: number): string {
   if (typeof value !== 'string') return '';
@@ -98,11 +91,6 @@ function withinRange(value: string, range: { min: number; max: number }) {
   return value.length >= range.min && value.length <= range.max;
 }
 
-/** Un contact valide est soit un email, soit un numéro de téléphone. */
-function isValidContact(value: string): boolean {
-  return EMAIL.test(value) || PHONE.test(value);
-}
-
 // ---------------------------------------------------------------------------
 
 export async function POST(request: Request) {
@@ -110,6 +98,7 @@ export async function POST(request: Request) {
 
   const retryAfter = rateLimit(ip);
   if (retryAfter > 0) {
+    console.warn('[contact] refus : rate_limited');
     return NextResponse.json(
       { error: 'rate_limited' },
       { status: 429, headers: { 'Retry-After': String(retryAfter) } },
@@ -120,6 +109,7 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
+    console.warn('[contact] refus : invalid_json');
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
 
@@ -138,21 +128,22 @@ export async function POST(request: Request) {
     const elapsed = Date.now() - loadedAt;
     // Un écart négatif ou délirant vient d'une horloge client décalée :
     // on ne pénalise pas le visiteur pour ça.
-    if (elapsed >= 0 && elapsed < 3000) {
+    if (elapsed >= 0 && elapsed < DELAI_MINIMUM_MS) {
+      console.warn('[contact] refus : too_fast', { elapsed });
       return NextResponse.json({ error: 'too_fast' }, { status: 400 });
     }
   }
 
   // 3. Validation stricte.
   const name = clean(payload.name, LIMITS.name.max);
-  const contact = clean(payload.contact, LIMITS.contact.max);
+  const contact = normaliserChiffres(clean(payload.contact, LIMITS.contact.max));
   const message = clean(payload.message, LIMITS.message.max);
   const locale = payload.locale === 'fr' ? 'fr' : 'ar';
   const fromConfigurator = payload.source === 'configurator';
 
   const errors: string[] = [];
   if (!withinRange(name, LIMITS.name)) errors.push('name');
-  if (!withinRange(contact, LIMITS.contact) || !isValidContact(contact)) {
+  if (!withinRange(contact, LIMITS.contact) || !contactValide(contact)) {
     errors.push('contact');
   }
   // Le configurateur est une capture douce : nom et contact suffisent.
@@ -161,6 +152,8 @@ export async function POST(request: Request) {
   }
 
   if (errors.length > 0) {
+    // Ni valeur ni donnée personnelle dans le journal : le code et les champs.
+    console.warn('[contact] refus : invalid_fields', errors.join(','));
     return NextResponse.json(
       { error: 'invalid_fields', fields: errors },
       { status: 400 },
@@ -248,7 +241,7 @@ export async function POST(request: Request) {
         subject,
         text: body,
         // Réponse directe au prospect quand il a laissé un email.
-        reply_to: EMAIL.test(contact) ? contact : undefined,
+        reply_to: estEmail(contact) ? contact : undefined,
       }),
     });
 
