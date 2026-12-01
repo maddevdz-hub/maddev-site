@@ -7,6 +7,7 @@ import { TrustBar } from '@/components/home/TrustBar';
 import { ServicesPreview } from '@/components/home/ServicesPreview';
 import { WorksRail } from '@/components/home/WorksRail';
 import { PhoneFirst } from '@/components/home/PhoneFirst';
+import { MethodeTelephone } from '@/components/home/MethodeTelephone';
 import { AvisGratuit } from '@/components/home/AvisGratuit';
 import { WhyMaddev } from '@/components/home/WhyMaddev';
 import { FaqSection } from '@/components/faq/FaqSection';
@@ -81,6 +82,8 @@ export default async function HomePage({
       <ServicesPreview locale={locale} dict={dict} />
       <WorksRail locale={locale} />
       <PhoneFirst locale={locale} />
+      {/* Téléphone seulement : les quatre premières étapes de /process. */}
+      <MethodeTelephone locale={locale} />
       <WhyMaddev dict={dict} />
       <AvisGratuit locale={locale} />
       <FaqSection locale={locale} dict={dict} />
