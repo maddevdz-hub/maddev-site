@@ -39,6 +39,19 @@ chaque section numérotée.
 - [x] Étape 4 — Sous sm : bouton WhatsApp dans la barre fixe du bas (hook partagé avec WhatsAppFloat), bouton flottant masqué
 - [x] Vérification (typecheck, lint, build, verifie:liens, arabe) puis push
 
+## 0d. Version téléphone (branche mobile-pro, ne pas fusionner sans accord)
+Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel à pixel à 1440).
+- [x] Étape 1 — En-tête mobile 60 px : logo + « القائمة / Menu », la langue passe dans le menu
+- [ ] Étape 2 — Menu plein écran : liens numérotés 01–05, AR/FR, WhatsApp et e-mail, focus, Échap, défilement bloqué
+- [ ] Étape 3 — Hero mobile : titre affirmé, deux boutons dans le premier écran, chiffres en une rangée
+- [ ] Étape 4 — Sections numérotées « 01 — … », rythme vertical régulier
+- [ ] Étape 5 — Services de l'accueil : trois onglets, lignes compactes, étiquettes en langage client
+- [ ] Étape 6 — Bloc « كيف نعمل / Notre méthode » (4 étapes reprises de /process)
+- [ ] Étape 7 — /services : onglets collants, détails en accordéon, hauteur divisée au moins par deux
+- [ ] Étape 8 — Apparition légère au défilement (une fois, coupée en mouvement réduit)
+- [ ] Étape 9 — Cibles ≥ 48 px, texte courant 16 px, rien sous la barre du bas
+- [ ] Vérification (typecheck, lint, build, verifie:liens), push de la branche, URL d'aperçu
+
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
   - 24 novembre 2026, maddev-site.vercel.app, Lighthouse 13.6.0 lancé depuis

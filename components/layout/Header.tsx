@@ -26,6 +26,7 @@ export function Header({
     about: string;
     quiz: string;
     cta: string;
+    menu: string;
     openMenu: string;
     closeMenu: string;
     switchLanguage: string;
@@ -101,7 +102,7 @@ export function Header({
         )}
       >
         <Container>
-          <div className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          <div className="flex h-[60px] items-center justify-between gap-4 sm:h-16 lg:h-[72px]">
             <Logo locale={locale} />
 
             <nav
@@ -132,7 +133,8 @@ export function Header({
             </nav>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <LangToggle locale={locale} label={nav.switchLanguage} />
+              {/* Sous 640 px, la langue passe dans le menu : l'en-tête garde le logo et « Menu ». */}
+              <LangToggle locale={locale} label={nav.switchLanguage} className="max-sm:hidden" />
 
               {/*
                 « Demander un devis », toujours accessible. Volontairement en
@@ -155,8 +157,12 @@ export function Header({
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/[.04] text-txt transition-colors hover:border-coral/40 lg:hidden"
+                className="inline-flex h-11 w-11 items-center justify-center gap-2.5 rounded-full border border-line bg-white/[.04] text-txt transition-colors hover:border-coral/40 max-sm:h-12 max-sm:w-auto max-sm:px-5 lg:hidden"
               >
+                {/* Téléphone : le mot « Menu » à côté de l'icône. */}
+                <span aria-hidden="true" className="text-[15px] font-semibold sm:hidden">
+                  {nav.menu}
+                </span>
                 <BurgerIcon open={menuOpen} />
               </button>
             </div>
@@ -200,7 +206,10 @@ export function Header({
                 <SparkGlyph />
                 {nav.quiz}
               </Link>
-
+              {/* Téléphone : la langue, retirée de l'en-tête. */}
+              <div className="mt-4 sm:hidden">
+                <LangToggle locale={locale} label={nav.switchLanguage} />
+              </div>
             </nav>
           </Container>
         </div>

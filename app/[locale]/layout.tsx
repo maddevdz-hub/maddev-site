@@ -84,7 +84,7 @@ export default async function LocaleLayout({
             l'animation d'entrée rejoue et le changement se lit comme un fondu
             plutôt que comme un remplacement brutal de texte.
           */}
-          <main id="main" key={locale} className="animate-fade-in pt-16 lg:pt-[72px]">
+          <main id="main" key={locale} className="animate-fade-in pt-[60px] sm:pt-16 lg:pt-[72px]">
             {children}
           </main>
           <Footer locale={locale} dict={dict} />
