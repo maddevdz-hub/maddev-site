@@ -1,8 +1,8 @@
 /**
  * Bande défilante sous les quatre promesses de l'accueil (TrustBar) :
  * « نصنع لـ / Nous créons pour » puis les activités. Textes validés par le
- * propriétaire le 30 novembre 2026 ; les deux listes n'ont pas la même
- * longueur (« Pizzerias » n'existe qu'en français), c'est voulu.
+ * propriétaire (30 novembre et 1er décembre 2026). Les deux listes ont le
+ * même nombre d'éléments, dans le même ordre.
  */
 import type { Locale } from '@/i18n/config';
 
@@ -14,7 +14,8 @@ export const bandeActivites: {
   elements: {
     ar: [
       'مطاعم',
-      'مقهى',
+      'مقاهٍ',
+      'بيتزيريات',
       'متاجر ملابس',
       'عطور ومستحضرات',
       'معارض أثاث',

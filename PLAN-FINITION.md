@@ -32,6 +32,13 @@ chaque section numérotée.
 - [x] Étape 4 — Bande défilante « Nous créons pour » sous les quatre promesses (TrustBar)
 - [x] Étape 5 — Vérification (typecheck, lint, build, verifie:liens, captures, arabe) puis push
 
+## 0c. Retouches accueil (après relecture du 1er décembre 2026)
+- [x] Étape 1 — Bande des activités, liste AR : « مقاهٍ », ajout de « بيتزيريات » (10 éléments, parité FR/AR)
+- [ ] Étape 2 — Préfixe sans tatwil : « نعمل مع / Nous travaillons avec »
+- [ ] Étape 3 — Mouvement réduit : aucun point séparateur orphelin en début ou fin de ligne
+- [ ] Étape 4 — Sous sm : bouton WhatsApp dans la barre fixe du bas (hook partagé avec WhatsAppFloat), bouton flottant masqué
+- [ ] Vérification (typecheck, lint, build, verifie:liens, arabe) puis push
+
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
   - 24 novembre 2026, maddev-site.vercel.app, Lighthouse 13.6.0 lancé depuis
