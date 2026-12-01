@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { RepliBouton, RepliContenu, RepliGroupe } from '@/components/services/RepliTelephone';
 
 import { AmbientBackground } from '@/components/ui/AmbientBackground';
 import { ArrowIcon, ButtonLink } from '@/components/ui/Button';
@@ -28,6 +29,9 @@ import type { Locale } from '@/i18n/config';
  * personne ne nous avait donnée. Ne rien ajouter qui ne se constate pas en
  * ouvrant le site.
  */
+/** Libellé de l'accordéon du téléphone (sous 640 px). */
+const DETAILS = { ar: 'التفاصيل', fr: 'Détails' } as const;
+
 export function RealisationSection({
   project,
   locale,
@@ -42,12 +46,13 @@ export function RealisationSection({
       id="realisation"
       // Fond sombre, comme les blocs pairs : la section arrive après le
       // sixième service, qui porte le fond clair.
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-line py-20 sm:py-24 lg:py-28"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-line py-20 max-sm:scroll-mt-[144px] max-sm:py-12 sm:py-24 lg:py-28"
     >
       <AmbientBackground patternId="dd-realisation" intensity="soft" />
 
+      <RepliGroupe>
       <Container>
-        <Reveal className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+        <Reveal className="grid gap-10 max-sm:gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
           <div className="flex flex-col items-start gap-5">
             <Eyebrow>{realisationUi.eyebrow[locale]}</Eyebrow>
 
@@ -63,9 +68,12 @@ export function RealisationSection({
               {realisationUi.visit[locale]}
               <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </ButtonLink>
+
+            {/* Téléphone : ce qui a été livré et les captures, dans les détails. */}
+            <RepliBouton libelle={DETAILS[locale]} className="mt-1" />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <RepliContenu principal className="flex flex-col gap-4">
             <h3 className="text-[13px] font-semibold uppercase tracking-[.14em] text-txt2">
               {realisationUi.deliveredLabel[locale]}
             </h3>
@@ -79,7 +87,7 @@ export function RealisationSection({
                 </li>
               ))}
             </ul>
-          </div>
+          </RepliContenu>
         </Reveal>
 
         {/*
@@ -90,6 +98,7 @@ export function RealisationSection({
           Une colonne sous 640 px : en bande défilante, la première vue était
           coupée sans rien pour l'annoncer.
         */}
+        <RepliContenu>
         <ul className="mt-12 grid gap-8 sm:mt-16 sm:grid-cols-[1fr_1fr_.52fr] sm:items-start sm:gap-6">
           {project.shots.map((shot) => {
             const telephone = shot.src.includes('produit');
@@ -121,7 +130,9 @@ export function RealisationSection({
             );
           })}
         </ul>
+        </RepliContenu>
       </Container>
+      </RepliGroupe>
     </section>
   );
 }

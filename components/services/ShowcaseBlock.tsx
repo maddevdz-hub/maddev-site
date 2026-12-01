@@ -13,6 +13,10 @@ import { ServiceJourney } from '@/components/services/ServiceJourney';
 import { ServiceGlyph } from '@/components/services/ServiceGlyphs';
 import { showcaseUi, type Service } from '@/content/services';
 import { cn } from '@/lib/utils';
+import { RepliBouton, RepliContenu, RepliGroupe } from '@/components/services/RepliTelephone';
+
+/** Libellé de l'accordéon du téléphone (sous 640 px). */
+const DETAILS = { ar: 'التفاصيل', fr: 'Détails' } as const;
 import type { Locale } from '@/i18n/config';
 
 /**
@@ -57,7 +61,7 @@ export function ShowcaseBlock({
     <section
       id={item.slug}
       className={cn(
-        'relative isolate scroll-mt-24 overflow-hidden border-t border-line py-20 first:border-t-0 sm:py-24 lg:py-36',
+        'relative isolate scroll-mt-24 overflow-hidden border-t border-line py-20 first:border-t-0 max-sm:scroll-mt-[144px] max-sm:py-12 sm:py-24 lg:py-36',
         fondSombre ? null : 'bg-ink2',
       )}
     >
@@ -65,14 +69,20 @@ export function ShowcaseBlock({
         <AmbientBackground patternId={`dd-${item.slug}`} intensity="soft" />
       ) : null}
 
+      <RepliGroupe>
       <Container>
-        <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-20 xl:gap-24">
+        <div className="grid items-center gap-12 max-sm:gap-8 sm:gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-20 xl:gap-24">
           {/*
             Le visuel. Optionnel dans le type parce que les deux offres
             secondaires n'en ont pas — elles ne passent jamais par ce bloc,
             mais le type reste honnête plutôt que de promettre une image que
             deux services sur huit n'ont pas.
           */}
+          {/*
+            Le visuel. Sur téléphone, il passe sous le texte et se replie
+            dans les détails ; à partir de 640 px, rien ne change.
+          */}
+          <RepliContenu className={cn(imageFirst ? 'lg:order-1' : 'lg:order-2', 'max-sm:order-2')}>
           {item.journey ? (
             <Reveal
               className={imageFirst ? 'lg:order-1' : 'lg:order-2'}
@@ -161,9 +171,10 @@ export function ShowcaseBlock({
               </div>
             </Reveal>
           )}
+          </RepliContenu>
 
           {/* Le texte, qui accompagne l'image sans la remplacer */}
-          <div className={imageFirst ? 'lg:order-2' : 'lg:order-1'}>
+          <div className={cn(imageFirst ? 'lg:order-2' : 'lg:order-1', 'max-sm:order-1')}>
             {/*
               Le badge ne dit que ce qui existe : un client réel, ou une
               démonstration qu'on peut ouvrir. Il annonçait aussi
@@ -192,6 +203,9 @@ export function ShowcaseBlock({
               {item.lead[locale]}
             </p>
 
+            <RepliBouton libelle={DETAILS[locale]} className="mt-6" />
+
+            <RepliContenu principal>
             {/* Pour qui : trois cas d'usage, pour se reconnaître d'un coup d'œil. */}
             <p className="mt-5 max-w-lg text-[14.5px] leading-relaxed text-txt2">
               <span className="font-semibold text-txt">{showcaseUi.forWho[locale]}</span>{' '}
@@ -216,6 +230,7 @@ export function ShowcaseBlock({
               </span>{' '}
               · {item.timeline[locale]}
             </p>
+            </RepliContenu>
 
             {/*
               Sur mobile : le bouton principal prend toute la largeur, le
@@ -258,14 +273,19 @@ export function ShowcaseBlock({
           </div>
         </div>
 
-        {item.steps ? <ShowcaseSteps steps={item.steps} locale={locale} /> : null}
+        {/* Les étapes se replient sur téléphone ; l'exemple réel reste visible. */}
+        {item.steps ? (
+          <RepliContenu>
+            <ShowcaseSteps steps={item.steps} locale={locale} />
+          </RepliContenu>
+        ) : null}
 
         {/*
           Exemple réel (URBEX pour le menu QR) : sous les trois écrans, une
           ligne discrète qui dit ce que c'est, et le lien pour l'essayer.
         */}
         {item.exemple ? (
-          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <div className="mt-10 flex flex-col items-center gap-4 text-center max-sm:mt-6">
             <p className="max-w-xl text-[14px] leading-relaxed text-txt2">{item.exemple.mention[locale]}</p>
             <ButtonLink href={item.exemple.href} external variant="secondary" size="lg">
               {item.exemple.cta[locale]}
@@ -274,6 +294,7 @@ export function ShowcaseBlock({
           </div>
         ) : null}
       </Container>
+      </RepliGroupe>
     </section>
   );
 }

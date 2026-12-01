@@ -8,6 +8,7 @@ import { CtaSection } from '@/components/ui/CtaSection';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ShowcaseBlock } from '@/components/services/ShowcaseBlock';
 import { ShowcaseSummary } from '@/components/services/ShowcaseSummary';
+import { OngletsGroupes } from '@/components/services/OngletsGroupes';
 import { ServicesSubNav } from '@/components/services/ServicesSubNav';
 import { RealisationSection } from '@/components/services/RealisationSection';
 import { RecurringServices } from '@/components/services/RecurringServices';
@@ -129,6 +130,8 @@ export default async function ServicesPage({
 
       {/* La sous-navigation, collante sous l'en-tête une fois le sommaire passé */}
       <ServicesSubNav items={primaryServices} locale={locale} />
+      {/* Téléphone : les trois groupes, collés sous l'en-tête. */}
+      <OngletsGroupes locale={locale} />
 
       {/*
         Le sur-mesure — notre seule vraie différence face à la concurrence
@@ -157,7 +160,7 @@ export default async function ServicesPage({
         const blocs = primaryServices.filter((s) => s.group === groupe.id);
         if (!blocs.length) return null;
         return (
-          <div key={groupe.id} id={`groupe-${groupe.id}`} className="scroll-mt-24">
+          <div key={groupe.id} id={`groupe-${groupe.id}`} className="scroll-mt-24 max-sm:scroll-mt-[144px]">
             <div className="border-t border-line bg-ink2/40 py-10 sm:py-12">
               <Container>
                 <h2 className="text-[clamp(1.6rem,3.4vw,2.3rem)] font-bold leading-[1.12] tracking-tight text-txt">
@@ -200,7 +203,7 @@ export default async function ServicesPage({
         <Container>
           <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
             {secondaryServices.map((service) => (
-              <li key={service.slug} id={service.slug} className="h-full scroll-mt-24">
+              <li key={service.slug} id={service.slug} className="h-full scroll-mt-24 max-sm:scroll-mt-[144px]">
                 <div className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-ink2/60 p-6 sm:p-7">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-coral/25 bg-brand-soft">
                     <ServiceGlyph
