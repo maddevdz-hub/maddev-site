@@ -45,12 +45,15 @@ export function Hero({
           deux lignes. Pleine largeur, chacune tient sur une ligne dès 1280 px,
           sans toucher à la taille de la police (CONTEXTE §6 bis).
         */}
-        <div className="grid items-center gap-y-5 py-10 sm:gap-y-6 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-10 lg:gap-y-8 lg:py-20">
+        <div className="grid items-center gap-y-5 py-10 max-sm:gap-y-4 max-sm:pb-10 max-sm:pt-6 sm:gap-y-6 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-10 lg:gap-y-8 lg:py-20">
           <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-2">
-            <Eyebrow>{t.eyebrow}</Eyebrow>
+            {/* Téléphone : le sur-titre devient une étiquette. */}
+            <Eyebrow className="max-sm:rounded-full max-sm:border max-sm:border-line max-sm:bg-white/[.03] max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.1em]">
+              {t.eyebrow}
+            </Eyebrow>
 
             <h1
-              className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
+              className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
             >
               <NomDeMarque texte={t.titleLine1} />
               <br />
@@ -72,14 +75,29 @@ export function Hero({
               le premier écran porte donc une action principale et une
               secondaire, pas cinq appels à l'action.
             */}
-            <ButtonLink
-              href={href(locale, routes.contact)}
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              {t.ctaPrimary}
-              <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-            </ButtonLink>
+            {/*
+              Téléphone : les deux actions côte à côte du premier écran. À
+              partir de 640 px, `sm:contents` efface ce conteneur : la mise
+              en page reste celle d'avant, avec le seul bouton principal.
+            */}
+            <div className="flex w-full flex-col gap-3 sm:contents">
+              <ButtonLink
+                href={href(locale, routes.contact)}
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                {t.ctaPrimary}
+                <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+              </ButtonLink>
+              <ButtonLink
+                href={href(locale, routes.services)}
+                variant="secondary"
+                size="lg"
+                className="w-full sm:hidden"
+              >
+                {t.ctaSecondary}
+              </ButtonLink>
+            </div>
 
             {/*
               Les six services, visibles sans défiler. Ce sont des liens de
@@ -107,8 +125,9 @@ export function Hero({
             </nav>
 
             {/* Mini-statistiques */}
+            {/* Téléphone : les trois chiffres sur une seule rangée. */}
             <dl
-              className="flex w-full flex-wrap items-stretch gap-x-8 gap-y-4 border-t border-line pt-6"
+              className="flex w-full flex-wrap items-stretch gap-x-8 gap-y-4 border-t border-line pt-6 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-3 max-sm:pt-5"
             >
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-0.5">
@@ -118,10 +137,10 @@ export function Hero({
                     arabe, « 24 س » mis tout entier de gauche à droite plaçait
                     l'unité avant le nombre à la lecture.
                   */}
-                  <dd className="font-display text-xl font-bold text-txt">
+                  <dd className="font-display text-xl font-bold text-txt max-sm:text-lg">
                     {withNumerals(stat.value)}
                   </dd>
-                  <dd className="text-xs text-txt2">{stat.label}</dd>
+                  <dd className="text-xs text-txt2 max-sm:leading-snug">{stat.label}</dd>
                 </div>
               ))}
             </dl>

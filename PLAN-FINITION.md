@@ -43,7 +43,7 @@ chaque section numérotée.
 Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel à pixel à 1440).
 - [x] Étape 1 — En-tête mobile 60 px : logo + « القائمة / Menu », la langue passe dans le menu
 - [x] Étape 2 — Menu plein écran : liens numérotés 01–05, AR/FR, WhatsApp et e-mail, focus, Échap, défilement bloqué
-- [ ] Étape 3 — Hero mobile : titre affirmé, deux boutons dans le premier écran, chiffres en une rangée
+- [x] Étape 3 — Hero mobile : titre affirmé, deux boutons dans le premier écran, chiffres en une rangée
 - [ ] Étape 4 — Sections numérotées « 01 — … », rythme vertical régulier
 - [ ] Étape 5 — Services de l'accueil : trois onglets, lignes compactes, étiquettes en langage client
 - [ ] Étape 6 — Bloc « كيف نعمل / Notre méthode » (4 étapes reprises de /process)
