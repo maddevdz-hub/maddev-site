@@ -49,7 +49,7 @@ Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel 
 - [x] Étape 6 — Bloc « كيف نعمل / Notre méthode » (4 étapes reprises de /process)
 - [x] Étape 7 — /services : onglets collants, détails en accordéon, hauteur divisée au moins par deux
 - [x] Étape 8 — Apparition légère au défilement (une fois, coupée en mouvement réduit)
-- [ ] Étape 9 — Cibles ≥ 48 px, texte courant 16 px, rien sous la barre du bas
+- [x] Étape 9 — Cibles ≥ 48 px, texte courant 16 px, rien sous la barre du bas
 - [ ] Vérification (typecheck, lint, build, verifie:liens), push de la branche, URL d'aperçu
 
 ## 1. Fin de la phase 2

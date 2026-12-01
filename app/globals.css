@@ -401,3 +401,24 @@
     transform: translateY(12px);
   }
 }
+
+/* ------------------------------------------------------------------
+   Téléphone (sous 640 px) : cibles tactiles d'au moins 48 px et texte
+   courant à 16 px. Les composants gardent leurs tailles d'ordinateur ;
+   ces règles ne les relèvent que sur petit écran. Les mentions (12–13 px)
+   et la bande des activités gardent leur taille.
+------------------------------------------------------------------- */
+@media (max-width: 639.98px) {
+  .min-h-\[44px\],
+  .min-h-\[2\.75rem\],
+  .min-h-11 {
+    min-height: 3rem;
+  }
+  .min-w-\[44px\],
+  .min-w-\[2\.75rem\] {
+    min-width: 3rem;
+  }
+  main :is(p, li, dd, li > span):is(.text-sm, .text-\[14px\], .text-\[14\.5px\], .text-\[15px\], .text-\[15\.5px\]):not(.bande-element) {
+    font-size: 1rem;
+  }
+}
