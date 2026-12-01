@@ -332,3 +332,31 @@
     visibility: hidden;
   }
 }
+
+/* ------------------------------------------------------------------
+   Menu plein écran du téléphone (components/layout/MenuTelephone.tsx)
+   Ouverture courte : fondu du panneau, puis les liens glissent de 8 px.
+------------------------------------------------------------------- */
+.menu-tel:not([hidden]) {
+  animation: menu-tel-fondu 180ms ease-out;
+}
+.menu-tel:not([hidden]) .menu-tel-lien {
+  animation: menu-tel-lien 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes menu-tel-fondu {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-tel-lien {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-tel:not([hidden]),
+  .menu-tel:not([hidden]) .menu-tel-lien {
+    animation: none !important;
+  }
+}

@@ -20,11 +20,14 @@ export function LangToggle({
   locale,
   label,
   className,
+  large = false,
 }: {
   locale: Locale;
   /** Libellé accessible : « Passer en arabe » / « التبديل إلى الفرنسية ». */
   label: string;
   className?: string;
+  /** Pleine largeur, noms complets des langues (menu du téléphone). */
+  large?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -61,6 +64,7 @@ export function LangToggle({
     <div
       className={cn(
         'relative inline-flex items-center rounded-full border border-line bg-white/[.04] p-0.5',
+        large && 'flex w-full',
         isPending && 'opacity-70',
         className,
       )}
@@ -90,13 +94,14 @@ export function LangToggle({
             disabled={isPending}
             className={cn(
               // min-h : zone tactile confortable, comme les autres contrôles.
-              'relative z-10 inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center rounded-full px-2.5 text-xs font-bold transition-colors duration-300',
+              'relative z-10 inline-flex items-center justify-center rounded-full px-2.5 font-bold transition-colors duration-300',
+              large ? 'min-h-12 flex-1 text-[15px]' : 'min-h-[2.75rem] min-w-[2.75rem] text-xs',
               active ? 'text-[#1a0c0c]' : 'text-txt2 hover:text-txt',
             )}
           >
             {/* Chaque libellé s'écrit dans sa propre langue. */}
             <span dir={code === 'ar' ? 'rtl' : 'ltr'}>
-              {code === 'ar' ? 'ع' : 'FR'}
+              {large ? (code === 'ar' ? 'العربية' : 'Français') : code === 'ar' ? 'ع' : 'FR'}
             </span>
           </button>
         );

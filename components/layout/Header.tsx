@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { LangToggle } from './LangToggle';
+import { MenuTelephone } from './MenuTelephone';
 import { IconeWhatsApp, LIBELLE_WHATSAPP, useLienWhatsApp } from './useLienWhatsApp';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -37,6 +38,7 @@ export function Header({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const whatsapp = useLienWhatsApp(locale);
+  const boutonMenu = useRef<HTMLButtonElement>(null);
 
   const items: NavItem[] = [
     { path: routes.home, label: nav.home },
@@ -152,10 +154,11 @@ export function Header({
               </ButtonLink>
 
               <button
+                ref={boutonMenu}
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
-                aria-controls="mobile-nav"
+                aria-controls="mobile-nav menu-telephone"
                 aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
                 className="inline-flex h-11 w-11 items-center justify-center gap-2.5 rounded-full border border-line bg-white/[.04] text-txt transition-colors hover:border-coral/40 max-sm:h-12 max-sm:w-auto max-sm:px-5 lg:hidden"
               >
@@ -169,11 +172,12 @@ export function Header({
           </div>
         </Container>
 
-        {/* Navigation mobile — panneau déroulant sous le header */}
+        {/* Navigation de 640 à 1023 px — panneau déroulant sous le header.
+            Sous 640 px, c'est le menu plein écran (MenuTelephone). */}
         <div
           id="mobile-nav"
           hidden={!menuOpen}
-          className="border-t border-line bg-ink/95 backdrop-blur-xl lg:hidden"
+          className="border-t border-line bg-ink/95 backdrop-blur-xl max-sm:hidden lg:hidden"
         >
           <Container>
             <nav aria-label={nav.home} className="flex flex-col py-4">
@@ -206,14 +210,20 @@ export function Header({
                 <SparkGlyph />
                 {nav.quiz}
               </Link>
-              {/* Téléphone : la langue, retirée de l'en-tête. */}
-              <div className="mt-4 sm:hidden">
-                <LangToggle locale={locale} label={nav.switchLanguage} />
-              </div>
             </nav>
           </Container>
         </div>
       </header>
+
+      <MenuTelephone
+        locale={locale}
+        ouvert={menuOpen}
+        fermer={() => setMenuOpen(false)}
+        declencheur={boutonMenu}
+        liens={items.map((item) => ({ href: href(locale, item.path), label: item.label, actif: isActive(item.path) }))}
+        libelles={{ menu: nav.menu, fermer: nav.closeMenu, langue: nav.switchLanguage }}
+        whatsappHref={whatsapp.href}
+      />
 
       {/*
         Barre fixe du devis, mobile seulement. Absente sur la page contact
