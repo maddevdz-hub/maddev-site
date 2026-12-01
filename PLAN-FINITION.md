@@ -37,7 +37,7 @@ chaque section numérotée.
 - [x] Étape 2 — Préfixe sans tatwil : « نعمل مع / Nous travaillons avec »
 - [x] Étape 3 — Mouvement réduit : aucun point séparateur orphelin en début ou fin de ligne
 - [x] Étape 4 — Sous sm : bouton WhatsApp dans la barre fixe du bas (hook partagé avec WhatsAppFloat), bouton flottant masqué
-- [ ] Vérification (typecheck, lint, build, verifie:liens, arabe) puis push
+- [x] Vérification (typecheck, lint, build, verifie:liens, arabe) puis push
 
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
