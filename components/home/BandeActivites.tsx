@@ -1,3 +1,4 @@
+import { DebutsDeLigne } from '@/components/home/DebutsDeLigne';
 import { PauseHorsEcran } from '@/components/home/PauseHorsEcran';
 import { bandeActivites } from '@/content/activites';
 import type { Locale } from '@/i18n/config';
@@ -10,20 +11,20 @@ import type { Locale } from '@/i18n/config';
  *
  * La liste est rendue deux fois pour une boucle sans à-coup ; la copie est
  * aria-hidden, les lecteurs d'écran ne lisent la liste qu'une fois.
- * prefers-reduced-motion : bande immobile, centrée, qui passe à la ligne.
+ * prefers-reduced-motion : bande immobile, centrée, qui passe à la ligne,
+ * sans point séparateur en début ni en fin de ligne (DebutsDeLigne).
  */
 export function BandeActivites({ locale }: { locale: Locale }) {
   const { prefixe, elements } = bandeActivites;
   const id = 'bande-activites-prefixe';
   const liste = (copie: boolean) => (
     <ul
-      {...(copie ? { 'aria-hidden': true } : { 'aria-labelledby': id })}
+      {...(copie ? { 'aria-hidden': true } : { 'aria-labelledby': id, 'data-bande-principale': '' })}
       className={['bande-liste flex shrink-0 items-center', copie ? 'bande-copie' : ''].join(' ')}
     >
       {elements[locale].map((e) => (
-        <li key={e} className="flex items-center whitespace-nowrap text-[14px] text-txt2">
+        <li key={e} className="bande-element whitespace-nowrap text-[14px] text-txt2">
           {e}
-          <span aria-hidden="true" className="bande-point mx-4 h-1 w-1 shrink-0 rounded-full bg-coral" />
         </li>
       ))}
     </ul>
@@ -40,6 +41,7 @@ export function BandeActivites({ locale }: { locale: Locale }) {
           {liste(true)}
         </div>
       </PauseHorsEcran>
+      <DebutsDeLigne selecteur="[data-bande-principale]" />
     </div>
   );
 }

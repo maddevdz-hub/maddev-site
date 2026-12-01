@@ -261,6 +261,24 @@
 .bande-piste {
   animation: bande-defile 40s linear infinite;
 }
+/* Séparateur : point corail dans l'espace qui précède chaque élément.
+   Demi-marge de chaque côté : en mouvement réduit, une ligne garde des
+   marges symétriques et reste centrée quand son premier point est masqué. */
+.bande-element {
+  position: relative;
+  margin-inline: 1.125rem;
+}
+.bande-element::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(-1.125rem - 2px);
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 9999px;
+  background: theme('colors.coral');
+}
 [dir='rtl'] .bande-piste {
   animation-name: bande-defile-rtl;
 }
@@ -306,8 +324,11 @@
     row-gap: 0.5rem;
     flex-shrink: 1;
   }
-  .bande-copie,
-  .bande-liste li:last-child .bande-point {
+  .bande-copie {
     display: none;
+  }
+  .bande-element:first-child::before,
+  .bande-element[data-debut-ligne]::before {
+    visibility: hidden;
   }
 }
