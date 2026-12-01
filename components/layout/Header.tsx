@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { LangToggle } from './LangToggle';
+import { IconeWhatsApp, LIBELLE_WHATSAPP, useLienWhatsApp } from './useLienWhatsApp';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { href, routes, type Locale } from '@/i18n/config';
@@ -34,6 +35,7 @@ export function Header({
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const whatsapp = useLienWhatsApp(locale);
 
   const items: NavItem[] = [
     { path: routes.home, label: nav.home },
@@ -206,18 +208,31 @@ export function Header({
 
       {/*
         Barre fixe du devis, mobile seulement. Absente sur la page contact
-        (on y est déjà) et quand le menu est ouvert.
+        (on y est déjà) et quand le menu est ouvert. À côté du devis, le
+        bouton WhatsApp contextuel (useLienWhatsApp), absent sur /quiz : sur
+        téléphone, il remplace le bouton flottant, qui recouvrait le contenu.
       */}
       {!menuOpen && !isActive(routes.contact) ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/90 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl sm:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-line bg-ink/90 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl sm:hidden">
           <ButtonLink
             href={href(locale, routes.contact)}
             variant="secondary"
             size="md"
-            className="w-full"
+            className="min-h-[48px] min-w-0 flex-1"
           >
             {nav.cta}
           </ButtonLink>
+          {whatsapp.masque ? null : (
+            <a
+              href={whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={LIBELLE_WHATSAPP[locale]}
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand text-[#1a0c0c] shadow-glow-sm"
+            >
+              <IconeWhatsApp />
+            </a>
+          )}
         </div>
       ) : null}
     </>

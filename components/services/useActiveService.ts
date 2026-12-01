@@ -12,30 +12,52 @@ import { useEffect, useState } from 'react';
  * observateurs réglés séparément finissaient par désigner des blocs
  * différents au même moment.
  */
-export function useActiveService(slugs: string[]): string | null {
+export function useActiveService(
+  slugs: string[],
+  /** Change quand la page change : l'observateur se rebranche (facultatif). */
+  cle?: string,
+): string | null {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const sections = slugs
-      .map((slug) => document.getElementById(slug))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
+    let observer: IntersectionObserver | null = null;
+    let attente: MutationObserver | null = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: '-42% 0px -50% 0px', threshold: 0 },
-    );
+    const brancher = (): boolean => {
+      const sections = slugs
+        .map((slug) => document.getElementById(slug))
+        .filter((el): el is HTMLElement => el !== null);
+      if (sections.length === 0) return false;
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          }
+        },
+        { rootMargin: '-42% 0px -50% 0px', threshold: 0 },
+      );
+      for (const section of sections) observer.observe(section);
+      return true;
+    };
 
-    for (const section of sections) observer.observe(section);
-    return () => observer.disconnect();
+    // Après une navigation côté client, la page arrive en streaming : les
+    // blocs ne sont pas encore là quand l'effet tourne. On attend qu'ils
+    // apparaissent, puis on cesse de surveiller le DOM.
+    if (!brancher() && slugs.length > 0) {
+      attente = new MutationObserver(() => {
+        if (brancher()) attente?.disconnect();
+      });
+      attente.observe(document.body, { childList: true, subtree: true });
+    }
+
+    return () => {
+      observer?.disconnect();
+      attente?.disconnect();
+    };
     // Les identifiants sont stables : on compare leur contenu, pas la
     // référence du tableau, qui change à chaque rendu du parent.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slugs.join(',')]);
+  }, [slugs.join(','), cle]);
 
   return active;
 }

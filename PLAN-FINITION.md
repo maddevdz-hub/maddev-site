@@ -36,7 +36,7 @@ chaque section numérotée.
 - [x] Étape 1 — Bande des activités, liste AR : « مقاهٍ », ajout de « بيتزيريات » (10 éléments, parité FR/AR)
 - [x] Étape 2 — Préfixe sans tatwil : « نعمل مع / Nous travaillons avec »
 - [x] Étape 3 — Mouvement réduit : aucun point séparateur orphelin en début ou fin de ligne
-- [ ] Étape 4 — Sous sm : bouton WhatsApp dans la barre fixe du bas (hook partagé avec WhatsAppFloat), bouton flottant masqué
+- [x] Étape 4 — Sous sm : bouton WhatsApp dans la barre fixe du bas (hook partagé avec WhatsAppFloat), bouton flottant masqué
 - [ ] Vérification (typecheck, lint, build, verifie:liens, arabe) puis push
 
 ## 1. Fin de la phase 2
