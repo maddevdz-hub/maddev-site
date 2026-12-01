@@ -73,6 +73,8 @@ export default async function HomePage({
         // Contenu généré par nous, à partir de content/site.ts.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {/* `accueil-tel` : numérotation et rythme des sections sous 640 px (globals.css). */}
+      <div className="accueil-tel">
       <Hero locale={locale} dict={dict} />
       <QuizEntry locale={locale} dict={dict} />
       <TrustBar dict={dict} locale={locale} />
@@ -89,6 +91,7 @@ export default async function HomePage({
         secondary={{ label: t.secondary, href: href(locale, routes.process) }}
         patternId="dd-home-cta"
       />
+      </div>
     </>
   );
 }

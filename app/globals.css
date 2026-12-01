@@ -360,3 +360,37 @@
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Accueil sur téléphone (sous 640 px) : sections numérotées et rythme
+   régulier. Une section numérotée est une section de l'accueil, hors
+   hero, qui porte un sur-titre (Eyebrow). Rien ne change à partir de 640 px.
+------------------------------------------------------------------- */
+@media (max-width: 639.98px) {
+  .accueil-tel {
+    counter-reset: section-accueil;
+  }
+  .accueil-tel > section:not(:first-of-type):has(.eyebrow-label),
+  .accueil-tel > section[data-cta-final] {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  /* « 01 — Nos travaux » : le numéro remplace le point corail. */
+  .accueil-tel > section:not(:first-of-type) .eyebrow-label:has(> span[aria-hidden]) {
+    counter-increment: section-accueil;
+  }
+  .accueil-tel > section:not(:first-of-type) .eyebrow-label:has(> span[aria-hidden])::before {
+    content: counter(section-accueil, decimal-leading-zero) ' —';
+    color: theme('colors.coral2');
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
+  }
+  .accueil-tel > section:not(:first-of-type) .eyebrow-label > span[aria-hidden]:first-child {
+    display: none;
+  }
+  /* Une seule taille de titre de section. */
+  .accueil-tel > section:not(:first-of-type) h2:not(.sr-only) {
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+}
