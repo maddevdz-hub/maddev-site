@@ -1,6 +1,7 @@
 import { ArrowIcon, ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Badge';
+import { Reveal } from '@/components/ui/Reveal';
 import { processSteps } from '@/content/process';
 import { href, routes, type Locale } from '@/i18n/config';
 
@@ -23,11 +24,11 @@ export function MethodeTelephone({ locale }: { locale: Locale }) {
   return (
     <section className="border-t border-line sm:hidden">
       <Container>
-        <div className="flex flex-col gap-4">
+        <Reveal className="flex flex-col gap-4">
           <Eyebrow>{T.surtitre[locale]}</Eyebrow>
           <h2 className="font-bold leading-[1.12] tracking-tight text-txt">{T.titre[locale]}</h2>
-        </div>
-        <ol className="mt-8 flex flex-col">
+        </Reveal>
+        <Reveal as="ol" className="mt-8 flex flex-col">
           {etapes.map((e, i) => (
             <li key={e.slug} className="relative flex gap-4 pb-7 last:pb-0">
               {/* Fil vertical qui relie les étapes. */}
@@ -43,7 +44,7 @@ export function MethodeTelephone({ locale }: { locale: Locale }) {
               </div>
             </li>
           ))}
-        </ol>
+        </Reveal>
         <ButtonLink href={href(locale, routes.process)} variant="secondary" size="lg" className="mt-8 w-full">
           {T.lien[locale]}
           <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />

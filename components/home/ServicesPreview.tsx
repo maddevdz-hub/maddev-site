@@ -39,7 +39,7 @@ export function ServicesPreview({
         </Reveal>
 
         {/* Téléphone : trois onglets et des lignes compactes (sous 640 px). */}
-        <div className="sm:hidden">
+        <Reveal className="sm:hidden">
           <ServicesOnglets
             locale={locale}
             groupes={serviceGroups.map((groupe) => ({
@@ -57,7 +57,7 @@ export function ServicesPreview({
                 })),
             }))}
           />
-        </div>
+        </Reveal>
 
         {serviceGroups.map((groupe) => (
           <div key={groupe.id} className="flex flex-col gap-4 max-sm:hidden">

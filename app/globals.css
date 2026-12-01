@@ -394,3 +394,10 @@
     line-height: 1.15;
   }
 }
+
+/* Apparition au défilement sur téléphone : fondu + 12 px (18 px au-delà). */
+@media (max-width: 639.98px) {
+  [data-reveal='armed'] {
+    transform: translateY(12px);
+  }
+}
