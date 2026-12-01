@@ -5,6 +5,8 @@ import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ServiceIconBadge } from '@/components/ui/ServiceIcon';
 import { primaryServices, serviceGroups } from '@/content/services';
+import { etiquettesServices, ongletsServices } from '@/content/accueil-telephone';
+import { ServicesOnglets } from '@/components/home/ServicesOnglets';
 import { href, routes, type Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 
@@ -36,8 +38,29 @@ export function ServicesPreview({
           />
         </Reveal>
 
+        {/* Téléphone : trois onglets et des lignes compactes (sous 640 px). */}
+        <div className="sm:hidden">
+          <ServicesOnglets
+            locale={locale}
+            groupes={serviceGroups.map((groupe) => ({
+              id: groupe.id,
+              onglet: ongletsServices[groupe.id][locale],
+              lignes: primaryServices
+                .filter((service) => service.group === groupe.id)
+                .map((service) => ({
+                  slug: service.slug,
+                  href: `${href(locale, routes.services)}#${service.slug}`,
+                  glyph: service.glyph,
+                  titre: service.name[locale],
+                  phrase: service.benefit[locale],
+                  etiquettes: etiquettesServices[service.slug]?.[locale] ?? [],
+                })),
+            }))}
+          />
+        </div>
+
         {serviceGroups.map((groupe) => (
-          <div key={groupe.id} className="flex flex-col gap-4">
+          <div key={groupe.id} className="flex flex-col gap-4 max-sm:hidden">
             <Reveal>
               <h3 className="text-[13px] font-semibold uppercase tracking-[.14em] text-coral2 rtl:text-[14px] rtl:tracking-normal">
                 {groupe.name[locale]}
