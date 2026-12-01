@@ -1,6 +1,6 @@
 /**
  * Bande défilante sous les quatre promesses de l'accueil (TrustBar) :
- * « نصنع لـ / Nous créons pour » puis les activités. Textes validés par le
+ * « نعمل مع / Nous travaillons avec » puis les activités (sans tatwil). Textes validés par le
  * propriétaire (30 novembre et 1er décembre 2026). Les deux listes ont le
  * même nombre d'éléments, dans le même ordre.
  */
@@ -10,7 +10,7 @@ export const bandeActivites: {
   prefixe: Record<Locale, string>;
   elements: Record<Locale, string[]>;
 } = {
-  prefixe: { ar: 'نصنع لـ', fr: 'Nous créons pour' },
+  prefixe: { ar: 'نعمل مع', fr: 'Nous travaillons avec' },
   elements: {
     ar: [
       'مطاعم',

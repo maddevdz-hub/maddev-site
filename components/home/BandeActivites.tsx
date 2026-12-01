@@ -3,7 +3,7 @@ import { bandeActivites } from '@/content/activites';
 import type { Locale } from '@/i18n/config';
 
 /**
- * « نصنع لـ / Nous créons pour » + les activités, sur une ligne qui défile
+ * « نعمل مع / Nous travaillons avec » + les activités, sur une ligne qui défile
  * lentement (CSS, globals.css : .bande-*). Le préfixe reste fixe au début
  * de la ligne ; la liste défile dans le sens de lecture, fondue sur les deux
  * bords, en pause au survol et hors écran.

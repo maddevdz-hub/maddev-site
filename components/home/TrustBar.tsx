@@ -6,7 +6,7 @@ import type { Dictionary } from '@/i18n/dictionaries';
 
 /**
  * Quatre arguments de réassurance, juste sous le hero, puis la bande
- * défilante des activités (« Nous créons pour … »).
+ * défilante des activités (« Nous travaillons avec … »).
  */
 export function TrustBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.home.trust;
