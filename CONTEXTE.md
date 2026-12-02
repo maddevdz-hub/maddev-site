@@ -65,6 +65,15 @@ Une idée par phrase. Le concret bat l'adjectif.
 premium · excellence · passionné · transformer votre business · à l'ère du
 digital · notre équipe d'experts · clé en main.
 
+**Exception unique (2 décembre 2026, à la demande du propriétaire).**
+« عالمك الرقمي / univers numérique » est autorisé dans le titre du hero de
+l'accueil, et seulement là (`home.hero.titleLine1` dans `messages/*.json`) :
+« De votre idée à votre univers numérique. » / « من فكرتك إلى عالمك
+الرقمي. ». Tout le reste de la liste reste interdit partout : « digital »,
+« studio digital », « solutions digitales », « à l'ère du digital », etc.
+La suite de tests (`npm run test:site`) applique la même exception, limitée
+à ce titre.
+
 Bannis aussi : *équipe passionnée*, *depuis des années*, et tout superlatif
 non mesurable.
 
