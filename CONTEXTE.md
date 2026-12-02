@@ -369,6 +369,20 @@ en une vingtaine de lignes.
 
 ---
 
+### La bande de l'accueil : des services, pas des activités (décembre 2026)
+
+Sous les quatre promesses, la bande défilante dit **ce que nous faisons**
+(les services), et non plus avec qui nous travaillons : à la demande du
+propriétaire, le 2 décembre 2026. Plus de préfixe (« نعمل مع / Nous
+travaillons avec » supprimé). Dix services, dans l'ordre fixé dans
+`content/bande-services.ts`, chacun lié à `/{langue}/services#{slug}`.
+Grands (20 px sur téléphone, 24 px sur ordinateur, police des titres,
+graisse 600), séparés par un losange corail. Défilement 40 s dans le sens
+de lecture, pause au survol, au focus et hors écran ; mouvement réduit :
+liste immobile, centrée, sans séparateur orphelin. La copie de la boucle
+est `aria-hidden` et hors tabulation : chaque service n'est lu et tabulé
+qu'une fois.
+
 ## 6. Pièges déjà rencontrés
 
 À lire avant de toucher au RTL, aux polices ou aux visuels.

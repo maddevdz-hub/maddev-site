@@ -1,4 +1,4 @@
-import { BandeActivites } from '@/components/home/BandeActivites';
+import { BandeServices } from '@/components/home/BandeServices';
 import { Container } from '@/components/ui/Container';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import type { Locale } from '@/i18n/config';
@@ -6,7 +6,7 @@ import type { Dictionary } from '@/i18n/dictionaries';
 
 /**
  * Quatre arguments de réassurance, juste sous le hero, puis la bande
- * défilante des activités (« Nous travaillons avec … »).
+ * défilante des services (BandeServices).
  */
 export function TrustBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.home.trust;
@@ -43,8 +43,9 @@ export function TrustBar({ dict, locale }: { dict: Dictionary; locale: Locale })
             </RevealItem>
           ))}
         </RevealGroup>
-        <BandeActivites locale={locale} />
       </Container>
+      {/* Pleine largeur : la ligne du dessus est la sienne, celle du dessous est celle de la section. */}
+      <BandeServices locale={locale} />
     </section>
   );
 }
