@@ -249,40 +249,51 @@
 }
 
 /* ------------------------------------------------------------------
-   Bande des activités (components/home/BandeActivites.tsx)
-   La piste contient la liste deux fois : glisser de la moitié de sa
-   largeur ramène exactement au point de départ. En RTL, la piste est
-   ancrée à droite et glisse vers la droite.
+   Bande des services (components/home/BandeServices.tsx)
+   Ce que nous faisons, en grand, sans préfixe. La piste contient la liste
+   deux fois : glisser de la moitié de sa largeur ramène exactement au
+   point de départ. En RTL, la piste est ancrée à droite et glisse vers la
+   droite.
 ------------------------------------------------------------------- */
 .bande-fenetre {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
 }
 .bande-piste {
   animation: bande-defile 40s linear infinite;
 }
-/* Séparateur : point corail dans l'espace qui précède chaque élément.
+/* Séparateur : losange corail dans l'espace qui précède chaque élément.
    Demi-marge de chaque côté : en mouvement réduit, une ligne garde des
-   marges symétriques et reste centrée quand son premier point est masqué. */
+   marges symétriques et reste centrée quand son premier losange est masqué. */
 .bande-element {
   position: relative;
-  margin-inline: 1.125rem;
+  margin-inline: 1.5rem;
 }
 .bande-element::before {
   content: '';
   position: absolute;
   top: 50%;
-  inset-inline-start: calc(-1.125rem - 2px);
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 9999px;
+  inset-inline-start: calc(-1.5rem - 3.5px);
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 1px;
+  transform: rotate(45deg);
   background: theme('colors.coral');
+}
+.bande-lien {
+  border-radius: 6px;
+}
+.bande-lien:focus-visible {
+  outline: 2px solid theme('colors.coral2');
+  outline-offset: 4px;
 }
 [dir='rtl'] .bande-piste {
   animation-name: bande-defile-rtl;
 }
+/* Pause au survol, au focus clavier (un lien qui bouge ne se lit pas) et hors écran. */
 .bande:hover .bande-piste,
+.bande:focus-within .bande-piste,
 [data-pause] .bande-piste {
   animation-play-state: paused;
 }
@@ -303,13 +314,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bande {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.5rem;
-  }
   .bande-fenetre {
-    flex: 0 1 auto;
     overflow: visible;
     -webkit-mask-image: none;
     mask-image: none;
@@ -317,12 +322,14 @@
   .bande-piste {
     animation: none !important;
     width: auto;
+    justify-content: center;
   }
   .bande-liste {
     flex-wrap: wrap;
     justify-content: center;
-    row-gap: 0.5rem;
+    row-gap: 0.75rem;
     flex-shrink: 1;
+    padding-inline: 1rem;
   }
   .bande-copie {
     display: none;
