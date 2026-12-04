@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowIcon } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Badge';
 import { RailDefilant } from '@/components/home/RailDefilant';
+import { RailVivant } from '@/components/home/mouvement/RailVivant';
 import { travaux, travauxEnTete, type Travail } from '@/content/works';
 import { site } from '@/content/site';
 import type { Locale } from '@/i18n/config';
@@ -36,6 +37,8 @@ export async function WorksRail({ locale }: { locale: Locale }) {
 
   return (
     <section id="nos-travaux" className="relative scroll-mt-24 border-t border-line bg-ink2 py-16 sm:py-20 lg:py-28">
+      {/* Cascade d'entrée, halo qui suit la souris, écrans qui défilent au survol. */}
+      <RailVivant section="#nos-travaux" />
       <RailDefilant
         nombre={travaux.length}
         libelles={{ precedent: t.precedent[locale], suivant: t.suivant[locale], aller: t.aller[locale] }}
@@ -78,10 +81,13 @@ function Carte({ travail, locale, qr, legendeQr }: { travail: Travail; locale: L
   return (
     <li
       data-carte
-      className="flex w-[82vw] max-w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-ink3 sm:w-[400px]"
+      className="carte-vivante flex w-[82vw] max-w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-ink3 sm:w-[400px]"
     >
-      <div className="relative h-[300px] overflow-hidden bg-ink">
-        <Visuel travail={travail} locale={locale} />
+      {/* carte-visuel : la fenêtre ; carte-visuel-cadre s'agrandit légèrement au survol (globals.css). */}
+      <div className="carte-visuel relative h-[300px] overflow-hidden bg-ink">
+        <div className="carte-visuel-cadre absolute inset-0">
+          <Visuel travail={travail} locale={locale} />
+        </div>
       </div>
       <div className="flex flex-1 flex-col items-start gap-3 p-6">
         <span
@@ -122,7 +128,8 @@ function Telephone({ src, width, height, alt, className = '' }: { src: string; w
   return (
     <div className={`w-[160px] rounded-[34px] border border-line2 bg-ink3 p-1.5 shadow-[0_34px_60px_-22px_rgba(0,0,0,.85)] ${className}`}>
       <div className="overflow-hidden rounded-[28px]">
-        <Image src={src} alt={alt} width={width} height={height} sizes="160px" className="h-auto w-full" />
+        {/* carte-ecran : défile au survol quand la capture dépasse la fenêtre (RailVivant). */}
+        <Image src={src} alt={alt} width={width} height={height} sizes="160px" className="carte-ecran h-auto w-full" />
       </div>
     </div>
   );
