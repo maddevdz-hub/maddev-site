@@ -59,8 +59,10 @@ Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel 
   - À corriger hors périmètre (démos interdites) : axe label-content-name-mismatch sur /demo/boutique (5 pages), /demo/rendezvous, et /fr/services qui les intègre.
   - Détail : libellé français du champ anti-robots dans /ar/contact.
 - [x] Phase 1 — Hero : un seul grand titre, chapeau, note, « Voir nos travaux », sans motif ni grille des services
-- [ ] Phase 2 — Design : audit, puis améliorations page par page (390, 768, 1440, AR et FR)
-- [ ] Phase 3 — Corriger les échecs de tests réels de la phase 0
+- [x] Phase 2 — Design : audit, puis améliorations page par page (390, 768, 1440, AR et FR)
+- [x] Phase 3 — Corriger les échecs de tests réels de la phase 0
+  - Corrigés : sélecteur de langue (nom accessible = texte visible + action), liens de la bande des services à 44 px.
+  - Non corrigés, listés : démos (périmètre interdit) et /services qui les intègre ; détail : libellé français du champ anti-robots dans /ar/contact.
 - [ ] Phase 4 — Vérification (typecheck, lint, build, test:site, verifie:liens, diff messages/content, greps, captures)
 - [ ] Phase 5 — Aperçu : push de mobile-pro, URL, test:apercu, rapport ; STOP avant fusion
 

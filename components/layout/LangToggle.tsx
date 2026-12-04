@@ -90,7 +90,6 @@ export function LangToggle({
             type="button"
             onClick={() => switchTo(code)}
             aria-pressed={active}
-            aria-label={active ? undefined : label}
             disabled={isPending}
             className={cn(
               // min-h : zone tactile confortable, comme les autres contrôles.
@@ -103,6 +102,12 @@ export function LangToggle({
             <span dir={code === 'ar' ? 'rtl' : 'ltr'}>
               {large ? (code === 'ar' ? 'العربية' : 'Français') : code === 'ar' ? 'ع' : 'FR'}
             </span>
+            {/*
+              Nom accessible = le texte visible, puis l'action : « FR, passer
+              en français » contient bien « FR » (WCAG 2.5.3). Un aria-label
+              sans le texte visible empêchait la commande vocale de le trouver.
+            */}
+            {active ? null : <span className="sr-only">{`, ${label}`}</span>}
           </button>
         );
       })}

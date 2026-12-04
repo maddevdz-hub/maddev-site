@@ -32,7 +32,7 @@ export function BandeServices({ locale }: { locale: Locale }) {
           <Link
             href={`${href(locale, routes.services)}#${s.slug}`}
             tabIndex={copie ? -1 : undefined}
-            className="bande-lien font-display text-[20px] font-semibold text-txt transition-colors hover:text-coral2 sm:text-[24px]"
+            className="bande-lien inline-flex min-h-[44px] items-center font-display text-[20px] font-semibold text-txt transition-colors hover:text-coral2 sm:text-[24px]"
           >
             {s[locale]}
           </Link>
@@ -43,7 +43,7 @@ export function BandeServices({ locale }: { locale: Locale }) {
 
   return (
     <nav aria-label={LIBELLE[locale]} className="bande border-t border-line py-3 sm:py-4">
-      <PauseHorsEcran className="bande-fenetre overflow-hidden py-3">
+      <PauseHorsEcran className="bande-fenetre overflow-hidden py-1">
         <div className="bande-piste flex w-max">
           {liste(false)}
           {liste(true)}
