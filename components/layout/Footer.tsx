@@ -34,9 +34,13 @@ export function Footer({
       <DDPattern opacity={0.04} scale={150} id="dd-footer" />
 
       <Container className="relative">
-        <div className="grid gap-12 py-14 sm:py-16 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-8">
+        {/*
+          Sous 1024 px, deux colonnes (trois dès 640 px) : en une seule, le pied
+          de page faisait près de 800 px de haut sur téléphone.
+        */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-3 sm:py-16 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-8">
           {/* Marque */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">
             <Logo locale={locale} />
             <p className="max-w-xs text-sm leading-relaxed text-txt2">
               {t.tagline}
@@ -88,7 +92,7 @@ export function Footer({
           </nav>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="eyebrow-label mb-4 text-txt2">{t.contactTitle}</h2>
             <ul className="flex flex-col">
               <li>
