@@ -33,7 +33,7 @@ export function TrustBar({ dict, locale }: { dict: Dictionary; locale: Locale })
         </h2>
         <RevealGroup
           as="ul"
-          className="grid gap-x-8 gap-y-8 py-12 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-x-5 gap-y-8 py-12 sm:gap-x-8 lg:grid-cols-4"
         >
           {points.map((point) => (
             <RevealItem as="li" key={point.key} className="flex flex-col gap-2.5">

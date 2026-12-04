@@ -111,7 +111,7 @@ export function Hero({
                   <dd className="font-display text-xl font-bold text-txt max-sm:text-lg">
                     {withNumerals(stat.value)}
                   </dd>
-                  <dd className="text-xs text-txt2 max-sm:leading-snug">{stat.label}</dd>
+                  <dd className="text-xs text-txt2 [text-wrap:balance] max-sm:leading-snug">{stat.label}</dd>
                 </div>
               ))}
             </dl>
