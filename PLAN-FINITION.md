@@ -52,6 +52,18 @@ Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel 
 - [x] Étape 9 — Cibles ≥ 48 px, texte courant 16 px, rien sous la barre du bas
 - [x] Vérification (typecheck, lint, build, verifie:liens), push de la branche, URL d'aperçu
 
+## 0e. Finition design (branche mobile-pro, ne rien fusionner sans accord)
+- [x] Phase 0 — Synchroniser : main fusionnée dans mobile-pro (suite de tests incluse) ; test:site : 278 passés, 24 échoués
+  - Bloquant : aucun.
+  - À corriger : sélecteur de langue (nom accessible sans « FR » visible) sur les 8 pages arabes à 1440 ; liens de la bande des services sous 44 px sur téléphone (/fr, /ar).
+  - À corriger hors périmètre (démos interdites) : axe label-content-name-mismatch sur /demo/boutique (5 pages), /demo/rendezvous, et /fr/services qui les intègre.
+  - Détail : libellé français du champ anti-robots dans /ar/contact.
+- [ ] Phase 1 — Hero : un seul grand titre, chapeau, note, « Voir nos travaux », sans motif ni grille des services
+- [ ] Phase 2 — Design : audit, puis améliorations page par page (390, 768, 1440, AR et FR)
+- [ ] Phase 3 — Corriger les échecs de tests réels de la phase 0
+- [ ] Phase 4 — Vérification (typecheck, lint, build, test:site, verifie:liens, diff messages/content, greps, captures)
+- [ ] Phase 5 — Aperçu : push de mobile-pro, URL, test:apercu, rapport ; STOP avant fusion
+
 ## 1. Fin de la phase 2
 - [x] Lighthouse mobile mesuré sur la version déployée (médiane de 3) : /fr, /ar, /demo/boutique
   - 24 novembre 2026, maddev-site.vercel.app, Lighthouse 13.6.0 lancé depuis
