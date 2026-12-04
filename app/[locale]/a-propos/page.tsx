@@ -59,7 +59,11 @@ export default async function AboutPage({
               Bloc visible au chargement : ni le portrait ni le h1 ne sont
               animés, c'est ici que se joue le LCP de la page.
             */}
-            <div className="order-1 mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
+            {/*
+              Sous 1024 px, un cadre réduit et aligné sur le texte : à 280 px de
+              large, il repoussait le titre hors du premier écran.
+            */}
+            <div className="order-1 w-full max-w-[132px] sm:max-w-[160px] lg:max-w-none">
               <Portrait />
             </div>
 
@@ -100,7 +104,7 @@ export default async function AboutPage({
       <Section tone="alt" bordered>
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
           <Reveal>
-            <h2 className="text-[clamp(1.6rem,4vw,2.3rem)] font-bold leading-tight tracking-tight text-txt">
+            <h2 className="text-[clamp(1.75rem,4.2vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-txt">
               {about.why.title[locale]}
             </h2>
           </Reveal>
@@ -128,7 +132,7 @@ export default async function AboutPage({
       <Section>
         <div className="flex flex-col gap-10">
           <Reveal>
-            <h2 className="max-w-2xl text-[clamp(1.6rem,4vw,2.3rem)] font-bold leading-tight tracking-tight text-txt">
+            <h2 className="max-w-2xl text-[clamp(1.75rem,4.2vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-txt">
               {about.how.title[locale]}
             </h2>
           </Reveal>
