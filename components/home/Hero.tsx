@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Fragment } from 'react';
 import { DDMark } from '@/components/brand/DDMark';
 import { AmbientBackground } from '@/components/ui/AmbientBackground';
@@ -6,8 +5,6 @@ import { ArrowIcon, ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Badge';
 import { withNumerals } from '@/components/ui/Numerals';
-import { ServiceIconGlyph } from '@/components/ui/ServiceIcon';
-import { primaryServices } from '@/content/services';
 import { href, routes, type Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 
@@ -36,14 +33,18 @@ export function Hero({
 
   return (
     <section className="relative isolate overflow-hidden">
-      <AmbientBackground patternId="dd-hero" />
+      {/* Les halos seuls : le motif de logos répétés encombrait le titre. */}
+      <AmbientBackground patternId="dd-hero" motif={false} />
+      {/*
+        Aucun filigrane en plus : le grand cercle DD est le seul symbole du
+        hero (un filigrane de coin passait derrière les chiffres).
+      */}
 
       <Container>
         {/*
-          Le titre occupe toute la largeur, au-dessus des deux colonnes : dans
-          la seule colonne texte (≈ 590 px à 1440), chaque phrase passait sur
-          deux lignes. Pleine largeur, chacune tient sur une ligne dès 1280 px,
-          sans toucher à la taille de la police (CONTEXTE §6 bis).
+          Un seul grand titre, sur toute la largeur : la première partie en
+          blanc, la fin en dégradé corail. Deux lignes au plus sur ordinateur ;
+          text-wrap: balance évite un mot seul sur une ligne.
         */}
         <div className="grid items-center gap-y-5 py-10 max-sm:gap-y-4 max-sm:pb-10 max-sm:pt-6 sm:gap-y-6 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-10 lg:gap-y-8 lg:py-20">
           <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-2">
@@ -53,34 +54,26 @@ export function Hero({
             </Eyebrow>
 
             <h1
-              className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
+              className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt [text-wrap:balance] max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
             >
               <NomDeMarque texte={t.titleLine1} />
               <br />
-              <span className="text-coral">{t.titleAccent}</span>
+              <span className="bg-brand bg-clip-text text-transparent">{t.titleAccent}</span>
             </h1>
           </div>
 
           {/* Colonne texte */}
           <div className="flex flex-col items-start gap-5 sm:gap-6">
-            <p
-              className="max-w-xl text-base leading-relaxed text-txt2 sm:text-lg"
-            >
+            {/* Le chapeau : plus grand que le texte courant. */}
+            <p className="max-w-xl text-[17px] leading-relaxed text-txt2 [text-wrap:balance] sm:text-xl sm:leading-relaxed">
               {t.subtitle}
             </p>
 
             {/*
-              UN bouton principal. L'action secondaire permanente est
-              « Demander un devis », dans l'en-tête (barre fixe sur mobile) :
-              le premier écran porte donc une action principale et une
-              secondaire, pas cinq appels à l'action.
+              Deux actions côte à côte : l'action principale, et « Voir nos
+              travaux » en contour, qui descend au rail de l'accueil.
             */}
-            {/*
-              Téléphone : les deux actions côte à côte du premier écran. À
-              partir de 640 px, `sm:contents` efface ce conteneur : la mise
-              en page reste celle d'avant, avec le seul bouton principal.
-            */}
-            <div className="flex w-full flex-col gap-3 sm:contents">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <ButtonLink
                 href={href(locale, routes.contact)}
                 size="lg"
@@ -90,39 +83,17 @@ export function Hero({
                 <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
               </ButtonLink>
               <ButtonLink
-                href={href(locale, routes.services)}
+                href="#nos-travaux"
+                raw
                 variant="secondary"
                 size="lg"
-                className="w-full sm:hidden"
+                className="w-full sm:w-auto"
               >
                 {t.ctaSecondary}
               </ButtonLink>
             </div>
 
-            {/*
-              Les six services, visibles sans défiler. Ce sont des liens de
-              navigation, pas des boutons : chacun mène à son bloc de
-              /services. Un visiteur doit savoir ce qu'on vend avant de
-              toucher à la molette.
-            */}
-            <nav aria-label={dict.nav.services} className="w-full">
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {primaryServices.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={`${href(locale, routes.services)}#${service.slug}`}
-                      className="flex min-h-[48px] items-center gap-2.5 rounded-xl border border-line bg-white/[.03] px-3 py-2 text-[14px] font-semibold leading-tight text-txt transition-colors duration-200 hover:border-coral/45 hover:bg-white/[.06]"
-                    >
-                      <ServiceIconGlyph
-                        name={service.glyph}
-                        className="h-[18px] w-[18px] shrink-0 text-coral2"
-                      />
-                      {service.name[locale]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <p className="text-sm text-txt2/80">{t.note}</p>
 
             {/* Mini-statistiques */}
             {/* Téléphone : les trois chiffres sur une seule rangée. */}

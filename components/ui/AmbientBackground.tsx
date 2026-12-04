@@ -21,10 +21,13 @@ export function AmbientBackground({
   className,
   patternId = 'dd-ambient',
   intensity = 'default',
+  motif = true,
 }: {
   className?: string;
   patternId?: string;
   intensity?: 'default' | 'soft';
+  /** false : les halos seuls, sans le motif DD répété (hero de l'accueil). */
+  motif?: boolean;
 }) {
   const strong = intensity === 'default';
 
@@ -57,12 +60,14 @@ export function AmbientBackground({
           animationDelay: '-7s',
         }}
       />
-      <DDPattern
-        id={patternId}
-        opacity={strong ? 0.07 : 0.05}
-        scale={140}
-        className={strong ? undefined : 'mask-fade'}
-      />
+      {motif ? (
+        <DDPattern
+          id={patternId}
+          opacity={strong ? 0.07 : 0.05}
+          scale={140}
+          className={strong ? undefined : 'mask-fade'}
+        />
+      ) : null}
     </div>
   );
 }

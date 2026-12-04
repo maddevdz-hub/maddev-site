@@ -49,11 +49,12 @@
   "home": {
     "hero": {
       "eyebrow": "Studio web et applications · Algérie",
-      "titleLine1": "De votre idée à votre univers numérique.",
-      "titleAccent": "Nous concevons et développons sites web et applications pour votre activité.",
-      "subtitle": "Du site vitrine à la boutique en ligne et aux outils de travail : on conçoit avec vous d’abord, on construit après votre accord, et tout vous appartient.",
+      "titleLine1": "De votre idée à",
+      "titleAccent": "votre univers numérique.",
+      "subtitle": "Nous concevons et développons sites web et applications pour votre activité : du site vitrine à la boutique en ligne et aux outils de travail.",
+      "note": "Vous le voyez avant qu’on le code, et il vous appartient.",
       "ctaPrimary": "Démarrer un projet",
-      "ctaSecondary": "Voir nos services",
+      "ctaSecondary": "Voir nos travaux",
       "stats": {
         "stack": {
           "value": "Des sites",

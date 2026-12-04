@@ -58,7 +58,7 @@ Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel 
   - À corriger : sélecteur de langue (nom accessible sans « FR » visible) sur les 8 pages arabes à 1440 ; liens de la bande des services sous 44 px sur téléphone (/fr, /ar).
   - À corriger hors périmètre (démos interdites) : axe label-content-name-mismatch sur /demo/boutique (5 pages), /demo/rendezvous, et /fr/services qui les intègre.
   - Détail : libellé français du champ anti-robots dans /ar/contact.
-- [ ] Phase 1 — Hero : un seul grand titre, chapeau, note, « Voir nos travaux », sans motif ni grille des services
+- [x] Phase 1 — Hero : un seul grand titre, chapeau, note, « Voir nos travaux », sans motif ni grille des services
 - [ ] Phase 2 — Design : audit, puis améliorations page par page (390, 768, 1440, AR et FR)
 - [ ] Phase 3 — Corriger les échecs de tests réels de la phase 0
 - [ ] Phase 4 — Vérification (typecheck, lint, build, test:site, verifie:liens, diff messages/content, greps, captures)
