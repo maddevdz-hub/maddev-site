@@ -8,6 +8,7 @@ import { ServicesPreview } from '@/components/home/ServicesPreview';
 import { WorksRail } from '@/components/home/WorksRail';
 import { PhoneFirst } from '@/components/home/PhoneFirst';
 import { MethodeTelephone } from '@/components/home/MethodeTelephone';
+import { ChoregraphieTitres } from '@/components/home/mouvement/ChoregraphieTitres';
 import { AvisGratuit } from '@/components/home/AvisGratuit';
 import { WhyMaddev } from '@/components/home/WhyMaddev';
 import { FaqSection } from '@/components/faq/FaqSection';
@@ -75,7 +76,7 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* `accueil-tel` : numérotation et rythme des sections sous 640 px (globals.css). */}
-      <div className="accueil-tel">
+      <div className="accueil-tel titre-vivant">
       <Hero locale={locale} dict={dict} />
       <QuizEntry locale={locale} dict={dict} />
       <TrustBar dict={dict} locale={locale} />
@@ -93,7 +94,9 @@ export default async function HomePage({
         primary={{ label: t.primary, href: href(locale, routes.contact) }}
         secondary={{ label: t.secondary, href: href(locale, routes.process) }}
         patternId="dd-home-cta"
+        cadre
       />
+      <ChoregraphieTitres racine=".accueil-tel" />
       </div>
     </>
   );
