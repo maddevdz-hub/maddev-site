@@ -444,7 +444,8 @@
 
 /* 1. Hero : chorégraphie d'arrivée, moins d'une seconde.
    Le titre est peint dès le premier rendu : aucune opacité nulle, il part
-   déjà visible, 0,35 em plus bas, et monte ligne par ligne. */
+   déjà visible, 0,35 em plus bas, et monte d'un seul bloc (un bloc unique
+   garde le titre comme élément LCP). */
 @keyframes hero-monte {
   from {
     transform: translateY(0.35em);
@@ -475,12 +476,8 @@
 .hero-etiquette {
   animation: hero-apparait 500ms var(--courbe) both;
 }
-.hero-ligne {
-  display: block;
-  animation: hero-monte 600ms var(--courbe) both;
-}
-.hero-ligne:nth-child(2) {
-  animation-delay: 80ms;
+.hero-titre {
+  animation: hero-monte 600ms var(--courbe) 60ms both;
 }
 /* Le dégradé du titre, avec un reflet qui le balaie une fois. */
 .hero-degrade {
@@ -492,16 +489,19 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: hero-monte 600ms var(--courbe) 80ms both, hero-balayage 650ms var(--courbe-douce) 280ms both;
+  animation: hero-balayage 650ms var(--courbe-douce) 280ms both;
 }
 [dir='rtl'] .hero-degrade {
   background-position: 130% 0, 0 0;
-  animation: hero-monte 600ms var(--courbe) 80ms both, hero-balayage-rtl 650ms var(--courbe-douce) 280ms both;
+  animation: hero-balayage-rtl 650ms var(--courbe-douce) 280ms both;
 }
 .hero-suite {
   animation: hero-apparait 600ms var(--courbe) both;
 }
+/* Le chapeau est l'élément LCP sur téléphone (le titre est en deux blocs) :
+   comme le titre, il part déjà visible et ne fait que monter. */
 .hero-suite-1 {
+  animation-name: hero-monte;
   animation-delay: 160ms;
 }
 .hero-suite-2 {
@@ -678,7 +678,7 @@
 /* Mouvement réduit : tout est immobile, et tout le contenu est visible. */
 @media (prefers-reduced-motion: reduce) {
   .hero-etiquette,
-  .hero-ligne,
+  .hero-titre,
   .hero-degrade,
   .hero-suite,
   .anneau-lent,

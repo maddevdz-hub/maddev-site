@@ -56,17 +56,18 @@ export function Hero({
             </Eyebrow>
 
             <h1
-              className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt [text-wrap:balance] max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
+              className="hero-titre text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt [text-wrap:balance] max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
             >
               {/*
-                Chaque partie monte à son tour, en partant déjà visible (aucune
-                opacité nulle : le titre est peint au premier rendu, le LCP ne
-                l'attend pas). Le reflet balaie le dégradé une fois.
+                Le titre monte d'un seul mouvement, en partant déjà visible
+                (aucune opacité nulle). Il reste UN seul bloc de texte : en
+                deux blocs, chaque ligne devenait un candidat LCP séparé, le
+                chapeau devenait le plus grand et le LCP attendait sa police
+                (mesuré : 1,1 s → 3,8 s). Le reflet balaie le dégradé une fois.
               */}
-              <span className="hero-ligne">
-                <NomDeMarque texte={t.titleLine1} />
-              </span>
-              <span className="hero-ligne hero-degrade">{t.titleAccent}</span>
+              <NomDeMarque texte={t.titleLine1} />
+              <br />
+              <span className="hero-degrade">{t.titleAccent}</span>
             </h1>
           </div>
 
