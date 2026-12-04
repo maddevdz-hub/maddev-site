@@ -66,7 +66,7 @@ export function RealisationSection({
 
             <ButtonLink href={project.demoUrl ?? '#'} size="lg" external>
               {realisationUi.visit[locale]}
-              <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+              <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </ButtonLink>
 
             {/* Téléphone : ce qui a été livré et les captures, dans les détails. */}

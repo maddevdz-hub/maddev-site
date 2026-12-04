@@ -252,7 +252,7 @@ export function ResultCard({
       <motion.div variants={item} className="flex flex-col gap-3 sm:flex-row">
         <ButtonLink href={contactHref} size="lg" className="w-full sm:w-auto">
           {t.ctaPrimary}
-          <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+          <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
         </ButtonLink>
 
         <ButtonLink

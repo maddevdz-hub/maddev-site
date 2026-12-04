@@ -33,7 +33,7 @@ export function QuizEntry({
             {dict.quiz.heroCtaText}
           </span>
         </span>
-        <ArrowIcon className="h-4 w-4 shrink-0 text-coral2 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+        <ArrowIcon className="h-4 w-4 shrink-0 text-coral2 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
       </Link>
     </Container>
   );

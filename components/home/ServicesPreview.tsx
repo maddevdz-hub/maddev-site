@@ -101,7 +101,7 @@ export function ServicesPreview({
             size="lg"
           >
             {t.cta}
-            <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+            <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </ButtonLink>
         </Reveal>
       </div>

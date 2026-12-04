@@ -245,7 +245,7 @@ export function ShowcaseBlock({
                   className="w-full sm:w-auto"
                 >
                   {showcaseUi.seeDemo[locale]}
-                  <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                  <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                 </ButtonLink>
               ) : null}
 
@@ -289,7 +289,7 @@ export function ShowcaseBlock({
             <p className="max-w-xl text-[14px] leading-relaxed text-txt2">{item.exemple.mention[locale]}</p>
             <ButtonLink href={item.exemple.href} external variant="secondary" size="lg">
               {item.exemple.cta[locale]}
-              <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+              <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </ButtonLink>
           </div>
         ) : null}
