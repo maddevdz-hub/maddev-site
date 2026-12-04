@@ -5,6 +5,8 @@ import { ArrowIcon, ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Badge';
 import { withNumerals } from '@/components/ui/Numerals';
+import { Compteur } from '@/components/home/mouvement/Compteur';
+import { EmblemeVivant } from '@/components/home/mouvement/EmblemeVivant';
 import { href, routes, type Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 
@@ -49,23 +51,29 @@ export function Hero({
         <div className="grid items-center gap-y-5 py-10 max-sm:gap-y-4 max-sm:pb-10 max-sm:pt-6 sm:gap-y-6 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-10 lg:gap-y-8 lg:py-20">
           <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-2">
             {/* Téléphone : le sur-titre devient une étiquette. */}
-            <Eyebrow className="max-sm:rounded-full max-sm:border max-sm:border-line max-sm:bg-white/[.03] max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.1em]">
+            <Eyebrow className="hero-etiquette max-sm:rounded-full max-sm:border max-sm:border-line max-sm:bg-white/[.03] max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.1em]">
               {t.eyebrow}
             </Eyebrow>
 
             <h1
               className="text-[clamp(1.95rem,6.4vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-txt [text-wrap:balance] max-sm:text-[clamp(2.5rem,11vw,2.875rem)] max-sm:leading-[1.04] sm:text-[clamp(2.3rem,7.5vw,4.2rem)] sm:leading-[1.08]"
             >
-              <NomDeMarque texte={t.titleLine1} />
-              <br />
-              <span className="bg-brand bg-clip-text text-transparent">{t.titleAccent}</span>
+              {/*
+                Chaque partie monte à son tour, en partant déjà visible (aucune
+                opacité nulle : le titre est peint au premier rendu, le LCP ne
+                l'attend pas). Le reflet balaie le dégradé une fois.
+              */}
+              <span className="hero-ligne">
+                <NomDeMarque texte={t.titleLine1} />
+              </span>
+              <span className="hero-ligne hero-degrade">{t.titleAccent}</span>
             </h1>
           </div>
 
           {/* Colonne texte */}
           <div className="flex flex-col items-start gap-5 sm:gap-6">
             {/* Le chapeau : plus grand que le texte courant. */}
-            <p className="max-w-xl text-[17px] leading-relaxed text-txt2 [text-wrap:balance] sm:text-xl sm:leading-relaxed">
+            <p className="hero-suite hero-suite-1 max-w-xl text-[17px] leading-relaxed text-txt2 [text-wrap:balance] sm:text-xl sm:leading-relaxed">
               {t.subtitle}
             </p>
 
@@ -73,14 +81,14 @@ export function Hero({
               Deux actions côte à côte : l'action principale, et « Voir nos
               travaux » en contour, qui descend au rail de l'accueil.
             */}
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="hero-suite hero-suite-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <ButtonLink
                 href={href(locale, routes.contact)}
                 size="lg"
                 className="w-full sm:w-auto"
               >
                 {t.ctaPrimary}
-                <ArrowIcon className="group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                <ArrowIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </ButtonLink>
               <ButtonLink
                 href="#nos-travaux"
@@ -93,12 +101,12 @@ export function Hero({
               </ButtonLink>
             </div>
 
-            <p className="text-sm text-txt2/80">{t.note}</p>
+            <p className="hero-suite hero-suite-3 text-sm text-txt2/80">{t.note}</p>
 
             {/* Mini-statistiques */}
             {/* Téléphone : les trois chiffres sur une seule rangée. */}
             <dl
-              className="flex w-full flex-wrap items-stretch gap-x-8 gap-y-4 border-t border-line pt-6 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-3 max-sm:pt-5"
+              className="hero-suite hero-suite-3 flex w-full flex-wrap items-stretch gap-x-8 gap-y-4 border-t border-line pt-6 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-3 max-sm:pt-5"
             >
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-0.5">
@@ -109,7 +117,7 @@ export function Hero({
                     l'unité avant le nombre à la lecture.
                   */}
                   <dd className="font-display text-xl font-bold text-txt max-sm:text-lg">
-                    {withNumerals(stat.value)}
+                    <ValeurChiffre valeur={stat.value} />
                   </dd>
                   <dd className="text-xs text-txt2 [text-wrap:balance] max-sm:leading-snug">{stat.label}</dd>
                 </div>
@@ -118,14 +126,31 @@ export function Hero({
           </div>
 
           {/* Colonne visuelle : symbole DD, anneaux rotatifs, halo pulsant */}
-          <div
-            className="relative mx-auto mt-2 flex aspect-square w-full max-w-[200px] items-center sm:mt-7 sm:max-w-[380px] justify-center lg:mt-0 lg:max-w-[460px]"
-          >
+          <EmblemeVivant className="relative mx-auto mt-2 flex aspect-square w-full max-w-[200px] items-center sm:mt-7 sm:max-w-[380px] justify-center lg:mt-0 lg:max-w-[460px]">
             <HeroEmblem alt={t.logoAlt} />
-          </div>
+          </EmblemeVivant>
         </div>
       </Container>
     </section>
+  );
+}
+
+/**
+ * Valeur d'un chiffre du hero. Un nombre entier seul (« 24 h », « 24 ساعة »)
+ * compte de 0 à sa valeur à l'entrée à l'écran ; « 1:1 » et les mots restent
+ * tels quels. Le nombre garde son isolation de gauche à droite en arabe.
+ */
+function ValeurChiffre({ valeur }: { valeur: string }) {
+  const m = valeur.match(/^(\D*)(\d+)(\D*)$/);
+  if (!m || valeur.includes(':')) return <>{withNumerals(valeur)}</>;
+  return (
+    <>
+      {m[1]}
+      <span dir="ltr" className="numerals">
+        <Compteur cible={Number(m[2])} />
+      </span>
+      {m[3]}
+    </>
   );
 }
 
@@ -195,7 +220,7 @@ function OuterRing() {
       aria-hidden="true"
       viewBox="0 0 200 200"
       // overflow visible : le point orbital déborde du trait, comme avant.
-      className="absolute inset-[4%] animate-spin-slow overflow-visible"
+      className="anneau-lent absolute inset-[4%] overflow-visible"
     >
       {/* Le trait de l'anneau : 1 px à l'écran, comme la bordure qu'il remplace. */}
       <circle

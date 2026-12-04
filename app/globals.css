@@ -429,3 +429,283 @@
     font-size: 1rem;
   }
 }
+
+/* ==================================================================
+   Mouvement de l'accueil (finition design, phase 2-bis)
+   Une seule famille de courbes : --courbe en entrée, --courbe-douce pour
+   les boucles. On n'anime que transform et opacity (aucun décalage de mise
+   en page), sauf le balayage unique du dégradé du titre (background-
+   position, repeint sans reflow). Tout s'arrête en mouvement réduit.
+================================================================== */
+:root {
+  --courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --courbe-douce: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* 1. Hero : chorégraphie d'arrivée, moins d'une seconde.
+   Le titre est peint dès le premier rendu : aucune opacité nulle, il part
+   déjà visible, 0,35 em plus bas, et monte ligne par ligne. */
+@keyframes hero-monte {
+  from {
+    transform: translateY(0.35em);
+  }
+}
+@keyframes hero-apparait {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes hero-balayage {
+  from {
+    background-position: 130% 0, 0 0;
+  }
+  to {
+    background-position: -130% 0, 0 0;
+  }
+}
+@keyframes hero-balayage-rtl {
+  from {
+    background-position: -130% 0, 0 0;
+  }
+  to {
+    background-position: 130% 0, 0 0;
+  }
+}
+.hero-etiquette {
+  animation: hero-apparait 500ms var(--courbe) both;
+}
+.hero-ligne {
+  display: block;
+  animation: hero-monte 600ms var(--courbe) both;
+}
+.hero-ligne:nth-child(2) {
+  animation-delay: 80ms;
+}
+/* Le dégradé du titre, avec un reflet qui le balaie une fois. */
+.hero-degrade {
+  background-image: linear-gradient(100deg, transparent 35%, rgba(255, 236, 225, 0.85) 50%, transparent 65%),
+    linear-gradient(120deg, #ff5a5f, #ff8a5f);
+  background-size: 250% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: -130% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-monte 600ms var(--courbe) 80ms both, hero-balayage 650ms var(--courbe-douce) 280ms both;
+}
+[dir='rtl'] .hero-degrade {
+  background-position: 130% 0, 0 0;
+  animation: hero-monte 600ms var(--courbe) 80ms both, hero-balayage-rtl 650ms var(--courbe-douce) 280ms both;
+}
+.hero-suite {
+  animation: hero-apparait 600ms var(--courbe) both;
+}
+.hero-suite-1 {
+  animation-delay: 160ms;
+}
+.hero-suite-2 {
+  animation-delay: 230ms;
+}
+.hero-suite-3 {
+  animation-delay: 300ms;
+}
+
+/* 2. Cercle DD : l'anneau de texte fait un tour en 60 s. */
+@keyframes tour-lent {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.anneau-lent {
+  animation: tour-lent 60s linear infinite;
+}
+.embleme-vivant {
+  transition: transform 700ms var(--courbe);
+  will-change: transform;
+}
+[data-pause] .anneau-lent,
+[data-pause] .animate-halo,
+[data-pause] .animate-spin-reverse {
+  animation-play-state: paused;
+}
+
+/* 3. Boutons : état appuyé net, reflet unique au survol du bouton principal. */
+.bouton-reflet {
+  overflow: hidden;
+}
+.bouton-reflet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bouton-reflet:hover::after {
+    transform: translateX(120%);
+    transition: transform 700ms var(--courbe);
+  }
+}
+
+/* 4. Titres de section : le repère apparaît, le trait se dessine, le titre monte. */
+.titre-vivant > section:not(:first-of-type) .eyebrow-label:has(> span[aria-hidden])::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-inline-start: 2px;
+  background: theme('colors.coral');
+  opacity: 0.7;
+  transform-origin: left center;
+}
+[dir='rtl'] .titre-vivant > section:not(:first-of-type) .eyebrow-label:has(> span[aria-hidden])::after {
+  transform-origin: right center;
+}
+[data-titre='arme'] .eyebrow-label {
+  opacity: 0;
+}
+[data-titre='arme'] .eyebrow-label::after {
+  transform: scaleX(0);
+}
+[data-titre='arme'] h2 {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-titre='entre'] .eyebrow-label {
+  animation: hero-apparait 400ms var(--courbe) both;
+}
+[data-titre='entre'] .eyebrow-label::after {
+  animation: trait-dessine 500ms var(--courbe) 120ms both;
+}
+[data-titre='entre'] h2 {
+  animation: hero-apparait 600ms var(--courbe) 220ms both;
+}
+@keyframes trait-dessine {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* 5. Rail « Nos travaux » : entrée en cascade, carte vivante au survol. */
+[data-cascade='arme'] [data-carte] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-cascade='entre'] [data-carte] {
+  animation: hero-apparait 600ms var(--courbe) both;
+  animation-delay: calc(var(--rang, 0) * 80ms);
+}
+.carte-vivante {
+  position: relative;
+  transition: transform 400ms var(--courbe), border-color 300ms var(--courbe), box-shadow 400ms var(--courbe);
+}
+.carte-vivante::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 90, 95, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 300ms var(--courbe);
+  pointer-events: none;
+}
+.carte-visuel-cadre {
+  transition: transform 700ms var(--courbe);
+}
+.carte-ecran {
+  transition: transform 900ms var(--courbe);
+}
+@media (hover: hover) and (pointer: fine) {
+  .carte-vivante:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 90, 95, 0.3);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  }
+  .carte-vivante:hover::before {
+    opacity: 1;
+  }
+  .carte-vivante:hover .carte-visuel-cadre {
+    transform: scale(1.03);
+  }
+  /* Une capture plus haute que sa fenêtre défile doucement, comme un site qu'on parcourt. */
+  .carte-vivante:hover .carte-ecran {
+    transform: translateY(calc(-1 * var(--defile, 0px)));
+    transition: transform 3.6s var(--courbe-douce) 200ms;
+  }
+}
+
+/* 6. « Notre méthode » : le fil se dessine au défilement, chaque étape s'allume. */
+.fil-methode-trace {
+  transform-origin: top center;
+  transform: scaleY(var(--fil, 1));
+}
+[data-fil] .etape-pastille {
+  transition: background-color 400ms var(--courbe), color 400ms var(--courbe), box-shadow 400ms var(--courbe), transform 400ms var(--courbe);
+}
+[data-fil] [data-allumee] .etape-pastille {
+  background-color: theme('colors.coral');
+  color: #1a0c0c;
+  box-shadow: 0 0 0 6px rgba(255, 90, 95, 0.14);
+  transform: scale(1.06);
+}
+
+/* 8. CTA final : bordure dégradée qui tourne lentement autour du bloc. */
+@property --angle-cadre {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes cadre-tourne {
+  to {
+    --angle-cadre: 360deg;
+  }
+}
+.cadre-tournant {
+  position: relative;
+  border-radius: 28px;
+  padding: 1px;
+  background: conic-gradient(from var(--angle-cadre), rgba(255, 90, 95, 0.05), #ff5a5f, rgba(255, 138, 95, 0.05) 40%, rgba(255, 255, 255, 0.04) 60%, #ff8a5f, rgba(255, 90, 95, 0.05));
+  animation: cadre-tourne 14s linear infinite;
+}
+[data-pause] .cadre-tournant {
+  animation-play-state: paused;
+}
+
+/* Mouvement réduit : tout est immobile, et tout le contenu est visible. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-etiquette,
+  .hero-ligne,
+  .hero-degrade,
+  .hero-suite,
+  .anneau-lent,
+  .cadre-tournant,
+  [data-titre] .eyebrow-label,
+  [data-titre] .eyebrow-label::after,
+  [data-titre] h2,
+  [data-cascade] [data-carte] {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  [data-titre] h2,
+  [data-cascade] [data-carte],
+  .embleme-vivant,
+  .carte-vivante,
+  .carte-visuel-cadre,
+  .carte-ecran {
+    transform: none !important;
+    transition: none !important;
+  }
+  [data-titre] .eyebrow-label::after {
+    transform: none !important;
+  }
+  .hero-degrade {
+    background-position: -130% 0, 0 0 !important;
+  }
+  .fil-methode-trace {
+    transform: none !important;
+  }
+}
