@@ -33,3 +33,9 @@ SOURCE.txt
 photos-sources/boutique/candidats/
 photos-sources/boutique/refusees/
 photos-sources/boutique/PLANCHE.jpg
+
+# Suite de tests : sorties de chaque passage (tests/LISEZMOI.md)
+/tests/resultats/
+/tests/rapport-html/
+/tests/rapport/
+/tests/RAPPORT.md

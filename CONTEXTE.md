@@ -656,6 +656,13 @@ apple-touch étaient recadrées sur un fragment, régénérées depuis la 512).
 
 ## 8. Vérifications en place
 
+**Règle : `npm run test:site` avant chaque push.** La suite Playwright
+(`tests/`, mode d'emploi dans `tests/LISEZMOI.md`) teste le site entier en
+arabe et en français, sur téléphone, tablette et ordinateur, contre le
+serveur local (`npm run start` ou `npm run dev`). `npm run test:prod` teste
+la production ; `npm run test:apercu -- <url>` un aperçu de branche. Le
+résumé en français s'écrit dans `tests/RAPPORT.md`.
+
 Ce qui a été mesuré et doit le rester :
 
 - **Build** : 0 erreur, 0 warning.
