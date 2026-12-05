@@ -60,10 +60,14 @@ Sous 640 px seulement ; à partir de 640 px, rendu identique (comparaison pixel 
   - Détail : libellé français du champ anti-robots dans /ar/contact.
 - [x] Phase 1 — Hero : un seul grand titre, chapeau, note, « Voir nos travaux », sans motif ni grille des services
 - [x] Phase 2 — Design : audit, puis améliorations page par page (390, 768, 1440, AR et FR)
+- [x] Phase 2-bis — Mouvement de l'accueil (hero, cercle DD, boutons, titres, rail, méthode, compteur, CTA)
+  - Lighthouse mobile, médianes de 6 passages alternés avant/après : /ar 85 → 85 (LCP 4,30 → 4,31 s), /fr 90 → 89 (LCP 3,63 → 3,78 s), CLS 0 → 0.
+  - Écart assumé : le titre monte d'un seul bloc (en deux blocs, il cessait d'être l'élément LCP).
 - [x] Phase 3 — Corriger les échecs de tests réels de la phase 0
   - Corrigés : sélecteur de langue (nom accessible = texte visible + action), liens de la bande des services à 44 px.
   - Non corrigés, listés : démos (périmètre interdit) et /services qui les intègre ; détail : libellé français du champ anti-robots dans /ar/contact.
-- [ ] Phase 4 — Vérification (typecheck, lint, build, test:site, verifie:liens, diff messages/content, greps, captures)
+- [x] Phase 4 — Vérification (typecheck, lint, build, test:site, verifie:liens, diff messages/content, greps, captures)
+  - test:site : 287 passés, 15 échoués (tous hors périmètre : démos, /services qui les intègre ; détail du champ anti-robots). verifie:liens : 1 088 liens, aucun cassé.
 - [ ] Phase 5 — Aperçu : push de mobile-pro, URL, test:apercu, rapport ; STOP avant fusion
 
 ## 1. Fin de la phase 2
