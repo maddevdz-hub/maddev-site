@@ -5,7 +5,8 @@
  * démonstration sur chaque démo.
  *
  * Exception unique (CONTEXTE.md, 2 décembre 2026) : « عالمك الرقمي / univers
- * numérique » est permis dans home.hero.titleLine1, et nulle part ailleurs.
+ * numérique » est permis dans home.hero.titleAccent (la ligne en couleur du
+ * titre du hero), et nulle part ailleurs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +17,7 @@ import { DEMOS, LANGUES, nomPage, ouvrir, pagesSite, seulementProjet, texteAffic
 test.beforeEach(({}, testInfo) => seulementProjet(testInfo, 'mobile'));
 
 const messages = (loc: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'messages', `${loc}.json`), 'utf8'));
-const EXCEPTION: Record<string, string> = { ar: messages('ar').home.hero.titleLine1, fr: messages('fr').home.hero.titleLine1 };
+const EXCEPTION: Record<string, string> = { ar: messages('ar').home.hero.titleAccent, fr: messages('fr').home.hero.titleAccent };
 
 const INTERDITS_FR: RegExp[] = [
   /\blorem\b/i, /\bTODO\b/, /24 500/, /Super Meuble/i, /Rusicade/i, /Next\.js/i,
