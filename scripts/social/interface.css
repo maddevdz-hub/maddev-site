@@ -1,0 +1,123 @@
+/* Téléphone, carte flottante et interfaces — partagés par gabarit.html
+   et reel.html. Ne contient aucune mise en page propre à un format. */
+
+/* ── L'appareil ────────────────────────────────────────────────────────── */
+.scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;
+  justify-content:center;perspective:1800px;}
+.tel{
+  position:relative;border-radius:58px;padding:13px;
+  background:linear-gradient(150deg,rgba(247,246,244,.22),#2a2e39 34%,#2a2e39 70%,rgba(247,246,244,.14));
+  box-shadow:0 70px 120px -30px rgba(20,22,28,.95), 0 0 0 1px rgba(247,246,244,.06);
+  transform-style:preserve-3d;
+}
+/* L'écran : chaque interface est dessinée une seule fois à la taille
+   canonique 364 × 620, puis mise à l'échelle. Une diapositive qui montre un
+   téléphone plus petit n'a donc jamais de contenu rogné. */
+.tel .ecran{border-radius:46px;background:var(--fond);overflow:hidden;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(247,246,244,.07);}
+.zoom{position:absolute;top:0;left:0;width:364px;height:620px;transform-origin:top left;}
+.encoche{position:absolute;top:25px;left:50%;transform:translateX(-50%);
+  width:112px;height:27px;border-radius:999px;background:var(--fond);z-index:3;}
+
+.flottant{
+  position:absolute;z-index:6;width:344px;border-radius:26px;padding:21px 24px;
+  background:rgba(42,46,57,.93);border:1px solid rgba(247,246,244,.12);
+  box-shadow:0 44px 80px -24px rgba(20,22,28,.95);transform:rotate(-3deg);
+}
+.flottant .ent{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.flottant .ent i{width:12px;height:12px;border-radius:50%;background:var(--degrade);display:block;}
+.flottant .ent b{font-family:var(--corps);font-weight:700;font-size:26px;color:var(--texte);}
+.flottant .l{display:flex;justify-content:space-between;gap:16px;padding:9px 0;
+  font-family:var(--corps);font-weight:500;font-size:22px;color:var(--texte-2);}
+.flottant .l span{color:var(--texte);font-weight:700;}
+.flottant .l + .l{border-top:1px solid rgba(247,246,244,.08);}
+
+.badge-ex{
+  position:absolute;z-index:7;padding:11px 22px;border-radius:999px;background:var(--degrade);
+  font-family:var(--corps);font-weight:700;font-size:28px;color:var(--fond);
+  transform:rotate(2deg);box-shadow:0 18px 40px -12px rgba(20,22,28,.9);
+}
+
+/* ── Interface des écrans ──────────────────────────────────────────────── */
+.ui{display:flex;flex-direction:column;height:100%;font-family:var(--corps);}
+.ui-tete{display:flex;align-items:center;justify-content:space-between;padding:36px 24px 12px;flex:0 0 auto;}
+.ui-tete .m{display:flex;align-items:center;gap:10px;}
+.ui-tete .m i{width:26px;height:26px;border-radius:9px;background:var(--degrade);display:block;}
+.ui-tete .m b{font-family:var(--corps);font-weight:700;font-size:21px;color:var(--texte);}
+.ui-tete .pts{display:flex;gap:5px;}
+.ui-tete .pts i{width:5px;height:5px;border-radius:50%;background:var(--texte-2);display:block;}
+.ui-corps{padding:12px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;}
+.ui-photo{border-radius:20px;position:relative;overflow:hidden;flex:0 0 auto;
+  background:
+    radial-gradient(60% 60% at 68% 32%,rgba(255,138,95,.46),transparent 72%),
+    radial-gradient(64% 64% at 26% 78%,rgba(255,90,95,.34),transparent 74%),
+    linear-gradient(160deg,#2a2e39,#14161c);
+  box-shadow:inset 0 0 0 1px rgba(247,246,244,.08);}
+.ui-photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(200deg,rgba(247,246,244,.1),transparent 46%);}
+.ui-titre{font-weight:700;font-size:26px;color:var(--texte);}
+.ui-note{font-weight:500;font-size:19px;color:var(--texte-2);}
+.ui-champ{border:1px solid var(--trait);border-radius:15px;padding:12px 15px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-weight:600;font-size:20px;color:var(--texte);}
+.ui-champ u{text-decoration:none;font-weight:500;font-size:18px;color:rgba(201,202,209,.55);}
+/* Heures et numéros : chiffres latins, sens LTR — ce que lit un Algérien. */
+.ltr-num{font-family:var(--latin);font-weight:600;letter-spacing:.03em;}
+.ui-champ.actif{border-color:rgba(255,138,95,.65);background:rgba(255,90,95,.1);}
+.ui-cod{display:flex;align-items:center;gap:11px;font-weight:600;font-size:20px;color:var(--texte);}
+.ui-cod i{width:24px;height:24px;border-radius:8px;background:var(--degrade);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;}
+.ui-cod i svg{width:14px;height:14px;}
+.ui-bouton{margin-top:auto;height:60px;border-radius:18px;background:var(--degrade);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:24px;color:var(--fond);
+  box-shadow:0 18px 34px -14px rgba(255,90,95,.75);flex:0 0 auto;}
+.ui-puces{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto;}
+.ui-puce{padding:9px 16px;border-radius:999px;border:1px solid var(--trait);
+  font-weight:600;font-size:18px;color:var(--texte-2);white-space:nowrap;}
+.ui-puce.on{background:var(--degrade);border-color:transparent;color:var(--fond);}
+.ui-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ui-carte{border:1px solid var(--trait);border-radius:16px;padding:9px;
+  display:flex;flex-direction:column;gap:8px;}
+.ui-carte .ui-photo{height:82px;}
+.ui-carte b{font-weight:700;font-size:17px;color:var(--texte);}
+.ui-carte span{font-weight:500;font-size:15px;color:var(--texte-2);}
+.ui-rangee{display:flex;align-items:center;gap:12px;border:1px solid var(--trait);
+  border-radius:16px;padding:10px;}
+.ui-rangee .ui-photo{width:86px;height:64px;flex:0 0 auto;}
+.ui-rangee .t{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;}
+.ui-rangee .t b{font-weight:700;font-size:19px;color:var(--texte);}
+.ui-rangee .t span{font-weight:500;font-size:16px;color:var(--texte-2);}
+.ui-rangee .fin{font-weight:700;font-size:16px;color:var(--texte-2);white-space:nowrap;}
+.ui-qr{width:152px;height:152px;margin:2px auto;background:var(--texte);border-radius:16px;padding:10px;flex:0 0 auto;}
+.ui-qr svg{width:100%;height:100%;display:block;}
+.ui-compte{display:flex;gap:8px;flex:0 0 auto;}
+.ui-compte div{flex:1;border:1px solid var(--trait);border-radius:14px;padding:9px 0;text-align:center;
+  font-weight:700;font-size:22px;color:var(--texte);}
+.ui-compte div small{display:block;font-weight:500;font-size:14px;color:var(--texte-2);}
+.ui-plan{border-radius:18px;position:relative;overflow:hidden;flex:0 0 auto;
+  background:linear-gradient(150deg,#2a2e39,#14161c);box-shadow:inset 0 0 0 1px rgba(247,246,244,.08);}
+.ui-plan i{position:absolute;background:rgba(247,246,244,.1);display:block;}
+.ui-plan .r1{left:-10%;right:-10%;top:44%;height:9px;transform:rotate(-8deg);}
+.ui-plan .r2{top:-10%;bottom:-10%;right:36%;width:9px;transform:rotate(6deg);}
+.ui-plan .r3{left:-10%;right:-10%;top:76%;height:5px;transform:rotate(4deg);}
+.ui-epingle{position:absolute;top:46%;left:50%;width:30px;height:30px;
+  border-radius:50% 50% 50% 0;background:var(--degrade);transform:translate(-50%,-70%) rotate(-45deg);
+  box-shadow:0 10px 20px -6px rgba(20,22,28,.9);}
+/* Écran d'accueil : la première rangée d'icônes commence sous l'arrondi de
+   l'écran, sinon les coins la rognent. */
+.ui-accueil{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;padding:46px 22px 6px;flex:0 0 auto;}
+.ui-appli{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.ui-appli i{width:54px;height:54px;border-radius:16px;background:rgba(42,46,57,.85);display:block;}
+.ui-appli.on i{background:var(--degrade);display:flex;align-items:center;justify-content:center;}
+.ui-appli.on i img{width:32px;}
+.ui-appli span{font-weight:500;font-size:14px;color:var(--texte-2);}
+.ui-sceau{width:88px;height:88px;border-radius:27px;background:var(--degrade);margin:0 auto;
+  box-shadow:0 20px 40px -14px rgba(255,90,95,.7);}
+.ui-nuances{display:flex;gap:9px;justify-content:center;}
+.ui-nuances i{width:36px;height:36px;border-radius:12px;display:block;
+  box-shadow:inset 0 0 0 1px rgba(247,246,244,.12);}
+.ui-pied{display:flex;align-items:center;justify-content:space-between;
+  padding:12px 22px;border-top:1px solid var(--trait);flex:0 0 auto;}
+.ui-panier{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;color:var(--texte);}
+.ui-panier i{width:28px;height:28px;border-radius:9px;background:var(--degrade);display:block;}

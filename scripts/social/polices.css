@@ -1,0 +1,57 @@
+/* Les trois familles de la charte, servies depuis @fontsource (npm).
+   Les faces arabes portent un unicode-range ; les faces latines couvrent le
+   reste : chiffres, @, URL, « MADDEV ». Partagé par tous les gabarits. */
+
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-arabic-400-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:500;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-arabic-500-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:600;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-arabic-600-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-arabic-700-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:800;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-arabic-800-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:600;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:800;font-display:block;
+  src:url('../../node_modules/@fontsource/alexandria/files/alexandria-latin-800-normal.woff2') format('woff2');}
+
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:block;
+  src:url('../../node_modules/@fontsource/tajawal/files/tajawal-arabic-400-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:block;
+  src:url('../../node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:block;
+  src:url('../../node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2066-2069,U+FDFD;}
+
+@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:block;
+  src:url('../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:block;
+  src:url('../../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:block;
+  src:url('../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:block;
+  src:url('../../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2') format('woff2');}
+
+:root{
+  --fond:#14161c;
+  --corail-a:#ff5a5f;
+  --corail-b:#ff8a5f;
+  --texte:#f7f6f4;
+  --texte-2:#c9cad1;
+  --trait:#2a2e39;
+  --degrade:linear-gradient(135deg,#ff5a5f 0%,#ff8a5f 100%);
+  --titre:'Alexandria','Outfit',sans-serif;
+  --corps:'Tajawal','Outfit',sans-serif;
+  --latin:'Outfit',sans-serif;
+}

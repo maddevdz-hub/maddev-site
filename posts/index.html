@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>MADDEV — منشورات الإطلاق</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#14161c;color:#f7f6f4;font-family:'Segoe UI',system-ui,sans-serif;padding:48px 36px 80px}
+h1{font-size:34px;margin-bottom:6px}
+.chapeau{color:#c9cad1;font-size:17px;line-height:1.7;max-width:900px;margin-bottom:14px}
+.sommaire{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 40px}
+.sommaire a{padding:8px 16px;border:1px solid #2a2e39;border-radius:999px;color:#c9cad1;
+  text-decoration:none;font-size:15px}
+.sommaire a:hover{border-color:#ff8a5f;color:#f7f6f4}
+.cible{border-top:1px solid #2a2e39;padding:34px 0}
+.cible header{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.num{font-size:15px;font-weight:700;color:#14161c;background:linear-gradient(135deg,#ff5a5f,#ff8a5f);
+  padding:5px 12px;border-radius:999px}
+.cible h2{font-size:25px}
+.service{color:#c9cad1;font-size:16px}
+.lot{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.vignettes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure img{width:100%;display:block;border-radius:14px;border:1px solid #2a2e39}
+figcaption{color:#c9cad1;font-size:13px;margin-top:7px;text-align:center}
+.texte{border:1px solid #2a2e39;border-radius:16px;overflow:hidden}
+.barre{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+  background:rgba(42,46,57,.5);border-bottom:1px solid #2a2e39;font-size:14px}
+.barre button{background:linear-gradient(135deg,#ff5a5f,#ff8a5f);color:#14161c;border:0;
+  padding:7px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:16px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.75;color:#f7f6f4}
+@media (max-width:1100px){.lot{grid-template-columns:1fr}}
+</style></head><body>
+<h1>منشورات الإطلاق — MADDEV</h1>
+<p class="chapeau">أربع عشرة فئة، لكل واحدة كاروسيل من ثلاث شرائح (1080 × 1350) ونصّ المنشور.
+كل واجهة في الصور مكتوب عليها «مثال توضيحي». لا أسعار ولا أرقام ولا أسماء زبائن.
+ترتيب النشر المقترح في <b>calendar.md</b>.</p>
+<nav class="sommaire">
+  <a href="#01-meubles">01 · معارض الأثاث والديكور</a><a href="#02-vente-en-ligne">02 · البائعون على انستغرام وتيك توك</a><a href="#03-mode-beaute">03 · محلات الملابس ومستحضرات التجميل</a><a href="#04-restaurants">04 · المطاعم والمقاهي والوجبات السريعة</a><a href="#05-cliniques">05 · العيادات وأطباء الأسنان</a><a href="#06-salons">06 · صالونات الحلاقة والتجميل</a><a href="#07-ecoles">07 · المدارس الخاصة ومراكز التكوين واللغات</a><a href="#08-salles-sport">08 · القاعات الرياضية والنوادي</a><a href="#09-immobilier">09 · الوكالات العقارية</a><a href="#10-automobile">10 · وكالات وبيع السيارات</a><a href="#11-artisans">11 · الحرفيون وأصحاب الخدمات</a><a href="#12-nouveaux-projets">12 · المشاريع الجديدة</a><a href="#13-startups">13 · أصحاب الأفكار والشركات الناشئة</a><a href="#14-salles-fetes">14 · قاعات الأفراح</a>
+</nav>
+
+  <section class="cible" id="01-meubles">
+    <header>
+      <span class="num">01</span>
+      <h2>معارض الأثاث والديكور</h2>
+      <span class="service">موقع تعريفي / كتالوج</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="01-meubles/slide-1.png" alt="معارض الأثاث والديكور — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="01-meubles/slide-2.png" alt="معارض الأثاث والديكور — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="01-meubles/slide-3.png" alt="معارض الأثاث والديكور — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="01-meubles">نسخ</button></div>
+        <pre id="t-01-meubles">🛋️ هل تمتلك معرض أثاث أو محل ديكور؟
+الزبون يريد أن يرى المنتج قبل أن يتنقّل إليك.
+مع MADDEV يصبح لك كتالوج إلكتروني خاص بنشاطك، يعرض منتجاتك وصورها وتفاصيلها، ويسهّل على الزبائن اكتشافها والتواصل معك.
+
+✓ تصميم احترافي ومتجاوب مع الهاتف
+✓ عرض منظّم للمنتجات
+✓ تواصل مباشر عبر WhatsApp
+✓ حل يناسب احتياجات نشاطك
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): عندك معرض أثاث؟ الكليان يشوف الموديلات في تيليفونو قبل ما يتحرّك.
+
+#الجزائر #برج_بوعريريج #أثاث #ديكور #كتالوج_إلكتروني #موقع_تعريفي #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="02-vente-en-ligne">
+    <header>
+      <span class="num">02</span>
+      <h2>البائعون على انستغرام وتيك توك</h2>
+      <span class="service">صفحة منتج · متجر بالدفع عند الاستلام</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="02-vente-en-ligne/slide-1.png" alt="البائعون على انستغرام وتيك توك — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="02-vente-en-ligne/slide-2.png" alt="البائعون على انستغرام وتيك توك — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="02-vente-en-ligne/slide-3.png" alt="البائعون على انستغرام وتيك توك — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="02-vente-en-ligne">نسخ</button></div>
+        <pre id="t-02-vente-en-ligne">📦 تبيع على انستغرام أو تيك توك؟
+الرسائل تملأ صندوقك، والطلب الحقيقي يضيع بينها.
+مع MADDEV تصبح لك صفحة منتج أو متجر صغير: الزبون يملأ اسمه ورقمه وولايته، فيصلك الطلب مكتملًا وتؤكّده بمكالمة واحدة.
+
+✓ صفحة منتج مخصّصة لإعلانك
+✓ الطلب في خانات واضحة، لا رسائل متفرّقة
+✓ الدفع عند الاستلام وتأكيد بالهاتف
+✓ مصمّم للهاتف أولًا
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): راك تبيع في الأنستغرام؟ خلّي الكليان يعمّر الطلب بروحو، وانت تعيّط تأكّد.
+
+#الجزائر #برج_بوعريريج #تجارة_إلكترونية #الدفع_عند_الاستلام #صفحة_منتج #بيع_أونلاين #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="03-mode-beaute">
+    <header>
+      <span class="num">03</span>
+      <h2>محلات الملابس ومستحضرات التجميل</h2>
+      <span class="service">متجر إلكتروني</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="03-mode-beaute/slide-1.png" alt="محلات الملابس ومستحضرات التجميل — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="03-mode-beaute/slide-2.png" alt="محلات الملابس ومستحضرات التجميل — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="03-mode-beaute/slide-3.png" alt="محلات الملابس ومستحضرات التجميل — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="03-mode-beaute">نسخ</button></div>
+        <pre id="t-03-mode-beaute">🛍️ عندك محل ملابس أو مستحضرات تجميل؟
+من يسكن بعيدًا عن محلّك لا يراه، ومن يراه لا يأتي كل يوم.
+مع MADDEV يصبح لك متجر إلكتروني بأقسامه وصوره، يطلب منه الزبون في دقيقة، وتصلك الطلبات مرتّبة في لوحة واحدة.
+
+✓ أقسام وصور منظّمة
+✓ سلّة وطلب سريع من الهاتف
+✓ الدفع عند الاستلام
+✓ لوحة تتابع فيها الطلبات
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): المحل يسكر في الليل، المتجر يبقى يخدم.
+
+#الجزائر #برج_بوعريريج #متجر_إلكتروني #ملابس #مستحضرات_تجميل #بيع_أونلاين #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="04-restaurants">
+    <header>
+      <span class="num">04</span>
+      <h2>المطاعم والمقاهي والوجبات السريعة</h2>
+      <span class="service">قائمة QR</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="04-restaurants/slide-1.png" alt="المطاعم والمقاهي والوجبات السريعة — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="04-restaurants/slide-2.png" alt="المطاعم والمقاهي والوجبات السريعة — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="04-restaurants/slide-3.png" alt="المطاعم والمقاهي والوجبات السريعة — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="04-restaurants">نسخ</button></div>
+        <pre id="t-04-restaurants">🍽️ عندك مطعم أو مقهى أو محل وجبات سريعة؟
+كل تغيير في القائمة يعني مرورًا جديدًا على المطبعة.
+مع MADDEV تصبح لك قائمة إلكترونية يفتحها الزبون برمز QR على الطاولة، وتعدّلها أنت من هاتفك في لحظة.
+
+✓ رمز QR لكل طاولة
+✓ تعديل الأطباق والقائمة من هاتفك
+✓ أقسام وصور تعرّف بأطباقك
+✓ تُفتح دون تحميل أي تطبيق
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): بدّلت حاجة في القائمة؟ تبدّلها من التيليفون، ماشي عند المطبعة.
+
+#الجزائر #برج_بوعريريج #مطاعم #مقاهي #قائمة_QR #منيو_إلكتروني #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="05-cliniques">
+    <header>
+      <span class="num">05</span>
+      <h2>العيادات وأطباء الأسنان</h2>
+      <span class="service">حجز المواعيد مع تذكير عبر واتساب</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="05-cliniques/slide-1.png" alt="العيادات وأطباء الأسنان — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="05-cliniques/slide-2.png" alt="العيادات وأطباء الأسنان — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="05-cliniques/slide-3.png" alt="العيادات وأطباء الأسنان — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="05-cliniques">نسخ</button></div>
+        <pre id="t-05-cliniques">🦷 تدير عيادة أو عيادة أسنان؟
+المكالمات تقطع عملك، وبعض المواعيد تُنسى فيبقى الكرسي فارغًا.
+مع MADDEV يحجز المريض موعده بنفسه من الهاتف، لا يرى إلا الأوقات المتاحة، ويصله تذكير عبر واتساب قبل الموعد.
+
+✓ حجز من الهاتف دون مكالمة
+✓ الأوقات المتاحة فقط، دون تضارب
+✓ تذكير عبر WhatsApp قبل الموعد
+✓ جدول يومك في صفحة واحدة
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): التيليفون ما يحبسش؟ خلّي المريض يحجز بروحو، والتذكير يوصلو في الواتساب.
+
+#الجزائر #برج_بوعريريج #عيادة #طبيب_أسنان #حجز_المواعيد #صحة #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="06-salons">
+    <header>
+      <span class="num">06</span>
+      <h2>صالونات الحلاقة والتجميل</h2>
+      <span class="service">حجز المواعيد</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="06-salons/slide-1.png" alt="صالونات الحلاقة والتجميل — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="06-salons/slide-2.png" alt="صالونات الحلاقة والتجميل — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="06-salons/slide-3.png" alt="صالونات الحلاقة والتجميل — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="06-salons">نسخ</button></div>
+        <pre id="t-06-salons">💈 عندك صالون حلاقة أو تجميل؟
+الانتظار يُتعب الزبون، والفوضى تُضيّع الدور.
+مع MADDEV يحجز الزبون دوره من هاتفه، يختار الخدمة ويرى الوقت المتاح، فيأتي في وقته ويجلس مباشرة.
+
+✓ حجز الدور من الهاتف
+✓ خدماتك ومدّة كل خدمة
+✓ انتظار أقل وتنظيم أوضح
+✓ تذكير قبل الموعد
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): ما بقاوش الناس يستناو واقفين؛ كل واحد يعرف وقتو.
+
+#الجزائر #برج_بوعريريج #حلاقة #صالون_تجميل #حجز_المواعيد #تنظيم #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="07-ecoles">
+    <header>
+      <span class="num">07</span>
+      <h2>المدارس الخاصة ومراكز التكوين واللغات</h2>
+      <span class="service">التسجيلات مرتّبة حسب الأفواج</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="07-ecoles/slide-1.png" alt="المدارس الخاصة ومراكز التكوين واللغات — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="07-ecoles/slide-2.png" alt="المدارس الخاصة ومراكز التكوين واللغات — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="07-ecoles/slide-3.png" alt="المدارس الخاصة ومراكز التكوين واللغات — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="07-ecoles">نسخ</button></div>
+        <pre id="t-07-ecoles">📚 تدير مدرسة خاصة أو مركز تكوين ولغات؟
+الورق يتكرّر، والأسماء تتنقّل من كشف إلى آخر.
+مع MADDEV يسجّل الطالب أو وليّه عبر استمارة واحدة، فتصل التسجيلات مرتّبة حسب الفوج والمستوى.
+
+✓ استمارة تسجيل عبر الإنترنت
+✓ ترتيب التسجيلات حسب الأفواج
+✓ قائمة واضحة لكل فوج
+✓ تواصل أسهل مع الأولياء
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): كفى من الكشوف؛ التسجيلات توصلك مرتّبة فوج فوج.
+
+#الجزائر #برج_بوعريريج #مدارس_خاصة #مراكز_التكوين #تعلم_اللغات #التسجيل #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="08-salles-sport">
+    <header>
+      <span class="num">08</span>
+      <h2>القاعات الرياضية والنوادي</h2>
+      <span class="service">التسجيلات والمواعيد</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="08-salles-sport/slide-1.png" alt="القاعات الرياضية والنوادي — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="08-salles-sport/slide-2.png" alt="القاعات الرياضية والنوادي — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="08-salles-sport/slide-3.png" alt="القاعات الرياضية والنوادي — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="08-salles-sport">نسخ</button></div>
+        <pre id="t-08-salles-sport">🏋️ تدير قاعة رياضية أو ناديًا؟
+الاشتراكات في دفتر، والحصص في الذاكرة، والمنتسب يسأل في كل مرة.
+مع MADDEV يسجّل المنتسب نفسه ويحجز حصّته، فتجد الاشتراكات والمواعيد في مكان واحد.
+
+✓ تسجيل المنتسبين عبر الإنترنت
+✓ حجز الحصص والأوقات
+✓ متابعة الاشتراكات في لوحة واحدة
+✓ تذكير قبل الحصة
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): الاشتراكات والحصص في بلاصة وحدة، ماشي في الكارني.
+
+#الجزائر #برج_بوعريريج #قاعة_رياضية #نادي_رياضي #اشتراكات #حجز #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="09-immobilier">
+    <header>
+      <span class="num">09</span>
+      <h2>الوكالات العقارية</h2>
+      <span class="service">منصّة إعلانات باسم الوكالة</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="09-immobilier/slide-1.png" alt="الوكالات العقارية — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="09-immobilier/slide-2.png" alt="الوكالات العقارية — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="09-immobilier/slide-3.png" alt="الوكالات العقارية — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="09-immobilier">نسخ</button></div>
+        <pre id="t-09-immobilier">🏠 تدير وكالة عقارية؟
+إعلاناتك تذوب بين منشورات المجموعات، ومن يبحث لا يجدها.
+مع MADDEV تصبح لك منصّة إعلانات باسم وكالتك: كل عرض بصوره وتفاصيله، والباحث يصفّي حسب الولاية والنوع وعدد الغرف.
+
+✓ منصّة إعلانات باسم وكالتك
+✓ بحث وتصفية سريعة
+✓ صور وتفاصيل لكل عرض
+✓ تواصل مباشر عبر WhatsApp
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): العروض ما تضيعش في الڭروبات؛ تولّي عندك بلاصة وحدة.
+
+#الجزائر #برج_بوعريريج #عقار #وكالة_عقارية #إعلانات_عقارية #كراء #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="10-automobile">
+    <header>
+      <span class="num">10</span>
+      <h2>وكالات وبيع السيارات</h2>
+      <span class="service">منصّة إعلانات</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="10-automobile/slide-1.png" alt="وكالات وبيع السيارات — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="10-automobile/slide-2.png" alt="وكالات وبيع السيارات — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="10-automobile/slide-3.png" alt="وكالات وبيع السيارات — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="10-automobile">نسخ</button></div>
+        <pre id="t-10-automobile">🚗 تبيع السيارات أو تدير وكالة؟
+العرض يُنشر في مجموعة، ثم يختفي تحت عشرات المنشورات.
+مع MADDEV تصبح لك منصّة عروض باسمك: كل سيارة بصورها وتفاصيلها، والمشتري يصفّي حسب العلامة والسنة.
+
+✓ منصّة عروض باسم وكالتك
+✓ تصفية حسب العلامة والسنة
+✓ صور وتفاصيل كل سيارة
+✓ طلب معاينة عبر WhatsApp
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): العرض ما يطيحش تحت المنشورات؛ يبقى في بلاصتو.
+
+#الجزائر #برج_بوعريريج #سيارات #بيع_السيارات #وكالة_سيارات #إعلانات #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="11-artisans">
+    <header>
+      <span class="num">11</span>
+      <h2>الحرفيون وأصحاب الخدمات</h2>
+      <span class="service">موقع تعريفي يظهر في البحث</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="11-artisans/slide-1.png" alt="الحرفيون وأصحاب الخدمات — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="11-artisans/slide-2.png" alt="الحرفيون وأصحاب الخدمات — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="11-artisans/slide-3.png" alt="الحرفيون وأصحاب الخدمات — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="11-artisans">نسخ</button></div>
+        <pre id="t-11-artisans">🛠️ حرفي أو صاحب خدمة؟
+من يحتاجك يكتب مهنتك ومدينته في غوغل، فيجد غيرك.
+مع MADDEV يصبح لك موقع تعريفي يذكر مهنتك ومنطقة عملك وأعمالك بالصور، ويظهر لمن يبحث عنك.
+
+✓ موقع تعريفي بمهنتك ومنطقتك
+✓ مهيّأ للظهور في بحث غوغل
+✓ أعمالك السابقة بالصور
+✓ زرّ اتصال وWhatsApp
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): كي يحوّس عليك في ڭوڭل، لازم يلقاك.
+
+#الجزائر #برج_بوعريريج #حرفيون #خدمات #موقع_تعريفي #الظهور_في_غوغل #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="12-nouveaux-projets">
+    <header>
+      <span class="num">12</span>
+      <h2>المشاريع الجديدة</h2>
+      <span class="service">شعار + موقع تعريفي</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="12-nouveaux-projets/slide-1.png" alt="المشاريع الجديدة — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="12-nouveaux-projets/slide-2.png" alt="المشاريع الجديدة — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="12-nouveaux-projets/slide-3.png" alt="المشاريع الجديدة — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="12-nouveaux-projets">نسخ</button></div>
+        <pre id="t-12-nouveaux-projets">✨ تبدأ مشروعًا جديدًا؟
+أول انطباع يتكوّن من الشعار والصفحة، قبل أي كلمة.
+مع MADDEV تبدأ بشعار يناسب نشاطك وألوان وخطوط ثابتة، ثم موقع تعريفي يشرح ما تقدّمه ويجمع طرق التواصل.
+
+✓ شعار يناسب نشاطك
+✓ ألوان وخطوط تستعملها في كل منشور
+✓ موقع تعريفي بصفحاته الأساسية
+✓ حضور متماسك على كل المنصّات
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): بدّيت مشروع؟ ابدا بالشعار والموقع، والباقي يجي مورا.
+
+#الجزائر #برج_بوعريريج #مشروع_جديد #شعار #هوية_بصرية #موقع_تعريفي #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="13-startups">
+    <header>
+      <span class="num">13</span>
+      <h2>أصحاب الأفكار والشركات الناشئة</h2>
+      <span class="service">تطبيق يُثبَّت على الهاتف</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="13-startups/slide-1.png" alt="أصحاب الأفكار والشركات الناشئة — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="13-startups/slide-2.png" alt="أصحاب الأفكار والشركات الناشئة — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="13-startups/slide-3.png" alt="أصحاب الأفكار والشركات الناشئة — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="13-startups">نسخ</button></div>
+        <pre id="t-13-startups">💡 عندك فكرة أو شركة ناشئة؟
+الفكرة تبقى كلامًا حتى تصبح أداة يستعملها أحد.
+مع MADDEV نحوّل فكرتك إلى تطبيق يُثبَّت على الهاتف، نبدأ بالوظيفة الأهم ثم نضيف الباقي خطوة بخطوة.
+
+✓ تطبيق يُثبَّت على الشاشة الرئيسية
+✓ نبدأ بالوظيفة الأهم
+✓ يعمل على أندرويد وآيفون
+✓ تطوير على مراحل واضحة
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): عندك فكرة؟ نبداو بحاجة وحدة تخدم، ومن بعد نزيدو.
+
+#الجزائر #برج_بوعريريج #تطبيق #شركة_ناشئة #فكرة_مشروع #تطوير_تطبيقات #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+  <section class="cible" id="14-salles-fetes">
+    <header>
+      <span class="num">14</span>
+      <h2>قاعات الأفراح</h2>
+      <span class="service">دعوة رقمية</span>
+    </header>
+    <div class="lot">
+      <div class="vignettes">
+        <figure><img src="14-salles-fetes/slide-1.png" alt="قاعات الأفراح — 1">
+          <figcaption>slide-1.png</figcaption></figure><figure><img src="14-salles-fetes/slide-2.png" alt="قاعات الأفراح — 2">
+          <figcaption>slide-2.png</figcaption></figure><figure><img src="14-salles-fetes/slide-3.png" alt="قاعات الأفراح — 3">
+          <figcaption>slide-3.png</figcaption></figure>
+      </div>
+      <div class="texte">
+        <div class="barre"><b>caption.txt</b>
+          <button type="button" data-cible="14-salles-fetes">نسخ</button></div>
+        <pre id="t-14-salles-fetes">💍 تدير قاعة أفراح أو تحضّر حفلًا؟
+الدعوة الورقية تُنسى، وعدد الحاضرين يبقى تقديرًا.
+مع MADDEV تصبح الدعوة رقمية تُرسل برابط واحد: عدّ تنازلي لليوم، خريطة تفتح الطريق إلى القاعة، وزرّ لتأكيد الحضور.
+
+✓ دعوة برابط واحد تُفتح من أي هاتف
+✓ عدّ تنازلي لليوم
+✓ خريطة إلى القاعة
+✓ تأكيد الحضور في قائمة واحدة
+
+🚀 طوّر حضورك الرقمي مع MADDEV.
+📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.
+📲 واتساب: 0551 58 45 81
+
+MADDEV — Digital Studio
+
+— سطر افتتاحي بديل (بالدارجة): الدعوة تمشي في رابط، والضياف يأكّدو بروحهم.
+
+#الجزائر #برج_بوعريريج #قاعة_أفراح #دعوة_رقمية #زفاف #تأكيد_الحضور #MADDEV
+</pre>
+      </div>
+    </div>
+  </section>
+<script>
+document.querySelectorAll('.barre button').forEach((b) => {
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.getElementById('t-' + b.dataset.cible).textContent);
+    const t = b.textContent; b.textContent = 'نُسخ ✓';
+    setTimeout(() => { b.textContent = t; }, 1400);
+  });
+});
+</script>
+</body></html>

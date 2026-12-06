@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MADDEV — trois directions de design</title>
+<link rel="stylesheet" href="polices.css">
+<!--
+  Trois directions de design pour les carrousels, rendues sur la même cible
+  (les vendeurs Instagram / TikTok) pour que la comparaison soit juste.
+
+    A — « Éditorial »  : grille typographique, filets, numéro fantôme,
+                         équerres aux angles. Aucun cadre fermé.
+    B — « Appareil »   : le téléphone en perspective est le héros, écran
+                         rendu en vraie interface, carte flottante.
+    C — « Avant/Après »: la douleur à droite, le résultat à gauche.
+
+  Palette : les six couleurs de la charte, plus un grain blanc à 3 %.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#0e1015;}
+body{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px;}
+
+/* ── Toile commune ─────────────────────────────────────────────────────── */
+.toile{
+  position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:var(--fond);color:var(--texte);font-family:var(--corps);
+  -webkit-font-smoothing:antialiased;
+}
+/* Grain : une texture, pas une couleur — blanc de la charte à 3 %. */
+.grain{
+  position:absolute;inset:-20%;pointer-events:none;opacity:.038;z-index:2;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' fill='%23f7f6f4'/></svg>");
+}
+.halo{position:absolute;pointer-events:none;z-index:0;filter:blur(2px);}
+.h1{top:-280px;right:-200px;width:900px;height:760px;
+  background:radial-gradient(closest-side,rgba(255,138,95,.28),transparent 78%);}
+.h2{bottom:-320px;left:-240px;width:980px;height:820px;
+  background:radial-gradient(closest-side,rgba(255,90,95,.22),transparent 78%);}
+.couche{position:relative;z-index:3;height:100%;}
+
+/* ── Vocabulaire typographique ─────────────────────────────────────────── */
+.mot{font-family:var(--latin);font-weight:500;font-size:21px;letter-spacing:.32em;
+  color:var(--texte-2);text-transform:uppercase;}
+.mot.ar{font-family:var(--corps);font-weight:500;letter-spacing:.14em;text-transform:none;font-size:24px;}
+.chaud{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.titre-xl{font-family:var(--titre);font-weight:800;font-size:96px;line-height:1.24;}
+.titre-l{font-family:var(--titre);font-weight:800;font-size:72px;line-height:1.26;}
+.titre-m{font-family:var(--titre);font-weight:700;font-size:52px;line-height:1.3;}
+.sous{font-family:var(--corps);font-weight:400;font-size:40px;line-height:1.52;color:var(--texte-2);}
+.filet{height:1px;background:linear-gradient(90deg,transparent,var(--trait) 12%,var(--trait) 88%,transparent);}
+.kicker{display:flex;align-items:center;gap:16px;font-family:var(--corps);font-weight:700;
+  font-size:30px;color:var(--texte);}
+.kicker i{width:46px;height:3px;border-radius:2px;background:var(--degrade);display:block;}
+
+/* En-tête : le monogramme et le nom, jamais une pastille décorative. */
+.tete{display:flex;align-items:center;justify-content:space-between;}
+.lockup{display:flex;align-items:center;gap:18px;}
+.lockup img{width:56px;height:auto;display:block;}
+.lockup b{font-family:var(--latin);font-weight:600;font-size:30px;letter-spacing:.26em;color:var(--texte);}
+
+/* Pied : service, pagination, invitation à glisser */
+.pied{display:flex;align-items:center;justify-content:space-between;}
+.etiq{font-family:var(--corps);font-weight:600;font-size:28px;color:var(--texte-2);}
+.pagination{display:flex;gap:10px;align-items:center;}
+.pagination i{width:9px;height:9px;border-radius:50%;background:var(--trait);display:block;}
+.pagination i.on{width:34px;border-radius:999px;background:var(--degrade);}
+
+/* Équerres aux angles — remplacent le cadre fermé */
+.equerre{position:absolute;width:62px;height:62px;z-index:3;}
+.equerre b,.equerre u{position:absolute;background:var(--degrade);display:block;border-radius:2px;}
+.equerre b{width:62px;height:3px;}
+.equerre u{width:3px;height:62px;}
+.eq-hd{top:44px;right:44px;} .eq-hd b{top:0;right:0;} .eq-hd u{top:0;right:0;}
+.eq-hg{top:44px;left:44px;}  .eq-hg b{top:0;left:0;}  .eq-hg u{top:0;left:0;}
+.eq-bd{bottom:44px;right:44px;} .eq-bd b{bottom:0;right:0;} .eq-bd u{bottom:0;right:0;}
+.eq-bg{bottom:44px;left:44px;}  .eq-bg b{bottom:0;left:0;}  .eq-bg u{bottom:0;left:0;}
+
+/* ═══ A — Éditorial ═══════════════════════════════════════════════════ */
+.a .couche{padding:76px 88px 72px;display:flex;flex-direction:column;}
+/* Le numéro de la cible, en chiffres latins détourés : il occupe le haut de
+   la page au lieu de le laisser vide, sans jamais concurrencer le titre. */
+.a .chiffre{
+  position:absolute;left:52px;top:92px;z-index:1;
+  font-family:var(--latin);font-weight:800;font-size:430px;line-height:.78;
+  color:transparent;-webkit-text-stroke:2px rgba(255,138,95,.42);letter-spacing:-.03em;
+}
+.a .apercu{
+  position:absolute;z-index:2;right:92px;top:252px;width:420px;
+  border-radius:28px;padding:26px 28px;transform:rotate(-2deg);
+  background:rgba(42,46,57,.85);border:1px solid rgba(247,246,244,.1);
+  box-shadow:0 50px 90px -30px rgba(14,16,21,.95);
+}
+.a .apercu .ent{display:flex;align-items:center;gap:13px;margin-bottom:18px;}
+.a .apercu .ent i{width:13px;height:13px;border-radius:50%;background:var(--degrade);display:block;}
+.a .apercu .ent b{font-family:var(--corps);font-weight:700;font-size:29px;color:var(--texte);}
+.a .apercu .l{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  font-family:var(--corps);font-weight:500;font-size:25px;color:var(--texte-2);}
+.a .apercu .l span{color:var(--texte);font-weight:700;}
+.a .apercu .l + .l{border-top:1px solid rgba(247,246,244,.08);}
+.a .apercu .ex{display:block;margin-top:16px;font-family:var(--corps);font-weight:700;
+  font-size:21px;color:var(--texte-2);}
+.a .bloc{margin-top:auto;display:flex;flex-direction:column;gap:34px;}
+.a .pied{margin-top:46px;}
+.a .liste{display:flex;flex-direction:column;}
+.a .rangee{display:flex;align-items:baseline;gap:28px;padding:30px 0;border-top:1px solid var(--trait);}
+.a .rangee:last-child{border-bottom:1px solid var(--trait);}
+.a .rangee .n{font-family:var(--latin);font-weight:600;font-size:30px;color:transparent;
+  background:var(--degrade);-webkit-background-clip:text;background-clip:text;min-width:52px;}
+.a .rangee .t{font-family:var(--corps);font-weight:700;font-size:42px;color:var(--texte);line-height:1.34;}
+
+/* ═══ B — Appareil ════════════════════════════════════════════════════ */
+.b .couche{padding:72px 80px 72px;display:flex;flex-direction:column;}
+.b .scene{position:relative;flex:1;display:flex;align-items:center;justify-content:center;
+  perspective:1800px;margin:4px 0 10px;}
+.b .bloc{display:flex;flex-direction:column;gap:26px;}
+
+/* Téléphone : biseau en dégradé, écran réel, ombre longue */
+.tel3d{
+  position:relative;width:404px;border-radius:58px;padding:13px;
+  background:linear-gradient(150deg,rgba(247,246,244,.22),rgba(42,46,57,1) 34%,rgba(42,46,57,1) 70%,rgba(247,246,244,.14));
+  box-shadow:0 70px 120px -30px rgba(14,16,21,.95), 0 0 0 1px rgba(247,246,244,.06);
+  transform:rotateY(-15deg) rotateX(5deg) rotateZ(1.2deg);
+  transform-style:preserve-3d;
+}
+.tel3d .ecran{
+  border-radius:46px;background:var(--fond);overflow:hidden;height:620px;
+  display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(247,246,244,.07);
+}
+.encoche{position:absolute;top:26px;left:50%;transform:translateX(-50%);
+  width:118px;height:28px;border-radius:999px;background:var(--fond);z-index:3;}
+
+/* Carte flottante : la notification de commande */
+.flottant{
+  position:absolute;z-index:6;left:10px;top:86px;width:346px;
+  border-radius:26px;padding:22px 24px;
+  background:rgba(42,46,57,.92);border:1px solid rgba(247,246,244,.12);
+  box-shadow:0 44px 80px -24px rgba(14,16,21,.95);
+  transform:rotate(-3deg);backdrop-filter:blur(8px);
+}
+.flottant .ent{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.flottant .ent i{width:12px;height:12px;border-radius:50%;background:var(--degrade);display:block;}
+.flottant .ent b{font-family:var(--corps);font-weight:700;font-size:26px;color:var(--texte);}
+.flottant .l{display:flex;justify-content:space-between;gap:16px;padding:8px 0;
+  font-family:var(--corps);font-weight:500;font-size:22px;color:var(--texte-2);}
+.flottant .l span{color:var(--texte);font-weight:700;}
+.flottant .l + .l{border-top:1px solid rgba(247,246,244,.08);}
+
+.badge-ex{
+  position:absolute;z-index:7;right:28px;bottom:54px;
+  padding:11px 22px;border-radius:999px;background:var(--degrade);
+  font-family:var(--corps);font-weight:700;font-size:26px;color:var(--fond);
+  transform:rotate(2deg);box-shadow:0 18px 40px -12px rgba(14,16,21,.9);
+}
+.b .grille2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.b .mini{
+  border:1px solid var(--trait);border-radius:24px;padding:24px 26px;
+  background:linear-gradient(170deg,rgba(42,46,57,.55),rgba(42,46,57,.18));
+  display:flex;align-items:center;gap:18px;
+}
+.b .mini i{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--degrade);
+  display:flex;align-items:center;justify-content:center;}
+.b .mini i svg{width:24px;height:24px;}
+.b .mini span{font-family:var(--corps);font-weight:600;font-size:31px;line-height:1.3;color:var(--texte);}
+
+/* ═══ C — Avant / Après ═══════════════════════════════════════════════ */
+.c .couche{padding:72px 72px 70px;display:flex;flex-direction:column;gap:30px;}
+.c .duo{flex:1;display:flex;align-items:center;gap:0;position:relative;min-height:0;}
+.c .cote{flex:1;display:flex;flex-direction:column;gap:18px;padding:30px 26px;min-width:0;
+  justify-content:center;}
+.c .cote.apres{align-self:center;border-radius:34px;border:1px solid rgba(255,138,95,.38);
+  background:linear-gradient(185deg,rgba(255,90,95,.1),rgba(255,138,95,.03));}
+.c .tag{align-self:flex-start;font-family:var(--corps);font-weight:700;font-size:26px;
+  letter-spacing:.06em;color:var(--texte-2);padding:9px 20px;border-radius:999px;border:1px solid var(--trait);}
+.c .tag.on{color:var(--fond);background:var(--degrade);border-color:transparent;}
+.c .bulle{
+  align-self:flex-start;max-width:92%;padding:16px 22px;border-radius:22px 22px 6px 22px;
+  background:var(--trait);font-family:var(--corps);font-weight:500;font-size:29px;color:var(--texte-2);
+}
+.c .fleche{align-self:center;flex:0 0 auto;width:96px;display:flex;align-items:center;justify-content:center;}
+.c .fleche svg{width:64px;height:64px;}
+.c .fiche{
+  border-radius:22px;border:1px solid rgba(247,246,244,.1);background:rgba(20,22,28,.72);
+  padding:20px 22px;display:flex;flex-direction:column;gap:14px;
+}
+.c .fiche .l{display:flex;justify-content:space-between;gap:14px;
+  font-family:var(--corps);font-weight:500;font-size:25px;color:var(--texte-2);}
+.c .fiche .l span{color:var(--texte);font-weight:700;}
+.c .fiche .bouton{margin-top:4px;height:56px;border-radius:16px;background:var(--degrade);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--corps);font-weight:700;font-size:26px;color:var(--fond);}
+.c .badge-coin{align-self:flex-end;font-family:var(--corps);font-weight:700;font-size:22px;
+  color:var(--texte-2);}
+
+/* ── Interface réelle de l'écran (concept B) ──────────────────────────── */
+.ui{display:flex;flex-direction:column;height:100%;font-family:var(--corps);}
+.ui-tete{display:flex;align-items:center;justify-content:space-between;padding:52px 26px 16px;}
+.ui-tete .m{display:flex;align-items:center;gap:10px;}
+.ui-tete .m i{width:26px;height:26px;border-radius:9px;background:var(--degrade);display:block;}
+.ui-tete .m b{font-family:var(--latin);font-weight:600;font-size:17px;letter-spacing:.2em;color:var(--texte);}
+.ui-tete .pts{display:flex;gap:5px;}
+.ui-tete .pts i{width:5px;height:5px;border-radius:50%;background:var(--texte-2);display:block;}
+.ui-photo{
+  margin:0 22px;height:222px;border-radius:24px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(130px 130px at 68% 34%,rgba(255,138,95,.5),transparent 70%),
+    radial-gradient(150px 150px at 28% 76%,rgba(255,90,95,.38),transparent 72%),
+    linear-gradient(160deg,#2a2e39,#14161c);
+  box-shadow:inset 0 0 0 1px rgba(247,246,244,.08);
+}
+.ui-photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(200deg,rgba(247,246,244,.1),transparent 46%);}
+.ui-corps{padding:20px 22px 22px;display:flex;flex-direction:column;gap:13px;flex:1;}
+.ui-titre{font-weight:700;font-size:27px;color:var(--texte);}
+.ui-note{font-weight:500;font-size:19px;color:var(--texte-2);}
+.ui-champ{border:1px solid var(--trait);border-radius:15px;padding:13px 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:600;font-size:20px;color:var(--texte);}
+.ui-champ u{text-decoration:none;font-weight:500;font-size:18px;color:rgba(201,202,209,.5);}
+.ui-champ.actif{border-color:rgba(255,138,95,.65);background:rgba(255,90,95,.1);}
+.ui-cod{display:flex;align-items:center;gap:11px;font-weight:600;font-size:20px;color:var(--texte);}
+.ui-cod i{width:24px;height:24px;border-radius:8px;background:var(--degrade);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;}
+.ui-cod i svg{width:14px;height:14px;}
+.ui-bouton{margin-top:auto;height:62px;border-radius:18px;background:var(--degrade);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-weight:700;font-size:25px;color:var(--fond);
+  box-shadow:0 18px 34px -14px rgba(255,90,95,.8);}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<script>
+let n = 0;
+const grad = () => 'g' + (++n);
+
+function coche(couleur) {
+  return `<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.6 4.4L19 7.4"
+    stroke="${couleur || '#14161c'}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function flecheGauche() {
+  const id = grad();
+  return `<svg viewBox="0 0 24 24" fill="none">
+    <defs><linearGradient id="${id}" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff8a5f"/></linearGradient></defs>
+    <g stroke="url(#${id})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></g></svg>`;
+}
+
+const fond = () => `<div class="halo h1"></div><div class="halo h2"></div><div class="grain"></div>`;
+const equerres = () => ['hd','hg','bd','bg']
+  .map((p) => `<div class="equerre eq-${p}"><b></b><u></u></div>`).join('');
+const tete = (d) => `
+  <header class="tete">
+    <div class="lockup"><img src="${d.logo}" alt="MADDEV"><b>MADDEV</b></div>
+    <span class="mot">Digital Studio</span>
+  </header>`;
+const pied = (d, actif) => `
+  <footer class="pied">
+    <span class="etiq">${d.service}</span>
+    <span class="pagination">${[0,1,2].map((i)=>`<i class="${i===actif?'on':''}"></i>`).join('')}</span>
+    <span class="mot ar">اسحب ←</span>
+  </footer>`;
+
+/* ── L'écran produit, en vraie interface ──────────────────────────────── */
+const ecranProduit = () => `
+  <div class="ui">
+    <div class="ui-tete">
+      <span class="m"><i></i><b>المتجر</b></span>
+      <span class="pts"><i></i><i></i><i></i></span>
+    </div>
+    <div class="ui-photo"></div>
+    <div class="ui-corps">
+      <div class="ui-titre">اسم المنتج</div>
+      <div class="ui-note">الوصف القصير للمنتج</div>
+      <div class="ui-champ">الاسم الكامل<u>اكتب هنا</u></div>
+      <div class="ui-champ actif">رقم الهاتف<u>0X XX XX XX XX</u></div>
+      <div class="ui-champ">الولاية<u>اختر</u></div>
+      <div class="ui-cod"><i>${coche()}</i>الدفع عند الاستلام</div>
+      <div class="ui-bouton">أكّد الطلب</div>
+    </div>
+  </div>`;
+
+/* ═══ A — Éditorial ═══════════════════════════════════════════════════ */
+function a1(d) {
+  return `<div class="toile a">${fond()}${equerres()}
+    <div class="chiffre">02</div>
+    <div class="apercu">
+      <div class="ent"><i></i><b>طلب جديد</b></div>
+      <div class="l">الاسم<span>مكتمل</span></div>
+      <div class="l">رقم الهاتف<span>مكتمل</span></div>
+      <div class="l">الولاية<span>مكتمل</span></div>
+      <div class="l">الدفع عند الاستلام<span>نعم</span></div>
+      <span class="ex">مثال توضيحي</span>
+    </div>
+    <div class="couche">
+      ${tete(d)}
+      <div class="bloc">
+        <div class="kicker"><i></i>${d.nom}</div>
+        <h1 class="titre-xl">تبيع على انستغرام<br>وتصلك <span class="chaud">رسائل بلا طلب</span>؟</h1>
+        <p class="sous">الرسائل تملأ صندوقك، والطلب الحقيقي يضيع بينها.</p>
+      </div>
+      ${pied(d, 0)}
+    </div></div>`;
+}
+function a2(d) {
+  const titres = ['صفحة منتج واحدة واضحة','الاسم والهاتف والولاية في خانات',
+    'الدفع عند الاستلام وتأكيد بمكالمة','الطلب يصلك مكتملًا'];
+  return `<div class="toile a">${fond()}${equerres()}
+    <div class="couche">
+      ${tete(d)}
+      <div style="margin-top:58px;display:flex;align-items:flex-start;gap:34px">
+        <div style="flex:1">
+          <h2 class="titre-l">ماذا تحصل عليه؟</h2>
+          <div class="liste" style="margin-top:34px">
+            ${titres.map((t,i)=>`<div class="rangee">
+              <span class="n">٠${i+1}</span><span class="t">${t}</span></div>`).join('')}
+          </div>
+        </div>
+        <div style="position:relative;flex:0 0 300px">
+          <div class="badge-ex" style="position:absolute;right:auto;left:-10px;bottom:auto;top:-26px">مثال توضيحي</div>
+          <div class="tel3d" style="width:300px;transform:none;border-radius:44px;padding:10px">
+            <div class="ecran" style="border-radius:36px;height:520px">${ecranProduit()}</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:auto">${pied(d, 1)}</div>
+    </div></div>`;
+}
+
+/* ═══ B — Appareil ════════════════════════════════════════════════════ */
+function b1(d) {
+  return `<div class="toile b">${fond()}
+    <div class="couche">
+      ${tete(d)}
+      <div class="scene">
+        <div class="tel3d"><div class="encoche"></div>
+          <div class="ecran">${ecranProduit()}</div></div>
+        <div class="flottant">
+          <div class="ent"><i></i><b>طلب جديد</b></div>
+          <div class="l">الاسم<span>مكتمل</span></div>
+          <div class="l">الهاتف<span>مكتمل</span></div>
+          <div class="l">الولاية<span>مكتمل</span></div>
+        </div>
+        <div class="badge-ex">مثال توضيحي</div>
+      </div>
+      <div class="bloc">
+        <div class="kicker"><i></i>${d.nom}</div>
+        <h1 class="titre-l">الزبون يطلب بنفسه،<br>و<span class="chaud">الطلب يصلك مكتملًا</span>.</h1>
+        <p class="sous">صفحة منتج واحدة بدل عشرات الرسائل.</p>
+      </div>
+      <div style="margin-top:30px">${pied(d, 0)}</div>
+    </div></div>`;
+}
+function b2(d) {
+  const pts = ['صفحة منتج واضحة','خانات بدل الرسائل','الدفع عند الاستلام','تأكيد بمكالمة'];
+  return `<div class="toile b">${fond()}
+    <div class="couche">
+      ${tete(d)}
+      <h2 class="titre-l" style="margin-top:46px">ماذا تحصل عليه؟</h2>
+      <div class="scene" style="flex:1;margin:18px 0 26px">
+        <div class="tel3d" style="transform:rotateY(-12deg) rotateX(4deg);width:420px">
+          <div class="encoche"></div>
+          <div class="ecran" style="height:640px">${ecranProduit()}</div></div>
+        <div class="badge-ex" style="bottom:20px">مثال توضيحي</div>
+      </div>
+      <div class="grille2">
+        ${pts.map((p)=>`<div class="mini"><i>${coche()}</i><span>${p}</span></div>`).join('')}
+      </div>
+      <div style="margin-top:30px">${pied(d, 1)}</div>
+    </div></div>`;
+}
+
+/* ═══ C — Avant / Après ═══════════════════════════════════════════════ */
+function c1(d) {
+  const bulles = ['شحال؟','موجود؟','ترسلو لبرج؟','واش الكواليتي؟','شحال التوصيل؟'];
+  return `<div class="toile c">${fond()}
+    <div class="couche">
+      ${tete(d)}
+      <div style="margin-top:42px">
+        <div class="kicker"><i></i>${d.nom}</div>
+        <h1 class="titre-l" style="margin-top:22px">من «شحال؟»<br>إلى <span class="chaud">طلب مكتمل</span>.</h1>
+      </div>
+      <div class="duo">
+        <section class="cote">
+          <span class="tag">اليوم</span>
+          ${bulles.map((b)=>`<div class="bulle">${b}</div>`).join('')}
+        </section>
+        <div class="fleche">${flecheGauche()}</div>
+        <section class="cote apres">
+          <span class="tag on">مع MADDEV</span>
+          <div class="fiche">
+            <div class="l">الاسم<span>مكتمل</span></div>
+            <div class="l">رقم الهاتف<span>مكتمل</span></div>
+            <div class="l">الولاية<span>مكتمل</span></div>
+            <div class="l">الدفع عند الاستلام<span>نعم</span></div>
+            <div class="bouton">أكّد الطلب</div>
+          </div>
+          <span class="badge-coin">مثال توضيحي</span>
+        </section>
+      </div>
+      ${pied(d, 0)}
+    </div></div>`;
+}
+function c2(d) {
+  const pts = ['صفحة منتج واحدة واضحة','الاسم والهاتف والولاية في خانات',
+    'الدفع عند الاستلام','الطلب يصلك مكتملًا'];
+  return `<div class="toile c">${fond()}
+    <div class="couche">
+      ${tete(d)}
+      <h2 class="titre-l" style="margin-top:44px">ماذا تحصل عليه؟</h2>
+      <div class="duo" style="gap:38px">
+        <section class="cote" style="padding:0;gap:22px;justify-content:center">
+          ${pts.map((p,i)=>`
+            <div style="display:flex;align-items:center;gap:20px">
+              <i style="flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--degrade);
+                display:flex;align-items:center;justify-content:center">${coche()}</i>
+              <span style="font-family:var(--corps);font-weight:600;font-size:34px;line-height:1.34">${p}</span>
+            </div>
+            ${i < 3 ? '<div class="filet"></div>' : ''}`).join('')}
+        </section>
+        <section class="cote apres" style="flex:0 0 392px;align-items:stretch">
+          <span class="tag on">لوحة الطلبات</span>
+          ${[0,1,2].map(()=>`<div class="fiche" style="gap:10px">
+            <div class="l">الاسم<span>مكتمل</span></div>
+            <div class="l">الولاية<span>مكتمل</span></div></div>`).join('')}
+          <span class="badge-coin">مثال توضيحي</span>
+        </section>
+      </div>
+      ${pied(d, 1)}
+    </div></div>`;
+}
+
+const VUES = { a1, a2, b1, b2, c1, c2 };
+window.rendu = function (d) {
+  n = 0;
+  document.getElementById('scene').innerHTML = VUES[d.vue](d);
+  document.querySelectorAll('.mot:not(.ar), .lockup b').forEach((e) => e.setAttribute('dir', 'ltr'));
+  return true;
+};
+</script>
+</body>
+</html>
