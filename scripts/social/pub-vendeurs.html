@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MADDEV — publicité « vendeurs en ligne »</title>
+<link rel="stylesheet" href="/scripts/social/polices.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   Publicité Meta — cible « vendeurs sur Instagram et TikTok ».
+
+   Deux formats depuis le même gabarit : 1080 × 1920 pour les Reels et les
+   Stories, 1080 × 1350 pour le fil. La classe sur <body> commande tout, par
+   des variables : rien n'est écrit deux fois.
+
+   Les écrans du téléphone sont de vraies captures de la démo Nadâ, prises
+   par scripts/social/capture-demo.mjs. L'image fait 390 px de large en CSS,
+   exactement la largeur de l'écran : aucun redimensionnement, donc aucun
+   texte flou dans l'écran.
+
+   Aucune animation CSS, aucune horloge : window.image(t) pose l'état de la
+   publicité à l'instant t. Playwright photographie image par image, donc
+   deux rendus donnent exactement la même vidéo.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#000;}
+
+body{
+  --cadre-l:1080px; --cadre-h:1920px;
+  --k:1.34;              /* échelle du téléphone */
+  --tel-bas:-210px;      /* de combien il dépasse sous le cadre */
+  --titre-px:92px; --sous-px:40px; --kicker-px:31px;
+  --texte-haut:300px;
+  width:var(--cadre-l);height:var(--cadre-h);
+}
+body.f45{
+  --cadre-h:1350px;
+  --k:1.02; --tel-bas:-120px;
+  --titre-px:74px; --sous-px:34px; --kicker-px:27px;
+  --texte-haut:206px;
+}
+
+#scene{
+  position:relative;width:var(--cadre-l);height:var(--cadre-h);
+  overflow:hidden;background:var(--fond);
+  font-family:var(--titre);color:var(--texte);
+}
+
+/* ── Fond : halos qui dérivent, puis le grain ────────────────────────── */
+.halo{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;}
+#halo-a{width:1000px;height:1000px;background:rgba(255,90,95,.30);top:-300px;right:-260px;}
+#halo-b{width:880px;height:880px;background:rgba(255,138,95,.20);bottom:-240px;left:-240px;}
+.grain{position:absolute;inset:0;opacity:.038;mix-blend-mode:overlay;pointer-events:none;}
+
+/* ── Les repères de marque, immobiles d'un bout à l'autre ───────────── */
+.equerre{position:absolute;width:62px;height:62px;border:3px solid rgba(255,138,95,.55);}
+.eq-hd{top:42px;right:42px;border-left:0;border-bottom:0;border-radius:0 18px 0 0;}
+.eq-bg{bottom:42px;left:42px;border-right:0;border-top:0;border-radius:0 0 0 18px;}
+
+.tete{position:absolute;top:66px;left:74px;right:74px;
+  display:flex;align-items:center;justify-content:space-between;z-index:9;}
+.tete .gauche{font-family:var(--latin);font-weight:600;font-size:28px;
+  letter-spacing:.34em;color:var(--texte-2);}
+.tete .droite{display:flex;align-items:center;gap:16px;}
+.tete .droite b{font-family:var(--latin);font-weight:700;font-size:34px;
+  letter-spacing:.17em;color:var(--texte);}
+.tete .droite img{width:62px;display:block;}
+
+/* Le ruban de progression : cinq segments, comme une story. Le spectateur
+   sait tout de suite combien il reste, et reste. */
+.ruban{position:absolute;top:0;left:0;right:0;height:7px;display:flex;gap:4px;
+  padding:0 40px;z-index:10;}
+.ruban i{flex:1;height:7px;border-radius:999px;background:rgba(247,246,244,.14);
+  overflow:hidden;display:block;}
+.ruban i b{display:block;height:100%;width:100%;background:var(--degrade);
+  transform-origin:right center;transform:scaleX(0);}
+
+.pied{position:absolute;bottom:52px;left:74px;right:74px;z-index:9;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--corps);font-weight:600;font-size:28px;color:var(--texte-2);}
+.pied .marque{font-family:var(--latin);font-weight:700;letter-spacing:.2em;}
+
+/* ── Le téléphone ────────────────────────────────────────────────────── */
+.plateau{position:absolute;left:0;right:0;bottom:var(--tel-bas);
+  display:flex;justify-content:center;perspective:2000px;z-index:4;}
+.tel{
+  position:relative;width:418px;border-radius:62px;padding:14px;
+  transform-origin:50% 100%;
+  background:linear-gradient(150deg,rgba(247,246,244,.24),#2a2e39 32%,#2a2e39 70%,rgba(247,246,244,.15));
+  box-shadow:0 90px 150px -40px rgba(20,22,28,.98), 0 0 0 1px rgba(247,246,244,.07);
+  transform-style:preserve-3d;
+}
+.ecran{position:relative;width:390px;height:844px;border-radius:50px;
+  overflow:hidden;background:#fffdf9;
+  box-shadow:inset 0 0 0 1px rgba(247,246,244,.08);}
+/* Chaque capture est empilée ; seule celle du plan en cours est opaque. */
+.ecran img{position:absolute;top:0;left:0;width:390px;display:block;opacity:0;}
+.encoche{position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  width:118px;height:30px;border-radius:999px;background:#14161c;z-index:3;}
+/* Le reflet : une bande claire en travers de la vitre, qui glisse. */
+.reflet{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(104deg,transparent 36%,rgba(247,246,244,.09) 46%,transparent 56%);}
+
+/* Le doigt qui appuie : un cercle qui s'ouvre là où la cliente commande. */
+.appui{position:absolute;z-index:5;width:132px;height:132px;border-radius:50%;
+  border:3px solid rgba(255,138,95,.9);opacity:0;
+  left:129px;top:712px;transform:translate(-50%,-50%) scale(.2);}
+
+.badge-ex{
+  position:absolute;z-index:8;padding:13px 26px;border-radius:999px;background:var(--degrade);
+  font-family:var(--corps);font-weight:700;font-size:30px;color:var(--fond);
+  transform:rotate(2deg);box-shadow:0 20px 44px -14px rgba(20,22,28,.9);opacity:0;
+}
+/* Zone sûre : dans un Reel, Instagram pose sa légende, son bouton et sa
+   colonne d'icônes sur le cinquième du bas. Rien d'utile ne descend là —
+   le téléphone peut y mordre, « مثال توضيحي » non. La barre du bas n'a pas
+   sa place en 9:16 : la marque est déjà en tête de l'image. */
+.f916 .badge-ex{left:76px;bottom:430px;}
+.f916 .pied{display:none;}
+.f45  .badge-ex{left:62px;bottom:196px;}
+
+/* ── Le texte des plans ──────────────────────────────────────────────── */
+.plan{position:absolute;top:var(--texte-haut);left:74px;right:74px;z-index:7;
+  opacity:0;pointer-events:none;}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px;
+  font-family:var(--corps);font-weight:700;font-size:var(--kicker-px);color:var(--texte-2);}
+.kicker i{width:15px;height:15px;border-radius:50%;background:var(--degrade);display:block;}
+.titre{font-family:var(--titre);font-weight:800;font-size:var(--titre-px);
+  line-height:1.13;letter-spacing:-.015em;}
+.chaud{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.sous{margin-top:20px;font-family:var(--corps);font-weight:500;
+  font-size:var(--sous-px);line-height:1.5;color:var(--texte-2);max-width:880px;}
+/* Chaque ligne monte depuis son propre masque : le texte se dévoile, il
+   n'apparaît pas. */
+.ligne{display:block;overflow:hidden;}
+.ligne > span{display:block;transform:translateY(102%);}
+
+/* ── L'appel final ───────────────────────────────────────────────────── */
+#cta{position:absolute;inset:0;z-index:8;opacity:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+#cta .t{font-family:var(--titre);font-weight:800;font-size:106px;letter-spacing:-.02em;}
+.f45 #cta .t{font-size:84px;}
+#cta .s{margin-top:22px;font-family:var(--corps);font-weight:500;font-size:40px;color:var(--texte-2);}
+.f45 #cta .s{font-size:34px;}
+#cta .lien{margin-top:52px;padding:30px 58px;border-radius:999px;background:var(--degrade);
+  font-family:var(--latin);font-weight:700;font-size:40px;color:#14161c;direction:ltr;
+  box-shadow:0 34px 70px -22px rgba(255,90,95,.8);}
+.f45 #cta .lien{font-size:34px;padding:24px 46px;margin-top:40px;}
+#cta .note{margin-top:34px;font-family:var(--corps);font-weight:600;font-size:30px;color:var(--texte-2);}
+#cta .filigrane{position:absolute;bottom:150px;opacity:.05;width:460px;}
+</style>
+</head>
+<body class="f916">
+<div id="scene">
+  <div class="halo" id="halo-a"></div>
+  <div class="halo" id="halo-b"></div>
+
+  <div class="ruban" id="ruban"></div>
+
+  <div class="tete">
+    <div class="gauche">DIGITAL STUDIO</div>
+    <div class="droite"><b>MADDEV</b><img id="logo" alt=""></div>
+  </div>
+
+  <div class="equerre eq-hd"></div>
+  <div class="equerre eq-bg"></div>
+
+  <div id="plans"></div>
+
+  <div class="plateau"><div class="tel" id="tel">
+    <div class="encoche"></div>
+    <div class="ecran" id="ecran">
+      <div class="reflet" id="reflet"></div>
+      <div class="appui" id="appui"></div>
+    </div>
+  </div></div>
+
+  <div class="badge-ex" id="badge"></div>
+
+  <div id="cta">
+    <img class="filigrane" id="filigrane" alt="">
+    <div class="t">جرّب المتجر بنفسك</div>
+    <div class="s" id="cta-sous"></div>
+    <div class="lien" id="cta-lien"></div>
+    <div class="note" id="cta-note"></div>
+  </div>
+
+  <div class="pied">
+    <span id="pied-service"></span>
+    <span class="marque">MADDEV</span>
+  </div>
+
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg">
+    <filter id="bruit"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3"/></filter>
+    <rect width="100%" height="100%" filter="url(#bruit)" fill="#f7f6f4"/>
+  </svg>
+</div>
+
+<script>
+window.DUREE = 15;
+
+/* ── Les plans. Un seul endroit décrit la publicité ────────────────────
+   de / a       : les secondes du plan
+   ecran        : la capture montrée, ou null quand le téléphone n'est pas là
+   defile       : de quelle hauteur l'écran glisse pendant le plan, en px CSS
+   appui        : seconde où le doigt appuie, le cas échéant             */
+const PLANS = [
+  {
+    de: 0, a: 2.9, ecran: 'catalogue', defile: [0, 0], entree: true,
+    kicker: 'تبيع على انستغرام أو تيك توك؟',
+    titre: ['طلباتك <span class="chaud">تضيع</span>', 'بين الرسائل؟'],
+    sous: ['مئة رسالة في اليوم، وأنت تكتب المقاس والسعر', 'والعنوان في كل مرّة من جديد.'],
+  },
+  {
+    // La fiche défile jusqu'au bon de commande : le plan suivant reprend
+    // exactement là, et le spectateur suit un seul geste d'un bout à l'autre.
+    de: 2.9, a: 6.0, ecran: 'produit', defile: [0, 620],
+    kicker: 'متجر إلكتروني',
+    titre: ['منتجاتك في', '<span class="chaud">صفحة واحدة</span>'],
+    sous: ['مرتّبة بالصور والأوصاف، ولكل منتج رابط', 'تضعه في البايو أو ترسله مباشرة.'],
+  },
+  {
+    de: 6.0, a: 9.2, ecran: 'commande', defile: [120, 470], appui: 8.35,
+    kicker: 'بون الطلب',
+    titre: ['الزبون يطلب', '<span class="chaud">بنفسه</span>'],
+    sous: ['اسمه، هاتفه، ولايته وبلديته — ويدفع عند الاستلام.', 'بلا حساب، بلا تحميل، بلا محادثة.'],
+  },
+  {
+    de: 9.2, a: 12.1, ecran: 'registre', defile: [60, 640],
+    kicker: 'سجلّ الطلبات',
+    titre: ['والطلب يصلك', '<span class="chaud">مرتّباً</span>'],
+    sous: ['من يُؤكَّد، من يُعاد الاتصال به، من يُرسَل —', 'وينبّهك إذا تكرّر الطلب أو كان الرقم خاطئاً.'],
+  },
+  {
+    de: 12.1, a: 13.4, ecran: 'chiffres', defile: [40, 330],
+    kicker: 'الأرقام',
+    titre: ['وتعرف ما باع', '<span class="chaud">وما رجع</span>'],
+    sous: ['دون دفتر ولا جدول.'],
+  },
+];
+const FIN = 13.4;          /* à partir d'ici, l'appel final */
+
+/* ── Doses de temps ──────────────────────────────────────────────────── */
+const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pas = (t, a, b) => borne((t - a) / (b - a));
+const sortie = (x) => 1 - (1 - x) ** 3;                 /* ralentit à l'arrivée */
+const expo = (x) => (x >= 1 ? 1 : 1 - 2 ** (-11 * x));  /* arrive très vite */
+const doux = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const fondu = (t, a, b, duree = 0.42) => Math.min(pas(t, a, a + duree), 1 - pas(t, b - duree, b));
+
+let d = null;
+const el = {};
+
+/** Découpe un texte en lignes masquées, prêtes à monter une par une. */
+function lignes(tableau) {
+  return tableau.map((l) => `<span class="ligne"><span>${l}</span></span>`).join('');
+}
+
+window.prepare = function prepare(donnees) {
+  d = donnees;
+  document.body.className = d.format === '45' ? 'f45' : 'f916';
+  // L'échelle du téléphone est décidée par le format, dans la feuille de
+  // style : on la relit ici plutôt que de l'écrire une seconde fois.
+  d.echelle = parseFloat(getComputedStyle(document.body).getPropertyValue('--k'));
+  document.getElementById('logo').src = d.logo;
+  document.getElementById('filigrane').src = d.logo;
+  document.getElementById('pied-service').textContent = d.service;
+  document.getElementById('cta-sous').textContent = d.ctaSous;
+  document.getElementById('cta-lien').textContent = d.lien;
+  document.getElementById('cta-note').textContent = d.marque.exemple;
+  document.getElementById('badge').textContent = d.marque.exemple;
+
+  // Le ruban : un segment par plan.
+  document.getElementById('ruban').innerHTML = PLANS.map(() => '<i><b></b></i>').join('');
+
+  // Les captures, empilées dans l'écran, chacune une seule fois.
+  const ecran = document.getElementById('ecran');
+  ecran.querySelectorAll('img').forEach((i) => i.remove());
+  const vues = [...new Set(PLANS.map((p) => p.ecran).filter(Boolean))];
+  vues.forEach((nom) => {
+    const img = document.createElement('img');
+    img.src = d.captures[nom];
+    img.dataset.vue = nom;
+    ecran.insertBefore(img, ecran.firstChild);
+  });
+
+  // Le texte de chaque plan, écrit une fois pour toutes.
+  document.getElementById('plans').innerHTML = PLANS.map((p) => `
+    <div class="plan">
+      <div class="kicker"><i></i><span>${p.kicker}</span></div>
+      <div class="titre">${lignes(p.titre)}</div>
+      <div class="sous">${lignes(p.sous)}</div>
+    </div>`).join('');
+
+  el.plans = [...document.querySelectorAll('.plan')];
+  el.segments = [...document.querySelectorAll('.ruban i b')];
+  el.vues = [...ecran.querySelectorAll('img')];
+  el.tel = document.getElementById('tel');
+  el.plateau = document.querySelector('.plateau');
+  el.badge = document.getElementById('badge');
+  el.cta = document.getElementById('cta');
+  el.appui = document.getElementById('appui');
+  el.reflet = document.getElementById('reflet');
+  el.haloA = document.getElementById('halo-a');
+  el.haloB = document.getElementById('halo-b');
+};
+
+window.image = function image(t) {
+  // ── Le fond dérive lentement : l'image n'est jamais tout à fait figée ──
+  el.haloA.style.transform = `translate(${Math.sin(t * 0.42) * 54}px,${Math.cos(t * 0.33) * 40}px)`;
+  el.haloB.style.transform = `translate(${Math.cos(t * 0.37) * 46}px,${Math.sin(t * 0.29) * 34}px)`;
+
+  // ── Le ruban de progression ──────────────────────────────────────────
+  PLANS.forEach((p, i) => {
+    el.segments[i].style.transform = `scaleX(${pas(t, p.de, p.a).toFixed(4)})`;
+  });
+
+  // ── Le plan en cours ─────────────────────────────────────────────────
+  const actif = PLANS.findIndex((p) => t >= p.de && t < p.a);
+
+  el.plans.forEach((plan, i) => {
+    const p = PLANS[i];
+    const vivant = i === actif;
+    plan.style.opacity = vivant ? 1 : 0;
+    if (!vivant) return;
+    // Les lignes montent l'une après l'autre, 90 ms d'écart.
+    const montantes = plan.querySelectorAll('.ligne > span');
+    montantes.forEach((ligne, n) => {
+      const av = expo(pas(t, p.de + 0.10 + n * 0.09, p.de + 0.78 + n * 0.09));
+      ligne.style.transform = `translateY(${((1 - av) * 102).toFixed(2)}%)`;
+    });
+    const k = plan.querySelector('.kicker');
+    const ak = sortie(pas(t, p.de, p.de + 0.5));
+    k.style.opacity = ak;
+    k.style.transform = `translateX(${((1 - ak) * 26).toFixed(1)}px)`;
+  });
+
+  // ── Le téléphone ─────────────────────────────────────────────────────
+  // Il monte une fois au début, respire pendant toute la publicité, puis
+  // redescend sous le cadre pour laisser l'appel final seul.
+  const entree = expo(pas(t, 0.12, 1.25));
+  const depart = doux(pas(t, FIN - 0.35, FIN + 0.45));
+  const monte = (1 - entree) * 330 + depart * 560;
+  const tangage = Math.sin(t * 0.55) * 1.5;
+  const lacet = -9 + Math.sin(t * 0.43 + 1) * 2.4;
+  el.tel.style.transform =
+    `translateY(${monte.toFixed(1)}px) scale(${(d.echelle * (0.94 + entree * 0.06)).toFixed(4)}) `
+    + `rotateY(${lacet.toFixed(2)}deg) rotateX(${tangage.toFixed(2)}deg)`;
+  el.tel.style.opacity = (entree * (1 - depart)).toFixed(3);
+
+  // Le reflet traverse la vitre à chaque changement de plan.
+  const dernierDebut = actif >= 0 ? PLANS[actif].de : 0;
+  const balayage = pas(t, dernierDebut, dernierDebut + 1.1);
+  el.reflet.style.transform = `translateX(${(100 - balayage * 200).toFixed(1)}%)`;
+
+  // ── L'écran : la bonne capture, qui défile ───────────────────────────
+  const p = PLANS[actif] ?? PLANS[PLANS.length - 1];
+  el.vues.forEach((img) => {
+    const sienne = img.dataset.vue === p.ecran;
+    // Fondu court au changement de vue : on sent la coupe sans la subir.
+    img.style.opacity = sienne ? sortie(pas(t, p.de, p.de + 0.30)) : 0;
+    if (!sienne) return;
+    const [y0, y1] = p.defile;
+    const av = doux(pas(t, p.de + 0.25, p.a));
+    img.style.transform = `translateY(${(-(y0 + (y1 - y0) * av)).toFixed(1)}px)`;
+  });
+
+  // ── Le doigt qui commande ────────────────────────────────────────────
+  if (p.appui) {
+    const a = pas(t, p.appui, p.appui + 0.62);
+    el.appui.style.opacity = (a < 1 ? Math.sin(a * Math.PI) * 0.95 : 0).toFixed(3);
+    el.appui.style.transform = `translate(-50%,-50%) scale(${(0.2 + sortie(a) * 1.25).toFixed(3)})`;
+  } else {
+    el.appui.style.opacity = 0;
+  }
+
+  // ── « مثال توضيحي » : présent dès que l'écran l'est ──────────────────
+  el.badge.style.opacity = (entree * (1 - depart)).toFixed(3);
+
+  // ── L'appel final ────────────────────────────────────────────────────
+  const ouverture = sortie(pas(t, FIN + 0.15, FIN + 0.85));
+  el.cta.style.opacity = ouverture.toFixed(3);
+  el.cta.style.transform = `translateY(${((1 - ouverture) * 46).toFixed(1)}px)`;
+};
+</script>
+</body>
+</html>

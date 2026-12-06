@@ -1,0 +1,27 @@
+[
+  {
+    "nom": "catalogue",
+    "largeur": 390,
+    "hauteur": 1500
+  },
+  {
+    "nom": "produit",
+    "largeur": 390,
+    "hauteur": 1500
+  },
+  {
+    "nom": "commande",
+    "largeur": 390,
+    "hauteur": 1500
+  },
+  {
+    "nom": "registre",
+    "largeur": 390,
+    "hauteur": 1500
+  },
+  {
+    "nom": "chiffres",
+    "largeur": 390,
+    "hauteur": 1500
+  }
+]

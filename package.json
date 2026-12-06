@@ -27,7 +27,9 @@
     "test:apercu": "node tests/lancer.mjs apercu",
     "typecheck:tests": "tsc -p tests/tsconfig.json",
     "posts": "node scripts/social/genere-posts.mjs",
-    "reels": "node scripts/social/genere-reels.mjs"
+    "reels": "node scripts/social/genere-reels.mjs",
+    "capture:demo": "node scripts/social/capture-demo.mjs",
+    "pub": "node scripts/social/genere-pub.mjs"
   },
   "engines": {
     "node": ">=18.17"
