@@ -32,6 +32,7 @@
     "pub": "node scripts/social/genere-pub.mjs",
     "pub:apercu": "node scripts/social/apercu-pub.mjs",
     "son": "node scripts/social/bande-son.mjs",
+    "couvertures": "node scripts/social/couvertures.mjs",
     "archive": "node scripts/social/archive.mjs"
   },
   "engines": {
