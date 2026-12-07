@@ -7,7 +7,7 @@ import { routes } from '../../i18n/config';
 import { produits } from '../../content/demos/boutique';
 
 export const BASE = (process.env.BASE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
-export const URL_PROD = 'https://maddev-site.vercel.app';
+export const URL_PROD = 'https://maddev.dev';
 export const EST_LOCAL = /localhost|127\.0\.0\.1/.test(BASE);
 export const EST_PROD = BASE === URL_PROD;
 /** Un seul vrai envoi, uniquement sur la production et sur demande (--envoi-reel). */
@@ -15,10 +15,13 @@ export const ENVOI_REEL = process.env.ENVOI_REEL === '1' && EST_PROD;
 
 /**
  * Origine que doivent porter canonical, hreflang, og:image et sitemap.
- * NEXT_PUBLIC_SITE_URL n'est défini que pour la production Vercel : en local
- * et sur un aperçu, le code retombe sur https://maddev.dev (content/site.ts).
+ * NEXT_PUBLIC_SITE_URL vaut https://maddev.dev en production Vercel ; en local
+ * et sur un aperçu, le code retombe sur la même adresse (content/site.ts).
  */
-export const ORIGINE = process.env.ORIGINE_ATTENDUE ?? (EST_PROD ? URL_PROD : 'https://maddev.dev');
+export const ORIGINE = process.env.ORIGINE_ATTENDUE ?? URL_PROD;
+
+/** Ancienne adresse de production : elle redirige vers URL_PROD et ne doit plus apparaître. */
+export const ANCIENNE_URL_PROD = 'maddev-site.vercel.app';
 
 export const LANGUES = ['ar', 'fr'] as const;
 export type Langue = (typeof LANGUES)[number];

@@ -7,7 +7,7 @@ axe pour l'accessibilité, Lighthouse sur la production.
 
     npm run start                                   # ou npm run dev — jamais de build pendant le dev
     npm run test:site                               # http://localhost:3000
-    npm run test:prod                               # https://maddev-site.vercel.app
+    npm run test:prod                               # https://maddev.dev
     npm run test:prod -- --envoi-reel               # + UN vrai e-mail « [TEST] »
     npm run test:apercu -- https://…vercel.app      # un aperçu de branche (mobile-pro…)
 

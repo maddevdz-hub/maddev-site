@@ -5,7 +5,7 @@
  */
 import { expect, test, type APIRequestContext } from '@playwright/test';
 
-import { BASE, DEMOS, EST_PROD, LANGUES, ORIGINE, pagesSite, seulementProjet } from './outils/site';
+import { ANCIENNE_URL_PROD, BASE, DEMOS, LANGUES, ORIGINE, pagesSite, seulementProjet } from './outils/site';
 
 test.beforeEach(({}, testInfo) => seulementProjet(testInfo, 'ordinateur'));
 
@@ -63,7 +63,7 @@ test('titres et descriptions uniques, canonical, hreflang réciproques, og:image
       const img = await request.get(versBase(t.ogImage));
       expect.soft(img.status(), `${c} : og:image ${t.ogImage}`).toBe(200);
     }
-    if (EST_PROD) expect.soft(/maddev\.dev(?!\.)/.test(t.html.replace(/maddev\.dz@gmail\.com/g, '')), `${c} : aucune URL en maddev.dev en production`).toBe(false);
+    expect.soft(t.html.includes(ANCIENNE_URL_PROD), `${c} : aucune URL en ${ANCIENNE_URL_PROD}`).toBe(false);
   }
   for (const [titre, pages] of titres) expect.soft(pages.length, `titre en double « ${titre} » : ${pages.join(', ')}`).toBe(1);
   for (const [d, pages] of descriptions) expect.soft(pages.length, `description en double « ${d.slice(0, 60)}… » : ${pages.join(', ')}`).toBe(1);
@@ -89,10 +89,6 @@ test('robots.txt pointe vers le bon sitemap', async ({ request }) => {
 
 test('origine des URL publiques', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  if (EST_PROD) {
-    expect.soft(sitemap.includes('maddev.dev'), 'aucune URL en maddev.dev dans le sitemap de production').toBe(false);
-  } else {
-    test.info().annotations.push({ type: 'avertissement', description: `Hors production, les URL publiques valent ${ORIGINE} (NEXT_PUBLIC_SITE_URL n’est défini que pour la production).` });
-  }
+  expect.soft(sitemap.includes(ANCIENNE_URL_PROD), `aucune URL en ${ANCIENNE_URL_PROD} dans le sitemap`).toBe(false);
   expect.soft(sitemap.includes(ORIGINE)).toBe(true);
 });

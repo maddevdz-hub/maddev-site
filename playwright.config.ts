@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test';
  * Suite de tests du site entier — voir tests/LISEZMOI.md.
  *
  *   npm run test:site                 # local, http://localhost:3000
- *   npm run test:prod                 # https://maddev-site.vercel.app
+ *   npm run test:prod                 # https://maddev.dev
  *   npm run test:apercu -- <url>      # un déploiement d'aperçu
  *
  * Chrome déjà installé sur le poste (channel 'chrome') : aucun navigateur

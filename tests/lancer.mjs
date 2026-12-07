@@ -24,7 +24,7 @@ for (const a of reste) {
 }
 
 if (mode === 'site') env.BASE_URL ??= 'http://localhost:3000';
-if (mode === 'prod') env.BASE_URL = 'https://maddev-site.vercel.app';
+if (mode === 'prod') env.BASE_URL = 'https://maddev.dev';
 if (mode === 'apercu' && !env.BASE_URL) {
   console.error('Adresse de l’aperçu manquante : npm run test:apercu -- https://…vercel.app');
   process.exit(2);
