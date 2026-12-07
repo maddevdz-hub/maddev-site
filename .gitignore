@@ -49,3 +49,7 @@ photos-sources/boutique/PLANCHE.jpg
 #   assets/pub/         — « npm run son », les bandes-son à écouter seules
 /posts/_pub/apercu/
 /assets/pub/
+
+# Un ZIP par pastille a la une : meme contenu que les PNG du dossier, deja
+# versionnes. On ne garde pas deux fois les memes octets.
+/posts/_stories/*.zip

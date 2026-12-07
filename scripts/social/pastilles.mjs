@@ -28,6 +28,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveur } from './scene-pub.mjs';
+import { ecrisZip } from './zip.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..', '..');
@@ -221,5 +222,61 @@ const guide = [
 
 await fs.writeFile(path.join(SORTIE, 'LISEZ-MOI.md'), guide);
 
-console.log(`\n${total} images — 1080 × 1920. Le mode d'emploi est dans `
-  + 'posts/_stories/LISEZ-MOI.md : l\'ordre de création compte.');
+/* Un ZIP par pastille. On en fait une à la fois, un soir, depuis le
+   téléphone : envoyer les trente-six images en bloc oblige à les retrouver
+   au moment de publier, et c'est là qu'on se trompe d'ordre. Chaque archive
+   porte sa couverture, ses stories numérotées et son propre mode d'emploi.
+   Les noms dans l'archive restent latins — un nom arabe de fichier survit
+   mal au passage d'un téléphone à l'autre. */
+for (const [rang, p] of ordre.entries()) {
+  const dossier = path.join(SORTIE, p.id);
+  const numero = (i) => String(i + 1).padStart(2, '0');
+  const fiche = [
+    `# ${p.nom}`,
+    '',
+    `Pastille **${rang + 1} sur ${ordre.length}** à créer. Les autres, et pourquoi`,
+    'cet ordre, sont dans le `LISEZ-MOI.md` du dossier `_stories`.',
+    '',
+    '## La manœuvre',
+    '',
+    `1. Publiez en stories, **dans l'ordre** : `
+      + `${p.stories.map((_, i) => '`' + numero(i) + '.png`').join(', ')}.`,
+    '2. Profil → **Nouveau** (le `+` sous la bio).',
+    '3. Choisissez-les, **dans le même ordre**, puis **Suivant**.',
+    `4. Écrivez le nom exact : **${p.nom}**`,
+    '5. **Modifier la couverture → Importer depuis la galerie** → `couverture.png`.',
+    '',
+    'Les stories quittent le profil après 24 h mais **restent dans la pastille** :',
+    'tout peut se publier le même soir.',
+    '',
+    '## Ce que chaque image dit',
+    '',
+    '| Fichier | Ce qu\'elle dit |',
+    '|---|---|',
+    ...p.stories.map((s, i) => `| \`${numero(i)}.png\` | ${resume(s, donnees.marque)} |`),
+    '',
+    'Pour corriger un texte : `data/stories.json`, puis',
+    `\`npm run pastilles -- ${p.id.slice(0, 2)}\`.`,
+    '',
+  ].join('\r\n');
+  await fs.writeFile(path.join(dossier, 'LISEZ-MOI.md'), fiche);
+
+  const noms = ['LISEZ-MOI.md', 'couverture.png',
+    ...p.stories.map((_, i) => `${numero(i)}.png`)];
+  const entrees = [];
+  for (const nom of noms) {
+    const absolu = path.join(dossier, nom);
+    entrees.push({
+      nom: `${p.id}/${nom}`,
+      corps: await fs.readFile(absolu),
+      date: (await fs.stat(absolu)).mtime,
+    });
+  }
+  const taille = await ecrisZip(path.join(SORTIE, `${p.id}.zip`), entrees);
+  console.log(`${`${p.id}.zip`.padEnd(17)} ${rang + 1}e à créer · `
+    + `${entrees.length} fichiers · ${(taille / 1e6).toFixed(1)} Mo`);
+}
+
+console.log(`\n${total} images — 1080 × 1920. Tout est expliqué dans `
+  + 'posts/_stories/LISEZ-MOI.md,\net chaque pastille a son ZIP, prêt à passer '
+  + 'au téléphone.');
