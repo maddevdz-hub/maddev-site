@@ -39,3 +39,13 @@ photos-sources/boutique/PLANCHE.jpg
 /tests/rapport-html/
 /tests/rapport/
 /tests/RAPPORT.md
+
+# Archive de livraison des publications : elle se refabrique à la demande,
+# elle ne se versionne pas.
+/maddev-posts.zip
+
+# Sorties de contrôle des publications : elles se refabriquent à la demande.
+#   posts/_pub/apercu/  — « npm run pub:apercu », images à regarder de près
+#   assets/pub/         — « npm run son », les bandes-son à écouter seules
+/posts/_pub/apercu/
+/assets/pub/

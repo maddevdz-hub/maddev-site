@@ -5,10 +5,14 @@ let n = 0;
 const uid = () => 'g' + (++n);
 
 /* ── Pictogrammes au trait, dans le dégradé corail ─────────────────────── */
+/* Le dégradé est en userSpaceOnUse : en unités de boîte englobante, un
+   segment parfaitement vertical ou horizontal a une boîte d'épaisseur
+   nulle, le dégradé y est déclaré inutilisable, et le segment ne se
+   dessine pas — les barres de l'haltère disparaissaient ainsi. */
 function picto(tracé) {
   const id = uid();
   return `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+    <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48">
       <stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff8a5f"/></linearGradient></defs>
     <g stroke="url(#${id})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
       ${tracé}</g></svg>`;
@@ -45,27 +49,8 @@ const ICONES = {
 };
 const coche = (c) => `<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.6 4.4L19 7.4"
   stroke="${c || '#14161c'}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-function logoWhatsApp() {
-  return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path fill="#14161c" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.8.8-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9z"/>
-    <path fill="#14161c" d="M9.3 7.4c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.6.1-.9.4-.3.4-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 2.9.6.5 0 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.2-.5s0-.3-.1-.5l-.7-1.7z"/></svg>`;
-}
-function logoInstagram() {
-  const id = uid();
-  return `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff8a5f"/></linearGradient></defs>
-    <g stroke="url(#${id})" stroke-width="2" stroke-linecap="round">
-      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.2"/>
-      <path d="M17 7h.01"/></g></svg>`;
-}
-function iconeGlobe() {
-  const id = uid();
-  return `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff8a5f"/></linearGradient></defs>
-    <g stroke="url(#${id})" stroke-width="1.9" stroke-linecap="round">
-      <circle cx="12" cy="12" r="9"/><path d="M3.4 9h17.2"/><path d="M3.4 15h17.2"/>
-      <ellipse cx="12" cy="12" rx="4.1" ry="9"/></g></svg>`;
-}
+/* Les comptes et leurs pictogrammes vivent dans reseaux.js : ils servent
+   aussi à la publicité Meta, qui ne charge pas ce fichier-ci. */
 
 /* ── Les écrans ────────────────────────────────────────────────────────── */
 const entete = (titre) => `<div class="ui-tete"><span class="m"><i></i><b>${titre}</b></span>

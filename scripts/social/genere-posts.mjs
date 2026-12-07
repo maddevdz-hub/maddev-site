@@ -67,6 +67,32 @@ async function marque() {
   return { dest, dataUri: `data:image/png;base64,${b64}` };
 }
 
+/** Le nom arabe de chaque plateforme, pour la légende. */
+const NOM_RESEAU = {
+  instagram: 'انستغرام', facebook: 'فيسبوك', tiktok: 'تيك توك',
+};
+
+/**
+ * « انستغرام وفيسبوك وتيك توك: @maddev.studio » — et une ligne par compte
+ * si les plateformes ne portent pas le même nom. Même règle que dans
+ * scripts/social/reseaux.js, qui s'en charge pour les visuels.
+ */
+function comptes(marqueInfos) {
+  const groupes = [];
+  marqueInfos.reseaux.forEach((r) => {
+    const g = groupes.find((x) => x.compte === r.compte);
+    if (g) g.plateformes.push(r.plateforme);
+    else groupes.push({ compte: r.compte, plateformes: [r.plateforme] });
+  });
+  return groupes.map((g) => {
+    const noms = g.plateformes.map((p) => NOM_RESEAU[p] ?? p);
+    const liste = noms.length > 1
+      ? `${noms.slice(0, -1).join(' و')} و${noms[noms.length - 1]}`
+      : noms[0];
+    return `📲 ${liste}: ${g.compte}`;
+  });
+}
+
 /** La légende, dans l'ordre imposé par la charte éditoriale. */
 function legende(cat, marqueInfos) {
   const c = cat.caption;
@@ -77,8 +103,9 @@ function legende(cat, marqueInfos) {
     ...c.points.map((p) => `✓ ${p}`),
     '',
     '🚀 طوّر حضورك الرقمي مع MADDEV.',
-    '📩 تواصل معنا الآن واحصل على عرض يناسب مشروعك.',
-    `📲 واتساب: ${marqueInfos.whatsapp}`,
+    '📩 راسلنا في الخاص واحصل على عرض يناسب مشروعك.',
+    ...comptes(marqueInfos),
+    `🌐 ${marqueInfos.site}`,
     '',
     marqueInfos.signature,
     '',
@@ -143,8 +170,10 @@ pre{padding:16px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-he
 @media (max-width:1100px){.lot{grid-template-columns:1fr}}
 </style></head><body>
 <h1>منشورات الإطلاق — MADDEV</h1>
-<p class="chapeau">أربع عشرة فئة، لكل واحدة كاروسيل من ثلاث شرائح (1080 × 1350) ونصّ المنشور.
-كل واجهة في الصور مكتوب عليها «مثال توضيحي». لا أسعار ولا أرقام ولا أسماء زبائن.
+<p class="chapeau">أربع عشرة فئة، لكل واحدة كاروسيل من ثلاث شرائح (1080 × 1350)، ونصّ المنشور،
+وريل عمودي (1080 × 1920، 11 ثانية) بموسيقى أصلية داخل الملف.
+كل واجهة في الصور مكتوب عليها «مثال توضيحي». لا أسعار ولا أرقام ولا أسماء زبائن، ولا رقم هاتف:
+الدعوة إلى الحسابات وإلى <b>maddev.dev</b>.
 ترتيب النشر المقترح في <b>calendar.md</b>.</p>
 <nav class="sommaire">
   ${donnees.categories.map((c) => `<a href="#${c.id}">${String(c.numero).padStart(2, '0')} · ${c.nom}</a>`).join('')}

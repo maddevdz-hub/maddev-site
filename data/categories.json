@@ -1,12 +1,15 @@
 {
   "_lisezmoi": "Textes des publications de lancement (Instagram / Facebook). Une entrée par cible du marché algérien. Aucun prix, aucun chiffre, aucun avis client : seuls les services décrits dans content/services.ts. Rendu par scripts/social/genere-posts.mjs et scripts/social/genere-reels.mjs.",
+  "_contact": "On appelle aux comptes, pas au téléphone : aucun numéro ne figure dans les visuels ni dans les légendes. « reseaux » est rendu par scripts/social/reseaux.js, dans l'ordre donné ici ; les comptes de même nom se groupent sur une ligne derrière leurs pictogrammes. Changer un nom ici suffit, les trois gabarits suivent.",
   "marque": {
     "nom": "MADDEV",
     "signature": "MADDEV — Digital Studio",
-    "whatsapp": "0551 58 45 81",
-    "whatsappLien": "https://wa.me/213551584581",
-    "instagram": "@maddev.studio",
-    "site": "maddev-site.vercel.app",
+    "reseaux": [
+      { "plateforme": "instagram", "compte": "@maddev.studio" },
+      { "plateforme": "facebook", "compte": "@maddev.studio" },
+      { "plateforme": "tiktok", "compte": "@maddev.studio" }
+    ],
+    "site": "maddev.dev",
     "exemple": "مثال توضيحي",
     "couleurs": {
       "fond": "#14161c",

@@ -103,16 +103,25 @@ body{display:flex;align-items:flex-start;justify-content:center;}
 .services span{padding:12px 22px;border-radius:999px;border:1px solid var(--trait);
   background:rgba(42,46,57,.4);font-family:var(--corps);font-weight:600;
   font-size:28px;color:var(--texte-2);}
-.bouton-wa{display:flex;align-items:center;justify-content:center;gap:24px;
-  height:138px;border-radius:999px;background:var(--degrade);padding:0 56px;
+/* L'appel : les comptes, pas un numéro. La pastille porte le compte que
+   partagent les trois plateformes ; les pictogrammes disent lesquelles,
+   et le nom n'est écrit qu'une fois. */
+.bouton-wa{display:flex;align-items:center;justify-content:center;gap:26px;
+  height:138px;border-radius:999px;background:var(--degrade);padding:0 52px;
   box-shadow:0 36px 70px -24px rgba(255,90,95,.75);}
-.bouton-wa svg{width:62px;height:62px;flex:0 0 auto;}
-.bouton-wa b{font-family:var(--corps);font-weight:700;font-size:50px;color:var(--fond);}
-.contact{display:flex;align-items:center;gap:20px;font-family:var(--corps);
+.bouton-wa .jeu{display:flex;align-items:center;gap:14px;}
+.bouton-wa .ic{flex:0 0 auto;display:flex;}
+.bouton-wa .ic svg{width:54px;height:54px;}
+.bouton-wa .nom{font-family:var(--latin);font-weight:700;font-size:50px;color:var(--fond);
+  direction:ltr;letter-spacing:.01em;}
+.compte{display:flex;align-items:center;gap:20px;font-family:var(--corps);
   font-weight:500;font-size:38px;color:var(--texte);}
-.contact .ic{flex:0 0 auto;width:60px;height:60px;border-radius:18px;border:1px solid var(--trait);
+.compte .jeu{display:flex;align-items:center;gap:12px;}
+.compte .ic{flex:0 0 auto;width:60px;height:60px;border-radius:18px;border:1px solid var(--trait);
   background:rgba(42,46,57,.5);display:flex;align-items:center;justify-content:center;}
-.contact .ic svg{width:32px;height:32px;}
+.compte .ic svg{width:32px;height:32px;}
+.compte .nom{font-family:var(--latin);font-weight:600;font-size:38px;
+  direction:ltr;letter-spacing:.02em;}
 .ltr{font-family:var(--latin);font-weight:600;letter-spacing:.02em;}
 
 </style>
@@ -120,6 +129,7 @@ body{display:flex;align-items:flex-start;justify-content:center;}
 <body>
 <div id="scene"></div>
 <script src="interface.js"></script>
+<script src="reseaux.js"></script>
 <script>
 /* ── Charpente ─────────────────────────────────────────────────────────── */
 const fond = () => `<div class="halo un"></div><div class="halo deux"></div><div class="grain"></div>`;
@@ -192,10 +202,10 @@ function diapo3(d) {
           <h1 class="titre-xl">${s.titre}</h1>
           <p class="sous">${s.sousTitre}</p>
         </div>
-        <div class="bouton-wa">${logoWhatsApp()}<b>${m.whatsapp}</b></div>
+        ${pastilleComptes(m, 'bouton-wa')}
         <div style="display:flex;flex-direction:column;gap:22px">
-          <div class="contact"><i class="ic">${logoInstagram()}</i><span class="ltr">${m.instagram}</span></div>
-          <div class="contact"><i class="ic">${iconeGlobe()}</i><span class="ltr">${m.site}</span></div>
+          ${comptesRestants(m)}
+          ${ligneSite(m)}
         </div>
         <div class="services">
           ${d.marque.services.map((s) => `<span>${s}</span>`).join('')}
@@ -211,7 +221,7 @@ window.rendu = function (d) {
   n = 0;
   const scene = document.getElementById('scene');
   scene.innerHTML = [diapo1, diapo2, diapo3][d.numero - 1](d);
-  scene.querySelectorAll('.mot:not(.ar), .lockup b, .ltr, .ltr-num, .bouton-wa b')
+  scene.querySelectorAll('.mot:not(.ar), .lockup b, .ltr, .ltr-num, .compte .nom, .bouton-wa .nom')
     .forEach((el) => el.setAttribute('dir', 'ltr'));
   return true;
 };

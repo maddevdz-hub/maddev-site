@@ -29,7 +29,10 @@
     "posts": "node scripts/social/genere-posts.mjs",
     "reels": "node scripts/social/genere-reels.mjs",
     "capture:demo": "node scripts/social/capture-demo.mjs",
-    "pub": "node scripts/social/genere-pub.mjs"
+    "pub": "node scripts/social/genere-pub.mjs",
+    "pub:apercu": "node scripts/social/apercu-pub.mjs",
+    "son": "node scripts/social/bande-son.mjs",
+    "archive": "node scripts/social/archive.mjs"
   },
   "engines": {
     "node": ">=18.17"

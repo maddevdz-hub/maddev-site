@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>MADDEV — publicité « vendeurs en ligne »</title>
 <link rel="stylesheet" href="/scripts/social/polices.css">
+<script src="/scripts/social/reseaux.js"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    Publicité Meta — cible « vendeurs sur Instagram et TikTok ».
@@ -33,11 +34,15 @@ body{
   --texte-haut:300px;
   width:var(--cadre-l);height:var(--cadre-h);
 }
+/* Le fil est deux fois moins haut que le Reel pour la même largeur : le
+   texte y descend donc beaucoup plus près du téléphone. L'arabe clair sur
+   l'écran clair de la démo devient illisible — le bloc remonte, le
+   téléphone descend, et mesureCadre() vérifie qu'ils ne se touchent pas. */
 body.f45{
   --cadre-h:1350px;
-  --k:1.02; --tel-bas:-120px;
-  --titre-px:74px; --sous-px:34px; --kicker-px:27px;
-  --texte-haut:206px;
+  --k:0.98; --tel-bas:-230px;
+  --titre-px:70px; --sous-px:32px; --kicker-px:26px;
+  --texte-haut:166px;
 }
 
 #scene{
@@ -125,20 +130,49 @@ body.f45{
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px;
   font-family:var(--corps);font-weight:700;font-size:var(--kicker-px);color:var(--texte-2);}
 .kicker i{width:15px;height:15px;border-radius:50%;background:var(--degrade);display:block;}
+/* Pas de letter-spacing négatif sur de l'arabe : l'écriture est liée, et
+   resserrer la piste fait chevaucher les glyphes — les lettres se collent
+   les unes aux autres au lieu de s'enchaîner. Le crénage de la police est
+   le bon ; on n'y touche pas. */
 .titre{font-family:var(--titre);font-weight:800;font-size:var(--titre-px);
-  line-height:1.13;letter-spacing:-.015em;}
+  line-height:1.65;letter-spacing:normal;}
 .chaud{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .sous{margin-top:20px;font-family:var(--corps);font-weight:500;
   font-size:var(--sous-px);line-height:1.5;color:var(--texte-2);max-width:880px;}
 /* Chaque ligne monte depuis son propre masque : le texte se dévoile, il
-   n'apparaît pas. */
+   n'apparaît pas.
+
+   Deux mesures commandent tout ici, et elles ne sont pas devinées : elles
+   sortent de mesureLignes(), qui mesure l'encre réelle de chaque ligne.
+
+   1. LE MASQUE. Le mot le plus haut de la publicité est « مرتّباً » : une
+      chadda et un tanwin empilés au-dessus d'une hampe. Son encre occupe
+      1,53 em, et non les 1,14 em de l'arabe ordinaire. Un masque de
+      1,62 em lui laissait −6 px en haut : le tanwin était coupé net. Et
+      sous « منتجاتك في », la descendante du ج n'avait que 2 px. D'où
+      2,10 em, qui laisse au moins 9 px d'air à la pire ligne, en haut
+      comme en bas.
+
+   2. L'INTERLIGNE. Il doit séparer les ENCRES, pas les boîtes : la
+      descendante de « والطلب يصلك » plongeait dans la chadda de
+      « مرتّباً » — les deux lignes se touchaient. À 1,13 em, puis même à
+      1,30 em, l'écart restait négatif. À 1,65 em il reste au moins 10 px
+      partout. C'est l'interligne normal d'un arabe vocalisé ; le titre
+      serré d'avant était simplement une faute.
+
+   La marge négative rend l'interligne voulu malgré la boîte élargie ; la
+   translation de 102 % se mesure sur cette boîte, donc la ligne part bien
+   de sous son masque. mesureLignes() revérifie les deux à chaque rendu. */
 .ligne{display:block;overflow:hidden;}
-.ligne > span{display:block;transform:translateY(102%);}
+.ligne > span{display:block;line-height:2.1;transform:translateY(102%);}
+.titre .ligne + .ligne{margin-top:-.45em;}   /* 2,10 − 1,65 d'interligne */
+.sous  .ligne + .ligne{margin-top:-.60em;}   /* 2,10 − 1,50 d'interligne */
 
 /* ── L'appel final ───────────────────────────────────────────────────── */
 #cta{position:absolute;inset:0;z-index:8;opacity:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
-#cta .t{font-family:var(--titre);font-weight:800;font-size:106px;letter-spacing:-.02em;}
+#cta .t{font-family:var(--titre);font-weight:800;font-size:106px;line-height:1.3;
+  letter-spacing:normal;}
 .f45 #cta .t{font-size:84px;}
 #cta .s{margin-top:22px;font-family:var(--corps);font-weight:500;font-size:40px;color:var(--texte-2);}
 .f45 #cta .s{font-size:34px;}
@@ -148,6 +182,24 @@ body.f45{
 .f45 #cta .lien{font-size:34px;padding:24px 46px;margin-top:40px;}
 #cta .note{margin-top:34px;font-family:var(--corps);font-weight:600;font-size:30px;color:var(--texte-2);}
 #cta .filigrane{position:absolute;bottom:150px;opacity:.05;width:460px;}
+
+/* Les comptes, en signature sous l'appel : une seule ligne quand ils
+   portent le même nom — les pictogrammes disent les plateformes, le nom
+   ne se répète pas trois fois. Discrets à dessein : l'appel de cette
+   publicité est le magasin d'essai, pas l'abonnement. */
+#cta .reseaux{margin-top:46px;display:flex;flex-direction:column;align-items:center;gap:18px;}
+#cta .reseaux .trait{width:120px;height:1px;background:var(--trait);}
+.compte{display:flex;align-items:center;gap:16px;}
+.compte .jeu{display:flex;align-items:center;gap:10px;}
+.compte .ic{width:52px;height:52px;border-radius:16px;border:1px solid var(--trait);
+  background:rgba(42,46,57,.5);display:flex;align-items:center;justify-content:center;}
+.compte .ic svg{width:28px;height:28px;}
+.compte .nom{font-family:var(--latin);font-weight:600;font-size:34px;color:var(--texte);
+  direction:ltr;letter-spacing:.01em;}
+.f45 #cta .reseaux{margin-top:36px;gap:14px;}
+.f45 .compte .ic{width:46px;height:46px;border-radius:14px;}
+.f45 .compte .ic svg{width:25px;height:25px;}
+.f45 .compte .nom{font-size:30px;}
 </style>
 </head>
 <body class="f916">
@@ -183,6 +235,7 @@ body.f45{
     <div class="s" id="cta-sous"></div>
     <div class="lien" id="cta-lien"></div>
     <div class="note" id="cta-note"></div>
+    <div class="reseaux" id="cta-reseaux"></div>
   </div>
 
   <div class="pied">
@@ -203,10 +256,18 @@ window.DUREE = 15;
    de / a       : les secondes du plan
    ecran        : la capture montrée, ou null quand le téléphone n'est pas là
    defile       : de quelle hauteur l'écran glisse pendant le plan, en px CSS
-   appui        : seconde où le doigt appuie, le cas échéant             */
+   appui        : seconde où le doigt appuie, le cas échéant
+
+   Les coupes tombent sur la grille de la bande-son : 120 à la minute, donc
+   une mesure toutes les deux secondes et un temps tous les demi-temps. Les
+   quatre premiers plans durent trois secondes — une mesure et demie — le
+   cinquième une mesure et demie de moins, et l'appel final tient la
+   dernière. Résultat : chaque coupe arrive sur une frappe, et l'œil a
+   l'impression que l'image suit la musique. Toute retouche d'une seconde
+   ici doit rester un multiple de 0,5 s, sans quoi le montage décroche.  */
 const PLANS = [
   {
-    de: 0, a: 2.9, ecran: 'catalogue', defile: [0, 0], entree: true,
+    de: 0, a: 3.0, ecran: 'catalogue', defile: [0, 0], entree: true,
     kicker: 'تبيع على انستغرام أو تيك توك؟',
     titre: ['طلباتك <span class="chaud">تضيع</span>', 'بين الرسائل؟'],
     sous: ['مئة رسالة في اليوم، وأنت تكتب المقاس والسعر', 'والعنوان في كل مرّة من جديد.'],
@@ -214,31 +275,31 @@ const PLANS = [
   {
     // La fiche défile jusqu'au bon de commande : le plan suivant reprend
     // exactement là, et le spectateur suit un seul geste d'un bout à l'autre.
-    de: 2.9, a: 6.0, ecran: 'produit', defile: [0, 620],
+    de: 3.0, a: 6.0, ecran: 'produit', defile: [0, 620],
     kicker: 'متجر إلكتروني',
     titre: ['منتجاتك في', '<span class="chaud">صفحة واحدة</span>'],
     sous: ['مرتّبة بالصور والأوصاف، ولكل منتج رابط', 'تضعه في البايو أو ترسله مباشرة.'],
   },
   {
-    de: 6.0, a: 9.2, ecran: 'commande', defile: [120, 470], appui: 8.35,
+    de: 6.0, a: 9.0, ecran: 'commande', defile: [120, 470], appui: 8.0,
     kicker: 'بون الطلب',
     titre: ['الزبون يطلب', '<span class="chaud">بنفسه</span>'],
     sous: ['اسمه، هاتفه، ولايته وبلديته — ويدفع عند الاستلام.', 'بلا حساب، بلا تحميل، بلا محادثة.'],
   },
   {
-    de: 9.2, a: 12.1, ecran: 'registre', defile: [60, 640],
+    de: 9.0, a: 12.0, ecran: 'registre', defile: [60, 640],
     kicker: 'سجلّ الطلبات',
     titre: ['والطلب يصلك', '<span class="chaud">مرتّباً</span>'],
     sous: ['من يُؤكَّد، من يُعاد الاتصال به، من يُرسَل —', 'وينبّهك إذا تكرّر الطلب أو كان الرقم خاطئاً.'],
   },
   {
-    de: 12.1, a: 13.4, ecran: 'chiffres', defile: [40, 330],
+    de: 12.0, a: 13.5, ecran: 'chiffres', defile: [40, 330],
     kicker: 'الأرقام',
     titre: ['وتعرف ما باع', '<span class="chaud">وما رجع</span>'],
     sous: ['دون دفتر ولا جدول.'],
   },
 ];
-const FIN = 13.4;          /* à partir d'ici, l'appel final */
+const FIN = 13.5;          /* à partir d'ici, l'appel final : la dernière mesure */
 
 /* ── Doses de temps ──────────────────────────────────────────────────── */
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -269,6 +330,10 @@ window.prepare = function prepare(donnees) {
   document.getElementById('cta-lien').textContent = d.lien;
   document.getElementById('cta-note').textContent = d.marque.exemple;
   document.getElementById('badge').textContent = d.marque.exemple;
+  // Les comptes, en signature : les pictogrammes et le nom viennent de
+  // data/categories.json, par scripts/social/reseaux.js.
+  document.getElementById('cta-reseaux').innerHTML =
+    `<span class="trait"></span>${lignesComptes(d.marque)}`;
 
   // Le ruban : un segment par plan.
   document.getElementById('ruban').innerHTML = PLANS.map(() => '<i><b></b></i>').join('');
@@ -304,6 +369,94 @@ window.prepare = function prepare(donnees) {
   el.haloA = document.getElementById('halo-a');
   el.haloB = document.getElementById('halo-b');
 };
+
+/**
+ * Mesure chaque ligne de texte et dit ce qui ne va pas, AVANT tout rendu.
+ *
+ * On ne devine rien : pour chaque ligne, le canvas donne l'encre réelle de
+ * ce texte-là, dans cette police et à ce corps — hampes, descendantes,
+ * chadda et tanwin compris. On en déduit trois choses :
+ *
+ *   replie   la ligne est passée à la ligne ; son masque n'en montrerait
+ *            qu'une partie, et du texte manquerait à l'image.
+ *   rogne    l'encre arrive à moins de 5 px du bord de son masque, qui la
+ *            couperait — c'est le défaut des lettres amputées.
+ *   colle    l'encre de cette ligne arrive à moins de 8 px de celle de la
+ *            ligne précédente — c'est le défaut des lignes collées.
+ *
+ * La position de la ligne de base vient des métriques de la police et du
+ * demi-interligne, donc de la même arithmétique que le moteur de rendu.
+ */
+window.mesureLignes = function mesureLignes() {
+  const pinceau = document.createElement('canvas').getContext('2d');
+  const MARGE_MASQUE = 5;
+  const MARGE_LIGNES = 8;
+  const sortie = [];
+  document.querySelectorAll('.plan').forEach((plan, i) => {
+    ['titre', 'sous'].forEach((role) => {
+      let basPrecedent = null;
+      plan.querySelectorAll(`.${role} .ligne`).forEach((masque) => {
+        const sp = masque.firstElementChild;
+        const st = getComputedStyle(sp);
+        const corps = parseFloat(st.fontSize);
+        pinceau.font = `${st.fontWeight} ${corps}px ${st.fontFamily}`;
+        const m = pinceau.measureText(sp.textContent);
+        const boite = parseFloat(st.lineHeight);
+        const r = masque.getBoundingClientRect();
+        // Demi-interligne : l'espace que le moteur répartit de part et
+        // d'autre de la boîte de la police dans la boîte de ligne.
+        const demi = (boite - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+        const base = r.top + demi + m.fontBoundingBoxAscent;
+        const haut = base - m.actualBoundingBoxAscent;
+        const bas = base + m.actualBoundingBoxDescent;
+        const airHaut = haut - r.top;
+        const airBas = r.bottom - bas;
+        const ecart = basPrecedent === null ? null : haut - basPrecedent;
+        sortie.push({
+          plan: i, role,
+          texte: sp.textContent.slice(0, 46),
+          encre: Math.round(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
+          masque: Math.round(boite),
+          airHaut: Math.round(airHaut),
+          airBas: Math.round(airBas),
+          ecart: ecart === null ? null : Math.round(ecart),
+          replie: sp.scrollHeight > boite + 2,
+          rogne: Math.min(airHaut, airBas) < MARGE_MASQUE,
+          colle: ecart !== null && ecart < MARGE_LIGNES,
+        });
+        basPrecedent = bas;
+      });
+    });
+  });
+  return sortie;
+};
+
+/**
+ * Mesure, au milieu de chaque plan, ce qui sépare le bas du bloc de texte
+ * du haut du téléphone. Le texte a le droit de s'approcher, jamais de
+ * mordre : sur l'écran clair de la démo, de l'arabe clair devient illisible.
+ *
+ * La mesure se fait sur l'image posée, donc après les transformations du
+ * téléphone — c'est bien sa position à l'écran qui compte, pas sa position
+ * au repos. Le bas du bloc est celui des masques, plus bas que l'encre :
+ * la marge annoncée est donc prudente de quelques pixels.
+ */
+window.mesureCadre = function mesureCadre() {
+  const sortie = [];
+  const tel = document.getElementById('tel');
+  PLANS.forEach((p, i) => {
+    window.image((p.de + p.a) / 2);
+    const bloc = document.querySelectorAll('.plan')[i].getBoundingClientRect();
+    const t = tel.getBoundingClientRect();
+    sortie.push({ plan: i, air: Math.round(t.top - bloc.bottom) });
+  });
+  return sortie;
+};
+
+// Les outils de rendu lisent la minuterie dans la page : elle n'est écrite
+// qu'ici.
+window.PLANS = PLANS;
+window.FIN = FIN;
 
 window.image = function image(t) {
   // ── Le fond dérive lentement : l'image n'est jamais tout à fait figée ──
