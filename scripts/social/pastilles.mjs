@@ -99,44 +99,127 @@ if (fautes) {
   process.exit(1);
 }
 
-// Le mode d'emploi, à côté des images : l'ordre compte, et il n'est pas évident.
-const mode = [
-  '# Les pastilles à la une — mode d\'emploi',
+// Le guide, écrit à côté des images. Il sort des mêmes données qu'elles :
+// une correction dans data/stories.json se retrouve dans les deux, et le
+// texte du guide ne peut pas mentir sur ce que montre l'image.
+
+/** Ce que dit une story, en une ou deux lignes, pour le tableau du guide. */
+function resume(s, marque) {
+  switch (s.type) {
+    case 'titre': return [s.kicker && `*${s.kicker}*`, `**${s.titre}**`, s.sous]
+      .filter(Boolean).join(' — ');
+    case 'liste': return `**${s.titre}** — ${s.points.join(' · ')}`;
+    case 'service': return `**${s.nom}** — ${s.ligne}`;
+    case 'etape': return `**${s.numero}. ${s.titre}** — ${s.ligne}`;
+    case 'question': return `**${s.q}** — ${s.r}`;
+    case 'comptes': return `**${s.titre}** — ${marque.reseaux.map((r) => r.compte)
+      .filter((c, i, t) => t.indexOf(c) === i).join(' · ')}`;
+    case 'site': return `**${s.titre}** — ${marque.site}, avec son QR`;
+    default: return s.type;
+  }
+}
+
+const ordre = [...cibles].reverse();
+const guide = [
+  '# Les pastilles à la une — tout, dans un seul fichier',
   '',
-  'Les images sont prêtes. L\'ordre ci-dessous n\'est pas un conseil : Instagram',
-  'ne permet pas de faire autrement.',
+  `${total} images dans ce dossier : ${cibles.length} couvertures et `
+  + `${total - cibles.length} stories. Elles sortent du même gabarit que les`,
+  'carrousels et les reels — mêmes polices, mêmes six couleurs, pictogrammes',
+  'au trait. Aucune image de banque, aucun prix, aucun avis de client, et tout',
+  'exemple visuel porte « مثال توضيحي ».',
   '',
-  '## Pour chaque pastille',
+  '---',
   '',
-  '1. Publiez les stories `01.png`, `02.png`… **dans l\'ordre**.',
-  '2. Ouvrez votre profil → **Nouveau** (le `+` sous la bio).',
+  '## 1. Avant de créer quoi que ce soit',
+  '',
+  'Deux choses se règlent **d\'abord**, parce qu\'elles touchent tout le profil :',
+  '',
+  '1. **L\'étiquette « AI-generated profile »** sous votre nom. Elle dit au',
+  '   visiteur que le compte n\'est pas celui d\'un vrai studio, et elle voyage',
+  '   sur tout ce que le compte publie. Voir `posts/_pub/profil-instagram.md`.',
+  '2. **La bio, la catégorie et le lien** — le texte prêt à coller est dans le',
+  '   même fichier.',
+  '',
+  'Une pastille posée sur un profil qui n\'est pas réglé ne sert à rien.',
+  '',
+  '---',
+  '',
+  '## 2. L\'ordre de création — il n\'est pas négociable',
+  '',
+  'Instagram remonte en tête la pastille **modifiée en dernier**. Faites-les',
+  `donc dans l'ordre ci-dessous, et **${ordre[ordre.length - 1].nom} en dernier** :`,
+  'c\'est elle qui doit rester la première que l\'on voit.',
+  '',
+  '| Ordre | Dossier | Nom à écrire | Stories |',
+  '|---|---|---|---|',
+  ...ordre.map((p, i) => `| ${i + 1} | \`${p.id}\` | ${p.nom} | ${p.stories.length} |`),
+  '',
+  '---',
+  '',
+  '## 3. La manœuvre, pour chaque pastille',
+  '',
+  'Une pastille **ne se crée pas vide** : Instagram exige une story qui existe',
+  'déjà, et c\'est elle qu\'on range dedans. D\'où cet ordre :',
+  '',
+  '1. Publiez `01.png`, `02.png`… **dans l\'ordre**, en stories.',
+  '2. Profil → **Nouveau** (le `+` sous la bio).',
   '3. Choisissez ces stories, **dans le même ordre**, puis **Suivant**.',
-  '4. Écrivez le nom exact de la pastille (tableau ci-dessous).',
+  '4. Écrivez le nom exact de la pastille (tableau ci-dessus).',
   '5. **Modifier la couverture → Importer depuis la galerie** → `couverture.png`.',
   '',
-  '## L\'ordre des pastilles',
+  'Les stories disparaissent du profil après 24 h, mais **restent dans la',
+  'pastille**. Vous pouvez donc tout publier le même soir.',
   '',
-  'La pastille modifiée en dernier passe en tête. Faites-les donc dans cet',
-  'ordre-ci, et **`ابدأ من هنا` en dernier** : c\'est elle qui doit rester la',
-  'première que l\'on voit.',
+  '---',
   '',
-  '| Ordre de création | Dossier | Nom à écrire | Stories |',
-  '|---|---|---|---|',
-  ...[...cibles].reverse().map((p, i) =>
-    `| ${i + 1} | \`${p.id}\` | ${p.nom} | ${p.stories.length} |`),
+  '## 4. Ce que chaque image dit',
   '',
-  '## Deux choses à ne pas faire',
+  'À relire avant de publier : c\'est le texte exact qui est gravé dans le PNG.',
   '',
-  '- **Ne créez pas une pastille à moins de trois stories** : un cercle presque',
-  '  vide se lit comme un compte abandonné.',
-  '- **Ne recadrez pas les couvertures.** Le pictogramme est déjà centré sur le',
-  '  cercle qu\'Instagram découpe ; tout recadrage le décale.',
+  ...cibles.flatMap((p) => [
+    `### ${p.nom} — \`${p.id}\``,
+    '',
+    `Couverture : \`${p.id}/couverture.png\``,
+    '',
+    '| Fichier | Ce qu\'elle dit |',
+    '|---|---|',
+    ...p.stories.map((s, i) =>
+      `| \`${String(i + 1).padStart(2, '0')}.png\` | ${resume(s, donnees.marque)} |`),
+    '',
+  ]),
+  '---',
   '',
-  'Les textes vivent dans `data/stories.json`. Une correction s\'y écrit, puis',
-  '`npm run pastilles` refait les images.',
+  '## 5. Trois choses à ne pas faire',
+  '',
+  '- **Ne créez pas une pastille à moins de trois stories.** Un cercle presque',
+  '  vide se lit comme un compte abandonné — pire que pas de cercle du tout.',
+  '- **Ne recadrez pas les couvertures.** Instagram découpe un cercle dans le',
+  '  carré central ; le pictogramme y est déjà centré, tout recadrage le décale.',
+  '- **N\'ajoutez pas de pastille « آراء الزبائن » ni « الأسعار ».** Pas de',
+  '  client encore, et inventer un avis est interdit par vos propres règles ;',
+  '  les prix ne s\'affichent nulle part, c\'est la décision du départ.',
+  '',
+  '---',
+  '',
+  '## 6. Corriger un texte',
+  '',
+  'Les textes vivent dans `data/stories.json`, et nulle part ailleurs. On y',
+  'écrit la correction, puis :',
+  '',
+  '```',
+  'npm run pastilles',
+  '```',
+  '',
+  'Les images **et ce guide** sont refaits ensemble : ils ne peuvent pas',
+  'diverger. Pour une seule pastille : `npm run pastilles -- 02`.',
+  '',
+  'Le rendu s\'arrête de lui-même si un texte mord les zones mortes d\'Instagram',
+  '— la barre de progression en haut, « répondre » en bas.',
   '',
 ].join('\r\n');
-await fs.writeFile(path.join(SORTIE, 'LISEZ-MOI.md'), mode);
+
+await fs.writeFile(path.join(SORTIE, 'LISEZ-MOI.md'), guide);
 
 console.log(`\n${total} images — 1080 × 1920. Le mode d'emploi est dans `
   + 'posts/_stories/LISEZ-MOI.md : l\'ordre de création compte.');
