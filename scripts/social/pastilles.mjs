@@ -40,6 +40,12 @@ const logo = `data:image/png;base64,${(await fs.readFile(path.join(RACINE, 'asse
 const qr = await QRCode.toString(`https://${donnees.marque.site}`, {
   type: 'svg', margin: 0, color: { dark: '#14161c', light: '#0000' },
 });
+/* La pastille « أمثلة » envoie vers la démo, pas vers la racine : son QR
+   doit mener là où le texte dit qu'il mène. */
+const LIEN_DEMO = `${donnees.marque.site}/demo/boutique`;
+const qrDemo = await QRCode.toString(`https://${LIEN_DEMO}`, {
+  type: 'svg', margin: 0, color: { dark: '#14161c', light: '#0000' },
+});
 
 const filtres = process.argv.slice(2);
 const cibles = filtres.length
@@ -63,7 +69,7 @@ for (const pastille of cibles) {
   await fs.mkdir(dossier, { recursive: true });
 
   // La couverture : un pictogramme, centré dans le disque.
-  await page.evaluate((d) => window.poser(d), { marque: donnees.marque, pastille, story: null, qr, logo });
+  await page.evaluate((d) => window.poser(d), { marque: donnees.marque, pastille, story: null, qr, qrDemo, logo });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(dossier, 'couverture.png'), animations: 'disabled' });
   total += 1;
@@ -71,7 +77,7 @@ for (const pastille of cibles) {
   // Les stories, dans l'ordre de publication.
   for (const [index, story] of pastille.stories.entries()) {
     await page.evaluate((d) => window.poser(d), {
-      marque: donnees.marque, pastille, story, index, qr, logo,
+      marque: donnees.marque, pastille, story, index, qr, qrDemo, logo,
     });
     await page.evaluate(() => document.fonts.ready);
 
@@ -111,21 +117,28 @@ function resume(s, marque) {
       .filter(Boolean).join(' — ');
     case 'liste': return `**${s.titre}** — ${s.points.join(' · ')}`;
     case 'service': return `**${s.nom}** — ${s.ligne}`;
+    case 'capture': return `**${s.nom}** — ${s.ligne} *(capture réelle de `
+      + `la démo : ${s.fichier})*`;
     case 'etape': return `**${s.numero}. ${s.titre}** — ${s.ligne}`;
     case 'question': return `**${s.q}** — ${s.r}`;
     case 'comptes': return `**${s.titre}** — ${marque.reseaux.map((r) => r.compte)
       .filter((c, i, t) => t.indexOf(c) === i).join(' · ')}`;
-    case 'site': return `**${s.titre}** — ${marque.site}, avec son QR`;
+    case 'site': return `**${s.titre}** — ${s.lien || marque.site}, avec son QR`;
     default: return s.type;
   }
 }
 
-const ordre = [...cibles].reverse();
+/* Le guide décrit TOUTES les pastilles, même quand on n'en rend qu'une :
+   `npm run pastilles -- 03` ne doit pas laisser derrière lui un guide qui
+   n'en connaît plus qu'une seule. Seules les images et les ZIP suivent le
+   filtre. */
+const ordre = [...pastilles].reverse();
 const guide = [
   '# Les pastilles à la une — tout, dans un seul fichier',
   '',
-  `${total} images dans ce dossier : ${cibles.length} couvertures et `
-  + `${total - cibles.length} stories. Elles sortent du même gabarit que les`,
+  `${pastilles.length} couvertures et `
+  + `${pastilles.reduce((n, p) => n + p.stories.length, 0)} stories dans ce `
+  + 'dossier. Elles sortent du même gabarit que les',
   'carrousels et les reels — mêmes polices, mêmes six couleurs, pictogrammes',
   'au trait. Aucune image de banque, aucun prix, aucun avis de client, et tout',
   'exemple visuel porte « مثال توضيحي ».',
@@ -178,7 +191,7 @@ const guide = [
   '',
   'À relire avant de publier : c\'est le texte exact qui est gravé dans le PNG.',
   '',
-  ...cibles.flatMap((p) => [
+  ...pastilles.flatMap((p) => [
     `### ${p.nom} — \`${p.id}\``,
     '',
     `Couverture : \`${p.id}/couverture.png\``,
@@ -229,6 +242,7 @@ await fs.writeFile(path.join(SORTIE, 'LISEZ-MOI.md'), guide);
    Les noms dans l'archive restent latins — un nom arabe de fichier survit
    mal au passage d'un téléphone à l'autre. */
 for (const [rang, p] of ordre.entries()) {
+  if (!cibles.includes(p)) continue;
   const dossier = path.join(SORTIE, p.id);
   const numero = (i) => String(i + 1).padStart(2, '0');
   const fiche = [

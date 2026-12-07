@@ -217,6 +217,30 @@ const VUES = {
     <div class="scene">${telephone(d, s.maquette)}</div>
     <p class="sous">${s.ligne}</p></div>`,
 
+  /* Une capture RÉELLE de la démo Nadâ, dans le téléphone. La page fait
+     390 × 1500 ; à la largeur canonique de l'écran elle en fait 1400 de
+     haut, donc `defile` dit quelle bande montrer. Ce sont de vraies
+     photographies d'un site en ligne, pas une maquette : c'est toute la
+     différence entre cette pastille et « خدماتنا ». */
+  capture: (d, s) => {
+    const k = (430 - 26) / 364;
+    return `<div class="corps" style="gap:40px">
+      <div class="kicker"><span>${s.nom}</span></div>
+      <div class="scene">
+        <div class="tel" style="width:430px;transform:rotateY(-13deg) rotateX(4deg) rotateZ(1deg)">
+          <div class="encoche"></div>
+          <div class="ecran" style="height:${Math.round(620 * k)}px">
+            <div class="zoom" style="transform:scale(${k.toFixed(4)})">
+              <img src="/assets/demo/${s.fichier}.png"
+                   style="width:364px;display:block;transform:translateY(-${s.defile}px)">
+            </div>
+          </div>
+        </div>
+        <div class="badge-ex" style="left:22px;bottom:16px">${d.marque.exemple}</div>
+      </div>
+      <p class="sous">${s.ligne}</p></div>`;
+  },
+
   etape: (d, s) => `<div class="corps" style="gap:34px">
     <span class="numero">${s.numero}</span>
     <div class="trait-corail"></div>
@@ -231,10 +255,12 @@ const VUES = {
     <h2 class="titre-l">${s.titre}</h2>
     <div class="liste">${lignesComptes(d.marque)}</div></div>`,
 
+  /* `lien` pointe ailleurs que la racine — la démo, par exemple — et le QR
+     qui l'accompagne est calculé pour cette adresse-là, pas pour une autre. */
   site: (d, s) => `<div class="corps" style="gap:46px">
     <h2 class="titre-l">${s.titre}</h2>
-    <div class="carte-qr">${d.qr}</div>
-    <div class="liste">${ligneSite(d.marque)}</div>
+    <div class="carte-qr">${s.lien ? d.qrDemo : d.qr}</div>
+    <div class="liste">${ligneSite(s.lien ? { site: s.lien } : d.marque)}</div>
     <p class="sous">${s.sous}</p></div>`,
 };
 

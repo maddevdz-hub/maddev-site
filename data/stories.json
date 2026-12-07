@@ -1,6 +1,5 @@
 {
   "_note": "Les six pastilles à la une d'Instagram et les stories qui les remplissent. Aucun prix, aucun chiffre, aucun avis de client : tout exemple visuel porte « مثال توضيحي ». Les services sont ceux du tableau de data/categories.json, et pas d'autres. Rendu par scripts/social/pastilles.mjs.",
-
   "pastilles": [
     {
       "id": "01-ici",
@@ -45,94 +44,209 @@
         }
       ]
     },
-
     {
       "id": "02-services",
       "nom": "خدماتنا",
       "icone": "grille",
       "stories": [
-        { "type": "service", "nom": "موقع تعريفي", "icone": "maison", "maquette": "recherche",
-          "ligne": "من أنتم، أين أنتم، وكيف يصل إليكم الزبون." },
-        { "type": "service", "nom": "متجر إلكتروني", "icone": "sac", "maquette": "boutique",
-          "ligne": "منتجاتك في صفحات، والطلب بالدفع عند الاستلام." },
-        { "type": "service", "nom": "صفحة منتج", "icone": "colis", "maquette": "produit",
-          "ligne": "صفحة واحدة لإعلان واحد، برابط تضعه في البايو." },
-        { "type": "service", "nom": "قائمة QR", "icone": "assiette", "maquette": "menu",
-          "ligne": "قائمتك على رمز، يمسحه الزبون من الطاولة." },
-        { "type": "service", "nom": "المواعيد", "icone": "ciseaux", "maquette": "rendezvous",
-          "ligne": "الزبون يحجز بنفسه، والتذكير يصله قبل الموعد." },
-        { "type": "service", "nom": "التسجيل", "icone": "livre", "maquette": "inscriptions",
-          "ligne": "استمارة واحدة، والتسجيلات مرتّبة حسب الأفواج." },
-        { "type": "service", "nom": "دعوة رقمية", "icone": "anneaux", "maquette": "invitation",
-          "ligne": "دعوة تُرسَل برابط، والحضور يؤكّدون بضغطة." },
-        { "type": "service", "nom": "موقع عروض", "icone": "voiture", "maquette": "annonces-auto",
-          "ligne": "إعلاناتك في مكان واحد باسمك، لا بين إعلانات غيرك." },
-        { "type": "service", "nom": "تطبيق", "icone": "ampoule", "maquette": "application",
-          "ligne": "يُثبَّت على الهاتف ويفتح بلا متصفّح — أندرويد وآيفون." },
-        { "type": "service", "nom": "شعار", "icone": "etincelle", "maquette": "identite",
-          "ligne": "شعار وألوان وخطوط، تُستعمل في كلّ ما تنشره." }
+        {
+          "type": "service",
+          "nom": "موقع تعريفي",
+          "icone": "maison",
+          "maquette": "recherche",
+          "ligne": "من أنتم، أين أنتم، وكيف يصل إليكم الزبون."
+        },
+        {
+          "type": "service",
+          "nom": "متجر إلكتروني",
+          "icone": "sac",
+          "maquette": "boutique",
+          "ligne": "منتجاتك في صفحات، والطلب بالدفع عند الاستلام."
+        },
+        {
+          "type": "service",
+          "nom": "صفحة منتج",
+          "icone": "colis",
+          "maquette": "produit",
+          "ligne": "صفحة واحدة لإعلان واحد، برابط تضعه في البايو."
+        },
+        {
+          "type": "service",
+          "nom": "قائمة QR",
+          "icone": "assiette",
+          "maquette": "menu",
+          "ligne": "قائمتك على رمز، يمسحه الزبون من الطاولة."
+        },
+        {
+          "type": "service",
+          "nom": "المواعيد",
+          "icone": "ciseaux",
+          "maquette": "rendezvous",
+          "ligne": "الزبون يحجز بنفسه، والتذكير يصله قبل الموعد."
+        },
+        {
+          "type": "service",
+          "nom": "التسجيل",
+          "icone": "livre",
+          "maquette": "inscriptions",
+          "ligne": "استمارة واحدة، والتسجيلات مرتّبة حسب الأفواج."
+        },
+        {
+          "type": "service",
+          "nom": "دعوة رقمية",
+          "icone": "anneaux",
+          "maquette": "invitation",
+          "ligne": "دعوة تُرسَل برابط، والحضور يؤكّدون بضغطة."
+        },
+        {
+          "type": "service",
+          "nom": "موقع عروض",
+          "icone": "voiture",
+          "maquette": "annonces-auto",
+          "ligne": "إعلاناتك في مكان واحد باسمك، لا بين إعلانات غيرك."
+        },
+        {
+          "type": "service",
+          "nom": "تطبيق",
+          "icone": "ampoule",
+          "maquette": "application",
+          "ligne": "يُثبَّت على الهاتف ويفتح بلا متصفّح — أندرويد وآيفون."
+        },
+        {
+          "type": "service",
+          "nom": "شعار",
+          "icone": "etincelle",
+          "maquette": "identite",
+          "ligne": "شعار وألوان وخطوط، تُستعمل في كلّ ما تنشره."
+        }
       ]
     },
-
     {
       "id": "03-exemples",
-      "nom": "أمثلة",
+      "nom": "متجر ندى",
       "icone": "ecran",
       "stories": [
-        { "type": "titre", "kicker": "ما نعرضه هنا", "titre": "نماذج من صنعنا",
-          "sous": "ليست أعمال زبائن. كلّ شاشة تحمل «مثال توضيحي»." },
-        { "type": "service", "nom": "متجر بالدفع عند الاستلام", "icone": "sac", "maquette": "boutique",
-          "ligne": "الزبون يختار، ويملأ اسمه وولايته، ويدفع عند الاستلام." },
-        { "type": "service", "nom": "صفحة منتج", "icone": "colis", "maquette": "produit",
-          "ligne": "اسم ورقم وولاية في خانات — فيصلك الطلب مكتملًا." },
-        { "type": "service", "nom": "حجز موعد", "icone": "ciseaux", "maquette": "rendezvous",
-          "ligne": "اليوم والساعة أمام الزبون، فيختار بنفسه." },
-        { "type": "service", "nom": "تطبيق على الهاتف", "icone": "ampoule", "maquette": "application",
-          "ligne": "أيقونة على الشاشة، تفتح مباشرة بلا متصفّح." }
-      ]
+        {
+          "type": "titre",
+          "kicker": "مثال توضيحي",
+          "titre": "متجر ندى",
+          "sous": "متجر تجريبي من صنعنا، مفتوح الآن على موقعنا. ليس صورة — افتحه وجرّب الطلب بنفسك."
+        },
+        {
+          "type": "capture",
+          "nom": "الكتالوج",
+          "fichier": "catalogue",
+          "defile": 120,
+          "ligne": "كلّ المنتجات في صفحة واحدة، مرتّبة بالفئات."
+        },
+        {
+          "type": "capture",
+          "nom": "صفحة المنتج",
+          "fichier": "produit",
+          "defile": 240,
+          "ligne": "صورة ووصف وخيارات، ولها رابط تضعه في البايو."
+        },
+        {
+          "type": "capture",
+          "nom": "الطلب",
+          "fichier": "commande",
+          "defile": 300,
+          "ligne": "الاسم والهاتف والولاية والبلدية، والدفع عند الاستلام."
+        },
+        {
+          "type": "capture",
+          "nom": "سجلّ الطلبات",
+          "fichier": "registre",
+          "defile": 340,
+          "ligne": "يصلك الطلب مرتّباً: من يُؤكَّد، من يُعاد الاتصال به، من يُرسَل."
+        },
+        {
+          "type": "site",
+          "titre": "جرّبه بنفسك",
+          "lien": "maddev.dev/demo/boutique",
+          "sous": "امسح الرمز، واطلب كأنّك زبون. لن يصل الطلب إلى أحد."
+        }
+      ],
+      "note": "Des captures RÉELLES de la démo en ligne — c est ce qui distingue cette pastille de « خدماتنا », qui montre des maquettes."
     },
-
     {
       "id": "04-methode",
       "nom": "كيف نعمل",
       "icone": "chemin",
       "stories": [
-        { "type": "etape", "numero": "1", "titre": "نتكلّم",
-          "ligne": "نسمع منك: ماذا تبيع، ولمن، وما الذي يضيع اليوم." },
-        { "type": "etape", "numero": "2", "titre": "نجهّز",
-          "ligne": "نكتب المحتوى ونصمّم الصفحات، ونعرضها عليك قبل البرمجة." },
-        { "type": "etape", "numero": "3", "titre": "تراجع",
-          "ligne": "تجرّبه بنفسك على هاتفك، وتطلب ما تريد تغييره." },
-        { "type": "etape", "numero": "4", "titre": "يُسلَّم",
-          "ligne": "يُنشر باسمك ونطاقك، ونشرح لك كيف تعدّله بنفسك." }
+        {
+          "type": "etape",
+          "numero": "1",
+          "titre": "نتكلّم",
+          "ligne": "نسمع منك: ماذا تبيع، ولمن، وما الذي يضيع اليوم."
+        },
+        {
+          "type": "etape",
+          "numero": "2",
+          "titre": "نجهّز",
+          "ligne": "نكتب المحتوى ونصمّم الصفحات، ونعرضها عليك قبل البرمجة."
+        },
+        {
+          "type": "etape",
+          "numero": "3",
+          "titre": "تراجع",
+          "ligne": "تجرّبه بنفسك على هاتفك، وتطلب ما تريد تغييره."
+        },
+        {
+          "type": "etape",
+          "numero": "4",
+          "titre": "يُسلَّم",
+          "ligne": "يُنشر باسمك ونطاقك، ونشرح لك كيف تعدّله بنفسك."
+        }
       ]
     },
-
     {
       "id": "05-questions",
       "nom": "أسئلة",
       "icone": "question",
       "stories": [
-        { "type": "question", "q": "كم يأخذ من وقت؟",
-          "r": "يختلف حسب ما تطلب. نقول لك المدّة قبل أن نبدأ، ونلتزم بها." },
-        { "type": "question", "q": "هل يظهر في جوجل؟",
-          "r": "نبنيه ليُقرأ: عنوان لكلّ صفحة، ونصّ حقيقي، وسرعة على الهاتف." },
-        { "type": "question", "q": "هل أعدّله بنفسي؟",
-          "r": "ما يتغيّر كثيرًا نضعه في لوحة تعدّلها بنفسك، ونشرح لك كيف." },
-        { "type": "question", "q": "وماذا بعد التسليم؟",
-          "r": "الموقع لك: نطاقك وحسابك. ونبقى معك للأسئلة والتعديلات." }
+        {
+          "type": "question",
+          "q": "كم يأخذ من وقت؟",
+          "r": "يختلف حسب ما تطلب. نقول لك المدّة قبل أن نبدأ، ونلتزم بها."
+        },
+        {
+          "type": "question",
+          "q": "هل يظهر في جوجل؟",
+          "r": "نبنيه ليُقرأ: عنوان لكلّ صفحة، ونصّ حقيقي، وسرعة على الهاتف."
+        },
+        {
+          "type": "question",
+          "q": "هل أعدّله بنفسي؟",
+          "r": "ما يتغيّر كثيرًا نضعه في لوحة تعدّلها بنفسك، ونشرح لك كيف."
+        },
+        {
+          "type": "question",
+          "q": "وماذا بعد التسليم؟",
+          "r": "الموقع لك: نطاقك وحسابك. ونبقى معك للأسئلة والتعديلات."
+        }
       ]
     },
-
     {
       "id": "06-contact",
       "nom": "تواصل",
       "icone": "envoi",
       "stories": [
-        { "type": "titre", "kicker": "متى شئت", "titre": "راسلنا في الخاص",
-          "sous": "نجهّز لك عرضًا يناسب نشاطك." },
-        { "type": "comptes", "titre": "حساباتنا" },
-        { "type": "site", "titre": "الموقع", "sous": "امسح الرمز، أو اكتب العنوان." }
+        {
+          "type": "titre",
+          "kicker": "متى شئت",
+          "titre": "راسلنا في الخاص",
+          "sous": "نجهّز لك عرضًا يناسب نشاطك."
+        },
+        {
+          "type": "comptes",
+          "titre": "حساباتنا"
+        },
+        {
+          "type": "site",
+          "titre": "الموقع",
+          "sous": "امسح الرمز، أو اكتب العنوان."
+        }
       ]
     }
   ]

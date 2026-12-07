@@ -1,6 +1,6 @@
 # Les pastilles à la une — tout, dans un seul fichier
 
-36 images dans ce dossier : 6 couvertures et 30 stories. Elles sortent du même gabarit que les
+6 couvertures et 31 stories dans ce dossier. Elles sortent du même gabarit que les
 carrousels et les reels — mêmes polices, mêmes six couleurs, pictogrammes
 au trait. Aucune image de banque, aucun prix, aucun avis de client, et tout
 exemple visuel porte « مثال توضيحي ».
@@ -32,7 +32,7 @@ c'est elle qui doit rester la première que l'on voit.
 | 1 | `06-contact` | تواصل | 3 |
 | 2 | `05-questions` | أسئلة | 4 |
 | 3 | `04-methode` | كيف نعمل | 4 |
-| 4 | `03-exemples` | أمثلة | 5 |
+| 4 | `03-exemples` | متجر ندى | 6 |
 | 5 | `02-services` | خدماتنا | 10 |
 | 6 | `01-ici` | ابدأ من هنا | 4 |
 
@@ -86,17 +86,18 @@ Couverture : `02-services/couverture.png`
 | `09.png` | **تطبيق** — يُثبَّت على الهاتف ويفتح بلا متصفّح — أندرويد وآيفون. |
 | `10.png` | **شعار** — شعار وألوان وخطوط، تُستعمل في كلّ ما تنشره. |
 
-### أمثلة — `03-exemples`
+### متجر ندى — `03-exemples`
 
 Couverture : `03-exemples/couverture.png`
 
 | Fichier | Ce qu'elle dit |
 |---|---|
-| `01.png` | *ما نعرضه هنا* — **نماذج من صنعنا** — ليست أعمال زبائن. كلّ شاشة تحمل «مثال توضيحي». |
-| `02.png` | **متجر بالدفع عند الاستلام** — الزبون يختار، ويملأ اسمه وولايته، ويدفع عند الاستلام. |
-| `03.png` | **صفحة منتج** — اسم ورقم وولاية في خانات — فيصلك الطلب مكتملًا. |
-| `04.png` | **حجز موعد** — اليوم والساعة أمام الزبون، فيختار بنفسه. |
-| `05.png` | **تطبيق على الهاتف** — أيقونة على الشاشة، تفتح مباشرة بلا متصفّح. |
+| `01.png` | *مثال توضيحي* — **متجر ندى** — متجر تجريبي من صنعنا، مفتوح الآن على موقعنا. ليس صورة — افتحه وجرّب الطلب بنفسك. |
+| `02.png` | **الكتالوج** — كلّ المنتجات في صفحة واحدة، مرتّبة بالفئات. *(capture réelle de la démo : catalogue)* |
+| `03.png` | **صفحة المنتج** — صورة ووصف وخيارات، ولها رابط تضعه في البايو. *(capture réelle de la démo : produit)* |
+| `04.png` | **الطلب** — الاسم والهاتف والولاية والبلدية، والدفع عند الاستلام. *(capture réelle de la démo : commande)* |
+| `05.png` | **سجلّ الطلبات** — يصلك الطلب مرتّباً: من يُؤكَّد، من يُعاد الاتصال به، من يُرسَل. *(capture réelle de la démo : registre)* |
+| `06.png` | **جرّبه بنفسك** — maddev.dev/demo/boutique, avec son QR |
 
 ### كيف نعمل — `04-methode`
 
