@@ -19,7 +19,12 @@ première que l'on voit.
 
 | Ordre de création | Dossier | Nom à écrire | Stories |
 |---|---|---|---|
-| 1 | `04-methode` | كيف نعمل | 4 |
+| 1 | `06-contact` | تواصل | 3 |
+| 2 | `05-questions` | أسئلة | 4 |
+| 3 | `04-methode` | كيف نعمل | 4 |
+| 4 | `03-exemples` | أمثلة | 5 |
+| 5 | `02-services` | خدماتنا | 10 |
+| 6 | `01-ici` | ابدأ من هنا | 4 |
 
 ## Deux choses à ne pas faire
 

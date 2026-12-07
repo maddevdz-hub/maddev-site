@@ -67,7 +67,7 @@ const ECRANS = {
         <span class="ui-puce">ديكور</span></div>
       <div class="ui-grille">${fiche('اسم المنتج','المقاس واللون')}${fiche('اسم المنتج','المقاس واللون')}
         ${fiche('اسم المنتج','المقاس واللون')}${fiche('اسم المنتج','المقاس واللون')}</div>
-      <div class="ui-bouton">تواصل عبر واتساب</div>
+      <div class="ui-bouton">تواصل معنا</div>
     </div></div>`,
 
   produit: () => `<div class="ui">${entete('صفحة المنتج')}
@@ -151,7 +151,7 @@ const ECRANS = {
       ${rangee('عنوان العرض','الولاية · عدد الغرف')}
       ${rangee('عنوان العرض','الولاية · عدد الغرف')}
       ${rangee('عنوان العرض','الولاية · عدد الغرف')}
-      <div class="ui-bouton">تواصل عبر واتساب</div>
+      <div class="ui-bouton">اطلب معاينة</div>
     </div></div>`,
 
   'annonces-auto': () => `<div class="ui">${entete('عروض السيارات')}
