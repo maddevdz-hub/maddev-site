@@ -46,7 +46,8 @@
 .ui-tete .m b{font-family:var(--corps);font-weight:700;font-size:21px;color:var(--texte);}
 .ui-tete .pts{display:flex;gap:5px;}
 .ui-tete .pts i{width:5px;height:5px;border-radius:50%;background:var(--texte-2);display:block;}
-.ui-corps{padding:12px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;}
+.ui-corps{padding:12px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;
+  overflow:hidden;}
 .ui-photo{border-radius:20px;position:relative;overflow:hidden;flex:0 0 auto;
   background:
     radial-gradient(60% 60% at 68% 32%,rgba(255,138,95,.46),transparent 72%),
@@ -77,6 +78,12 @@
   font-weight:600;font-size:18px;color:var(--texte-2);white-space:nowrap;}
 .ui-puce.on{background:var(--degrade);border-color:transparent;color:var(--fond);}
 .ui-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+/* L'écran boutique porte, en plus de la grille, la ligne « الدفع عند
+   الاستلام », le bouton ET la barre de pied : il dépassait les 620 px
+   canoniques de 20 px, et son bouton se posait par-dessus « السلّة ».
+   Deux vignettes plus courtes rendent 26 px. npm run verifie:ecrans
+   mesure les treize écrans et refuse le moindre dépassement. */
+.ui-grille.serre .ui-carte .ui-photo{height:58px;}
 .ui-carte{border:1px solid var(--trait);border-radius:16px;padding:9px;
   display:flex;flex-direction:column;gap:8px;}
 .ui-carte .ui-photo{height:82px;}
@@ -89,7 +96,7 @@
 .ui-rangee .t b{font-weight:700;font-size:19px;color:var(--texte);}
 .ui-rangee .t span{font-weight:500;font-size:16px;color:var(--texte-2);}
 .ui-rangee .fin{font-weight:700;font-size:16px;color:var(--texte-2);white-space:nowrap;}
-.ui-qr{width:152px;height:152px;margin:2px auto;background:var(--texte);border-radius:16px;padding:10px;flex:0 0 auto;}
+.ui-qr{width:140px;height:140px;margin:2px auto;background:var(--texte);border-radius:16px;padding:10px;flex:0 0 auto;}
 .ui-qr svg{width:100%;height:100%;display:block;}
 .ui-compte{display:flex;gap:8px;flex:0 0 auto;}
 .ui-compte div{flex:1;border:1px solid var(--trait);border-radius:14px;padding:9px 0;text-align:center;

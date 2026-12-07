@@ -33,6 +33,8 @@
     "pub:apercu": "node scripts/social/apercu-pub.mjs",
     "son": "node scripts/social/bande-son.mjs",
     "couvertures": "node scripts/social/couvertures.mjs",
+    "pastilles": "node scripts/social/pastilles.mjs",
+    "verifie:ecrans": "node scripts/social/verifie-ecrans.mjs",
     "archive": "node scripts/social/archive.mjs"
   },
   "engines": {

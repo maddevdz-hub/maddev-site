@@ -86,7 +86,7 @@ const ECRANS = {
     <div class="ui-corps">
       <div class="ui-puces"><span class="ui-puce on">جديد</span><span class="ui-puce">ملابس</span>
         <span class="ui-puce">تجميل</span></div>
-      <div class="ui-grille">${fiche('اسم المنتج','المقاس واللون')}${fiche('اسم المنتج','المقاس واللون')}
+      <div class="ui-grille serre">${fiche('اسم المنتج','المقاس واللون')}${fiche('اسم المنتج','المقاس واللون')}
         ${fiche('اسم المنتج','المقاس واللون')}${fiche('اسم المنتج','المقاس واللون')}</div>
       <div class="ui-cod"><i>${coche()}</i>الدفع عند الاستلام</div>
       <div class="ui-bouton">أكّد الطلب</div>

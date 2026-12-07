@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MADDEV — gabarit des pastilles et des stories</title>
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="interface.css">
+<!--
+  Gabarit des six pastilles « à la une » d'Instagram et des stories qui les
+  remplissent — 1080 × 1920, RTL.
+
+  scripts/social/pastilles.mjs ouvre ce fichier, attend document.fonts.ready,
+  puis appelle pour chaque image :
+
+      window.poser({ marque, pastille, story, qr, logo })
+
+  story vaut null pour la couverture de la pastille.
+
+  Deux zones mortes à respecter, et elles commandent toute la mise en page :
+    — en haut, Instagram pose la barre de progression et l'en-tête du compte ;
+    — en bas, la barre « répondre ».
+  Le texte vit donc entre 260 px et 1680 px. Rien d'important ailleurs.
+
+  La couverture, elle, est recadrée en CERCLE par Instagram : le cercle
+  s'inscrit dans le carré central de 1080 × 1080. Le pictogramme est donc
+  centré sur y = 960 et tient dans un disque de 520 px — ce qui déborde est
+  perdu, et aucun texte ne survit à ce diamètre.
+
+  Palette : les six couleurs de la charte, rien d'autre. Les pictogrammes
+  sont au trait, dessinés ici, dans le dégradé corail.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#14161c;}
+body{display:flex;align-items:flex-start;justify-content:center;}
+
+#scene{
+  position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:var(--fond);color:var(--texte);font-family:var(--corps);
+  -webkit-font-smoothing:antialiased;
+}
+.grain{
+  position:absolute;inset:-20%;pointer-events:none;opacity:.038;z-index:2;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' fill='%23f7f6f4'/></svg>");
+}
+.halo{position:absolute;pointer-events:none;z-index:0;}
+.halo.un{top:-260px;right:-240px;width:1000px;height:900px;
+  background:radial-gradient(closest-side,rgba(255,138,95,.26),transparent 78%);}
+.halo.deux{bottom:-320px;left:-280px;width:1060px;height:940px;
+  background:radial-gradient(closest-side,rgba(255,90,95,.2),transparent 78%);}
+
+.couche{position:relative;z-index:3;height:100%;padding:260px 86px 240px;
+  display:flex;flex-direction:column;}
+
+/* ── En-tête et pied, communs à toutes les stories ─────────────────────── */
+.tete{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+.lockup{display:flex;align-items:center;gap:20px;}
+.lockup img{width:64px;height:64px;display:block;}
+.lockup b{font-family:var(--latin);font-weight:700;font-size:40px;letter-spacing:.14em;}
+.mot{font-family:var(--latin);font-weight:500;font-size:28px;color:var(--texte-2);
+  letter-spacing:.1em;}
+
+.pied{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding-top:34px;border-top:1px solid var(--trait);}
+.pied .site{font-family:var(--latin);font-weight:600;font-size:34px;color:var(--texte-2);
+  letter-spacing:.02em;}
+.pied .pas{display:flex;gap:12px;align-items:center;}
+.pied .pas i{width:12px;height:12px;border-radius:50%;background:var(--trait);display:block;}
+.pied .pas i.on{width:40px;border-radius:999px;background:var(--degrade);}
+
+.corps{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:52px;
+  padding:56px 0 34px;}
+
+/* ── Typographie ───────────────────────────────────────────────────────── */
+/* Interligne large et letter-spacing normal : l'arabe est une écriture liée,
+   resserrer la chasse fait chevaucher les glyphes, et une boîte trop courte
+   coupe le tanwīn. */
+.titre-xl{font-family:var(--titre);font-weight:700;font-size:94px;line-height:1.52;
+  letter-spacing:normal;}
+.titre-l{font-family:var(--titre);font-weight:700;font-size:76px;line-height:1.55;
+  letter-spacing:normal;}
+.sous{font-family:var(--corps);font-weight:400;font-size:44px;line-height:1.72;
+  color:var(--texte-2);}
+.chaud{background:var(--degrade);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;}
+
+.kicker{display:inline-flex;align-items:center;gap:20px;align-self:flex-start;
+  padding:18px 30px;border:1px solid var(--trait);border-radius:999px;
+  background:rgba(42,46,57,.42);}
+.kicker i{width:46px;height:46px;display:flex;flex:0 0 auto;}
+.kicker i svg{width:46px;height:46px;}
+.kicker span{font-family:var(--corps);font-weight:700;font-size:36px;color:var(--texte);}
+
+/* ── Listes ────────────────────────────────────────────────────────────── */
+.liste{display:flex;flex-direction:column;gap:30px;}
+.mini{display:flex;align-items:center;gap:26px;padding:28px 32px;border-radius:26px;
+  border:1px solid var(--trait);background:rgba(42,46,57,.4);}
+.mini i{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--degrade);
+  display:flex;align-items:center;justify-content:center;}
+.mini i svg{width:30px;height:30px;}
+.mini span{font-family:var(--corps);font-weight:500;font-size:42px;line-height:1.6;}
+
+/* ── Étape numérotée ───────────────────────────────────────────────────── */
+/* Le chiffre est en ltr : sans align-self il s'étire sur toute la largeur
+   et se colle au bord gauche, loin du titre arabe qu'il numérote. */
+.numero{align-self:flex-start;font-family:var(--latin);font-weight:700;font-size:200px;line-height:1;
+  background:var(--degrade);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;direction:ltr;}
+.trait-corail{width:150px;height:5px;border-radius:999px;background:var(--degrade);}
+
+/* ── Question / réponse ────────────────────────────────────────────────── */
+.bulle{padding:40px 44px;border-radius:34px;border:1px solid var(--trait);
+  background:rgba(42,46,57,.5);}
+.bulle.rep{border-color:rgba(255,138,95,.42);background:rgba(255,90,95,.07);}
+.bulle .q{font-family:var(--titre);font-weight:700;font-size:62px;line-height:1.56;}
+.bulle .r{font-family:var(--corps);font-weight:400;font-size:44px;line-height:1.74;
+  color:var(--texte-2);}
+
+/* ── Le téléphone des stories « service » ──────────────────────────────── */
+.scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;
+  justify-content:center;perspective:1800px;}
+
+/* ── Comptes et site ───────────────────────────────────────────────────── */
+.compte{display:flex;align-items:center;gap:26px;}
+.compte .jeu{display:flex;align-items:center;gap:16px;}
+.compte .ic{flex:0 0 auto;width:72px;height:72px;border-radius:22px;border:1px solid var(--trait);
+  background:rgba(42,46,57,.5);display:flex;align-items:center;justify-content:center;}
+.compte .ic svg{width:38px;height:38px;}
+.compte .nom{font-family:var(--latin);font-weight:600;font-size:46px;
+  direction:ltr;letter-spacing:.02em;}
+.carte-qr{align-self:center;padding:44px;border-radius:40px;background:var(--texte);
+  width:440px;height:440px;display:flex;}
+.carte-qr svg{width:100%;height:100%;display:block;}
+
+/* ── La couverture de pastille ─────────────────────────────────────────── */
+.pastille{position:absolute;inset:0;z-index:3;display:flex;align-items:center;
+  justify-content:center;}
+.disque{position:relative;width:620px;height:620px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(closest-side,rgba(42,46,57,.92),rgba(20,22,28,.6));
+  box-shadow:inset 0 0 0 3px rgba(255,138,95,.34);}
+.disque svg{width:330px;height:330px;}
+.anneau{position:absolute;width:760px;height:760px;border-radius:50%;
+  box-shadow:inset 0 0 0 2px rgba(247,246,244,.07);}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<script src="interface.js"></script>
+<script src="reseaux.js"></script>
+<script>
+/* ── Les six pictogrammes des pastilles ────────────────────────────────── */
+/* Dessinés ici et nulle part ailleurs : ils ne servent qu'aux couvertures.
+   Dégradé en userSpaceOnUse — en unités de boîte englobante, un segment
+   parfaitement horizontal a une boîte d'épaisseur nulle et ne se dessine
+   pas du tout. */
+let np = 0;
+function trait(d, e) {
+  const id = 'p' + (++np);
+  return `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44">
+      <stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff8a5f"/></linearGradient></defs>
+    <g stroke="url(#${id})" stroke-width="${e || 2.4}" stroke-linecap="round"
+       stroke-linejoin="round">${d}</g></svg>`;
+}
+const PASTILLES = {
+  boussole: () => trait(`<circle cx="24" cy="24" r="17"/>
+    <path d="M31 17l-4.2 9.8L17 31l4.2-9.8z"/><path d="M24 24h.01"/>`),
+  grille: () => trait(`<rect x="7" y="7" width="15" height="15" rx="4.5"/>
+    <rect x="26" y="7" width="15" height="15" rx="4.5"/>
+    <rect x="7" y="26" width="15" height="15" rx="4.5"/>
+    <rect x="26" y="26" width="15" height="15" rx="4.5"/>`),
+  ecran: () => trait(`<rect x="13" y="4.5" width="22" height="39" rx="5.5"/>
+    <path d="M21 9.5h6"/><path d="M19.5 38.5h9"/>`),
+  chemin: () => trait(`<circle cx="10.5" cy="11.5" r="4.2"/><circle cx="24" cy="24" r="4.2"/>
+    <circle cx="37.5" cy="36.5" r="4.2"/><path d="M13.6 14.4l7.3 6.7"/>
+    <path d="M27.1 26.9l7.3 6.7"/>`),
+  question: () => trait(`<path d="M24 6.5c9.7 0 17.5 6.6 17.5 14.8S33.7 36.1 24 36.1c-1.7 0-3.4-.2-5-.6
+      L9.5 39.5l2.5-7.1C8.6 29.6 6.5 25.6 6.5 21.3 6.5 13.1 14.3 6.5 24 6.5z"/>
+    <path d="M20.3 17.6a3.9 3.9 0 1 1 5.4 3.6c-1.1.5-1.7 1.5-1.7 2.7v.9"/>
+    <path d="M24 29.1h.01"/>`),
+  envoi: () => trait(`<path d="M42.5 6.5L5.5 20.6l15 5.9L26.4 41.5z"/>
+    <path d="M42.5 6.5L20.5 26.5"/>`),
+};
+
+/* ── Charpente ─────────────────────────────────────────────────────────── */
+const fond = () => `<div class="halo un"></div><div class="halo deux"></div><div class="grain"></div>`;
+const tete = (d) => `<header class="tete">
+  <div class="lockup"><img src="${d.logo}" alt="MADDEV"><b>MADDEV</b></div>
+  <span class="mot">Digital Studio</span></header>`;
+const pied = (d) => `<footer class="pied">
+  <span class="site">${d.marque.site}</span>
+  <span class="pas">${d.pastille.stories.map((_, i) =>
+    `<i class="${i === d.index ? 'on' : ''}"></i>`).join('')}</span></footer>`;
+
+/** Le téléphone : on fabrique la catégorie dont `appareil` a besoin. */
+function telephone(d, maquette) {
+  return appareil({ ...d, categorie: { maquette, carte: null } },
+    { largeur: 430, angle: 'rotateY(-13deg) rotateX(4deg) rotateZ(1deg)',
+      carte: '', badge: 'left:22px;bottom:16px' });
+}
+
+/* ── Les types de story ────────────────────────────────────────────────── */
+const VUES = {
+  titre: (d, s) => `<div class="corps">
+    ${s.kicker ? `<div class="kicker"><span>${s.kicker}</span></div>` : ''}
+    <h1 class="titre-xl">${s.titre}</h1>
+    <p class="sous">${s.sous}</p></div>`,
+
+  liste: (d, s) => `<div class="corps">
+    <h2 class="titre-l">${s.titre}</h2>
+    <div class="liste">${s.points.map((p) =>
+      `<div class="mini"><i>${coche()}</i><span>${p}</span></div>`).join('')}</div></div>`,
+
+  service: (d, s) => `<div class="corps" style="gap:40px">
+    <div class="kicker"><i>${(ICONES[s.icone] || ICONES.etincelle)()}</i><span>${s.nom}</span></div>
+    <div class="scene">${telephone(d, s.maquette)}</div>
+    <p class="sous">${s.ligne}</p></div>`,
+
+  etape: (d, s) => `<div class="corps" style="gap:34px">
+    <span class="numero">${s.numero}</span>
+    <div class="trait-corail"></div>
+    <h2 class="titre-l">${s.titre}</h2>
+    <p class="sous">${s.ligne}</p></div>`,
+
+  question: (d, s) => `<div class="corps" style="gap:34px">
+    <div class="bulle"><div class="q">${s.q}</div></div>
+    <div class="bulle rep"><div class="r">${s.r}</div></div></div>`,
+
+  comptes: (d, s) => `<div class="corps" style="gap:46px">
+    <h2 class="titre-l">${s.titre}</h2>
+    <div class="liste">${lignesComptes(d.marque)}</div></div>`,
+
+  site: (d, s) => `<div class="corps" style="gap:46px">
+    <h2 class="titre-l">${s.titre}</h2>
+    <div class="carte-qr">${d.qr}</div>
+    <div class="liste">${ligneSite(d.marque)}</div>
+    <p class="sous">${s.sous}</p></div>`,
+};
+
+/** Appelée par Playwright. `d.story` vaut null pour la couverture. */
+window.poser = function (d) {
+  n = 0; np = 0;
+  const scene = document.getElementById('scene');
+
+  if (!d.story) {
+    scene.innerHTML = `${fond()}
+      <div class="pastille"><div class="anneau"></div>
+        <div class="disque">${(PASTILLES[d.pastille.icone] || PASTILLES.grille)()}</div></div>`;
+    return true;
+  }
+
+  const vue = VUES[d.story.type];
+  if (!vue) throw new Error(`type de story inconnu : ${d.story.type}`);
+  scene.innerHTML = `${fond()}<div class="couche">
+    ${tete(d)}${vue(d, d.story)}${pied(d)}</div>`;
+
+  scene.querySelectorAll('.mot, .lockup b, .numero, .compte .nom, .pied .site')
+    .forEach((el) => el.setAttribute('dir', 'ltr'));
+  return true;
+};
+
+/** Mesure : rien ne doit dépasser la toile ni mordre les zones mortes
+ *  d'Instagram (260 px en haut, 240 px en bas). */
+window.mesure = function () {
+  const scene = document.getElementById('scene');
+  const base = scene.getBoundingClientRect();
+  const fautes = [];
+  scene.querySelectorAll('.couche *').forEach((el) => {
+    if (!el.textContent.trim() && !el.querySelector('svg,img')) return;
+    const r = el.getBoundingClientRect();
+    const haut = r.top - base.top, bas = base.bottom - r.bottom;
+    if (haut < 190 || bas < 180 || r.left < base.left - 1 || r.right > base.right + 1) {
+      fautes.push({ classe: el.className || el.tagName, haut: Math.round(haut),
+        bas: Math.round(bas), texte: el.textContent.trim().slice(0, 28) });
+    }
+  });
+  return fautes;
+};
+</script>
+</body>
+</html>
