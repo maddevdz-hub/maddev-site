@@ -385,6 +385,21 @@ liste immobile, centrée, sans séparateur orphelin. La copie de la boucle
 est `aria-hidden` et hors tabulation : chaque service n'est lu et tabulé
 qu'une fois.
 
+---
+
+### Le marketing vit hors de ce dépôt (décembre 2026)
+
+**Tout le marketing (posts, reels, pub, scripts de génération) vit dans
+Desktop\maddev-marketing. Jamais dans ce dépôt.**
+
+Ce dépôt ne contient que le site. Le marketing y était arrivé (`posts/`,
+`scripts/social`, `assets/`, `data/`, dix scripts npm, `@fontsource` et
+`ffmpeg-static`) : aucune page n'en dépendait, mais Vercel installait
+ffmpeg à chaque build. Il a été déplacé le 13 décembre 2026 dans
+`Desktop\maddev-marketing`, qui a son propre `package.json` et son propre
+dépôt git, sans lien avec Vercel. Les quatre dossiers sont dans le
+`.gitignore` du site pour que rien n'y revienne par mégarde.
+
 ## 6. Pièges déjà rencontrés
 
 À lire avant de toucher au RTL, aux polices ou aux visuels.

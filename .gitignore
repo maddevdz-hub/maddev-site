@@ -40,16 +40,9 @@ photos-sources/boutique/PLANCHE.jpg
 /tests/rapport/
 /tests/RAPPORT.md
 
-# Archive de livraison des publications : elle se refabrique à la demande,
-# elle ne se versionne pas.
-/maddev-posts.zip
-
-# Sorties de contrôle des publications : elles se refabriquent à la demande.
-#   posts/_pub/apercu/  — « npm run pub:apercu », images à regarder de près
-#   assets/pub/         — « npm run son », les bandes-son à écouter seules
-/posts/_pub/apercu/
-/assets/pub/
-
-# Un ZIP par pastille a la une : meme contenu que les PNG du dossier, deja
-# versionnes. On ne garde pas deux fois les memes octets.
-/posts/_stories/*.zip
+# Le marketing vit dans Desktop\maddev-marketing, jamais dans ce dépôt
+# (CONTEXTE.md, « Le marketing vit hors de ce dépôt »).
+/posts/
+/scripts/social/
+/assets/
+/data/
