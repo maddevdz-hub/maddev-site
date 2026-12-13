@@ -1,3 +1,5 @@
+import type { Locale } from '@/i18n/config';
+
 /**
  * Champ piège anti-robots.
  *
@@ -8,15 +10,23 @@
  *
  * On le cache en le sortant de l'écran plutôt qu'avec `display: none` :
  * certains robots ignorent les champs masqués de cette façon.
+ *
+ * Le libellé suit la langue de la page : un texte français dans une page
+ * arabe est une faute de langue, même invisible (lang, direction, outils).
  */
-export function HoneypotField({ name = 'company' }: { name?: string }) {
+const LIBELLE: Record<Locale, string> = {
+  ar: 'لا تملأ هذا الحقل',
+  fr: 'Ne remplissez pas ce champ',
+};
+
+export function HoneypotField({ locale, name = 'company' }: { locale: Locale; name?: string }) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
     >
       <label htmlFor={`${name}-hp`}>
-        Ne remplissez pas ce champ
+        {LIBELLE[locale]}
         <input
           id={`${name}-hp`}
           type="text"

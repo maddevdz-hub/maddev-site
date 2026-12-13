@@ -124,7 +124,7 @@ export function LeadCapture({
       noValidate
       className="relative flex flex-col gap-4 rounded-2xl border border-line bg-ink2/70 p-6"
     >
-      <HoneypotField />
+      <HoneypotField locale={locale} />
 
       <div>
         <h3 className="text-base font-bold text-txt">{t.title}</h3>

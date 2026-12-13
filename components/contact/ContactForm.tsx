@@ -163,7 +163,7 @@ export function ContactForm({
       noValidate
       className="card relative flex flex-col gap-5 p-6 sm:p-8"
     >
-      <HoneypotField />
+      <HoneypotField locale={locale} />
 
       <Field
         id="name"
