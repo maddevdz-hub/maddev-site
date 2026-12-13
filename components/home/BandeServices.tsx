@@ -32,7 +32,13 @@ export function BandeServices({ locale }: { locale: Locale }) {
           <Link
             href={`${href(locale, routes.services)}#${s.slug}`}
             tabIndex={copie ? -1 : undefined}
-            className="bande-lien font-display text-[20px] font-semibold text-txt transition-colors hover:text-coral2 sm:text-[24px]"
+            /*
+              Cible tactile de 44 px (WCAG 2.5.5), sans rien déplacer : la
+              marge négative (1lh − 44 px) / 2 rend au lien la place exacte
+              de sa ligne, quelle que soit la langue ou la taille du texte.
+              Bornée à 0 : une ligne déjà plus haute que 44 px ne bouge pas.
+            */
+            className="bande-lien my-[min(0px,calc((1lh_-_44px)/2))] inline-flex min-h-[44px] items-center font-display text-[20px] font-semibold text-txt transition-colors hover:text-coral2 sm:text-[24px]"
           >
             {s[locale]}
           </Link>
