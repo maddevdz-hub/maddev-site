@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { LangToggle } from './LangToggle';
 import { IconeWhatsApp, LIBELLE_WHATSAPP, useLienWhatsApp } from './useLienWhatsApp';
@@ -35,6 +35,7 @@ export function Header({
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const boutonMenuRef = useRef<HTMLButtonElement>(null);
   const whatsapp = useLienWhatsApp(locale);
 
   const items: NavItem[] = [
@@ -68,11 +69,32 @@ export function Header({
     };
   }, [menuOpen]);
 
-  // Échap ferme le menu.
+  // Menu ouvert : Échap le ferme et rend le focus au bouton « Menu » ; Tab et
+  // Maj+Tab bouclent sur les éléments du panneau, sans jamais en sortir.
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        boutonMenuRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const panneau = document.getElementById('mobile-nav');
+      if (!panneau) return;
+      const elements = Array.from(panneau.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      if (!elements.length) return;
+      const premier = elements[0];
+      const dernier = elements[elements.length - 1];
+      const actif = document.activeElement;
+      const dedans = actif instanceof HTMLElement && panneau.contains(actif);
+      if (e.shiftKey && (!dedans || actif === premier)) {
+        e.preventDefault();
+        dernier.focus();
+      } else if (!e.shiftKey && (!dedans || actif === dernier)) {
+        e.preventDefault();
+        premier.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -150,6 +172,7 @@ export function Header({
               </ButtonLink>
 
               <button
+                ref={boutonMenuRef}
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
