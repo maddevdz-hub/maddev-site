@@ -1,3 +1,46 @@
+/*
+ * Politique de contenu (CSP), d'abord en Report-Only : le navigateur signale
+ * dans la console ce qu'il aurait bloqué, sans rien bloquer. Après une
+ * semaine sans signalement d'une ressource du site, passer l'en-tête en
+ * Content-Security-Policy.
+ *
+ * Construite d'après ce que le site charge réellement : tout vient de
+ * lui-même (scripts Next, polices next/font auto-hébergées, images locales).
+ * - 'unsafe-inline' pour les scripts : Next injecte ses données de rendu et
+ *   le JSON-LD en scripts en ligne ; des nonces exigeraient un rendu
+ *   dynamique de chaque page.
+ * - 'unsafe-inline' pour les styles : attributs style (framer-motion, next/font).
+ * - data: pour les aperçus flous des photos de démos, blob: pour l'export
+ *   de fichier de l'admin de démo.
+ * - api.resend.com n'apparaît pas : il n'est appelé que côté serveur.
+ * - frame-ancestors 'self' : DemoEmbed affiche nos propres démos en iframe.
+ * - En développement seulement : eval et websocket du rechargement à chaud.
+ */
+const dev = process.env.NODE_ENV !== 'production';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
+  "frame-src 'self'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+].join('; ');
+
+const entetesSecurite = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'Content-Security-Policy-Report-Only', value: csp },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -17,6 +60,11 @@ const nextConfig = {
    */
   images: {
     formats: ['image/webp'],
+  },
+
+  /** En-têtes de sécurité, sur tout le site (pages, démos, fichiers statiques). */
+  async headers() {
+    return [{ source: '/:path*', headers: entetesSecurite }];
   },
 
   /**
