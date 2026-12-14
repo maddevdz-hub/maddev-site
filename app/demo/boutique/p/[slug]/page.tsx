@@ -14,8 +14,8 @@ export function generateStaticParams() {
   return produits.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = trouver(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = trouver((await params).slug);
   if (!p) return {};
   const photo = photosBoutique[p.photos[0]];
   const description = p.carnet
@@ -46,8 +46,8 @@ function souventPrisAvec(p: Produit): Produit[] {
  * commande. La page de carnet — l'histoire du parfum, sa pyramide — vient
  * DESSOUS : elle accompagne la vente, elle ne passe jamais devant.
  */
-export default function FicheProduit({ params }: { params: { slug: string } }) {
-  const p = trouver(params.slug);
+export default async function FicheProduit({ params }: { params: Promise<{ slug: string }> }) {
+  const p = trouver((await params).slug);
   if (!p) notFound();
   const page = sommaire.indexOf(p.slug) + 1;
   const suggestions = souventPrisAvec(p);

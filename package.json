@@ -32,26 +32,29 @@
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
-    "next": "^14.2.35",
+    "next": "^15.5.29",
     "qrcode": "1.5.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^20.17.6",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.35",
+    "eslint-config-next": "^15.5.29",
     "lighthouse": "^13.6.0",
     "postcss": "^8.4.49",
     "puppeteer-core": "^25.10.0",
     "sharp": "^0.35.4",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }

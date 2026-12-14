@@ -16,10 +16,11 @@ import { openGraph } from '@/lib/metadata';
 import { href, isLocale, routes, type Locale } from '@/i18n/config';
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) return {};
   const dict = await getDictionary(params.locale);
   return {
@@ -39,10 +40,11 @@ export async function generateMetadata({
 }
 
 export default async function AboutPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale as Locale;
   const dict = await getDictionary(locale);

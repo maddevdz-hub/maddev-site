@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
  * Même facture que les icônes de services (tracé 1.6, extrémités arrondies)
  * pour que le quiz appartienne visuellement au reste du site.
  */
-const glyphs: Record<OptionIcon, JSX.Element> = {
+const glyphs: Record<OptionIcon, React.JSX.Element> = {
   // Q1 — la situation du visiteur
   /* Restauration : une fourchette et un couteau, posés comme au couvert. */
   couverts: (

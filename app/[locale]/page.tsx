@@ -11,16 +11,18 @@ import { AvisGratuit } from '@/components/home/AvisGratuit';
 import { WhyMaddev } from '@/components/home/WhyMaddev';
 import { FaqSection } from '@/components/faq/FaqSection';
 import { CtaSection } from '@/components/ui/CtaSection';
+import { HashScroll } from '@/components/ui/HashScroll';
 import { getDictionary } from '@/i18n/dictionaries';
 import { href, isLocale, routes, type Locale } from '@/i18n/config';
 import { site } from '@/content/site';
 import { ogImageUrl } from '@/lib/metadata';
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) return {};
   const dict = await getDictionary(params.locale);
   return {
@@ -37,10 +39,11 @@ export async function generateMetadata({
 }
 
 export default async function HomePage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale as Locale;
   const dict = await getDictionary(locale);
@@ -68,6 +71,9 @@ export default async function HomePage({
 
   return (
     <>
+      {/* Next 15 ne fait plus le saut vers l'ancre au chargement direct
+          (/ar#nos-travaux) : HashScroll s'en charge, comme sur /services. */}
+      <HashScroll />
       <script
         type="application/ld+json"
         // Contenu généré par nous, à partir de content/site.ts.

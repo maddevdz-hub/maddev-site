@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 };
 
 /** La confirmation de commande : une page de carnet, la commande écrite dessus. */
-export default function Merci({ params }: { params: { id: string } }) {
+export default async function Merci({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   return (
     <Cadre>
-      <Confirmation id={decodeURIComponent(params.id)} />
+      <Confirmation id={decodeURIComponent(id)} />
     </Cadre>
   );
 }

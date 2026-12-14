@@ -129,7 +129,7 @@ export function Configurator({
     stateFromUrl,
   );
 
-  const advanceTimer = useRef<ReturnType<typeof setTimeout>>();
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const topRef = useRef<HTMLDivElement>(null);
 
   const t = dict.quiz;

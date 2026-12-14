@@ -3,8 +3,20 @@ const nextConfig = {
   reactStrictMode: true,
   // Pas d'en-tête « X-Powered-By: Next.js » dans les réponses.
   poweredByHeader: false,
+  /*
+   * Next 15 diffuse les métadonnées après le <head> pour les navigateurs et
+   * ne les garde dans le <head> que pour les robots qu'il reconnaît. Ici on
+   * les veut toujours dans le <head> (comme sous Next 14) : un robot inconnu
+   * doit lire le noindex des démos et les balises de partage.
+   */
+  htmlLimitedBots: /.*/,
+  /*
+   * WebP seulement : l'optimiseur d'images ne produit plus d'AVIF (avis de
+   * sécurité Next.js sur le traitement AVIF, décembre 2026). Aucune image
+   * SVG ne passe par l'optimiseur : dangerouslyAllowSVG reste absent.
+   */
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
   },
 
   /**

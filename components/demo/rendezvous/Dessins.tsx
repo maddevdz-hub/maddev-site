@@ -148,7 +148,7 @@ function etincelle(x: number, y: number, t: number) {
   return `M${x} ${y - t}Q${x} ${y} ${x + t} ${y}Q${x} ${y} ${x} ${y + t}Q${x} ${y} ${x - t} ${y}Q${x} ${y} ${x} ${y - t}Z`;
 }
 
-const SCENES: Record<Exclude<DessinId, "arcade">, JSX.Element> = {
+const SCENES: Record<Exclude<DessinId, "arcade">, React.JSX.Element> = {
   /* L'examen : quatre dents et le miroir qui les inspecte. */
   "premiere-consultation": (
     <>

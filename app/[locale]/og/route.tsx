@@ -1,5 +1,4 @@
 import { ImageResponse } from 'next/og';
-import { locales } from '@/i18n/config';
 import {
   DD_BACK,
   DD_BACK_COLOR,
@@ -38,9 +37,11 @@ export const runtime = 'edge';
 
 const size = { width: 1200, height: 630 };
 
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+/*
+ * Pas de generateStaticParams : Next 15 l'interdit avec le runtime edge, et
+ * une route edge n'était de toute façon jamais pré-générée. L'image reste
+ * rendue à la demande, comme avant.
+ */
 
 export async function GET() {
   return new ImageResponse(

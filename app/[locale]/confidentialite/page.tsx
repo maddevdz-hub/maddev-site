@@ -11,10 +11,11 @@ import { openGraph } from '@/lib/metadata';
  * Page indexable, présente dans le sitemap avec ses alternates hreflang.
  */
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) return {};
   const locale = params.locale;
   return {
@@ -33,11 +34,12 @@ export async function generateMetadata({
   };
 }
 
-export default function ConfidentialitePage({
-  params,
+export default async function ConfidentialitePage({
+  params: paramsPromise,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const params = await paramsPromise;
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale as Locale;
 
