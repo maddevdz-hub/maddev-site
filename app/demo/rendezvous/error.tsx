@@ -13,6 +13,7 @@ export default function Incident({ reset }: { error: Error; reset: () => void })
           <button type="button" onClick={reset} className="bouton-primaire">
             Réessayer
           </button>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- rechargement complet voulu : on sort d’une page en erreur */}
           <a href="/demo/rendezvous" className="bouton-secondaire">
             Revenir à l’accueil
           </a>

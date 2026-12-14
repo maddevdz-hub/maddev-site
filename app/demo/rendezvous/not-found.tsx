@@ -12,6 +12,7 @@ export default function PageIntrouvable() {
       surtitre="Erreur 404"
       titre="Cette page n’existe pas."
       actions={
+        // eslint-disable-next-line @next/next/no-html-link-for-pages -- rechargement complet voulu : on sort d’une page en erreur
         <a href="/demo/rendezvous" className="bouton-primaire">
           Revenir à l’accueil
         </a>

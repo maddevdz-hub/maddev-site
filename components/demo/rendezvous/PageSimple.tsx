@@ -24,6 +24,7 @@ export function PageSimple({
       </div>
       <header className="border-b border-line">
         <div className="conteneur flex h-16 items-center">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- rechargement complet voulu : on sort d’une page en erreur */}
           <a href="/demo/rendezvous" className="-ml-2 flex min-h-11 flex-col justify-center rounded-lg px-2">
             <span className="font-serif text-[1.35rem] leading-none tracking-[-0.01em] text-ink">{reglages.cabinet.nomCourt}</span>
             <span className="mt-1 text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-ink-2">
